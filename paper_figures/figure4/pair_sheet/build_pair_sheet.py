@@ -23,6 +23,8 @@ Columns of pairs.tsv
 
 Run on a Longleaf compute node (needs MEME 5.5.7):  python pair_sheet/build_pair_sheet.py   (--af3-only: refresh AF3 columns only)
 Writes pair_sheet/pairs.tsv, pair_sheet/pairs.xlsx, pair_sheet/png/<pair>.png, pair_sheet/motif_matrices.tsv
+--specific: same PNGs for the specific word pair (specific_motif_A/B, q = specific_motif_tomtom_q) of every pair in pairs.tsv,
+            written to pair_sheet/png_specific/<pair>.png and pair_sheet/motif_matrices_specific.tsv (pairs.tsv unchanged)
 """
 import io
 import sys
@@ -116,7 +118,7 @@ def top_words(a, b, tmp, FAM):
     return Ai[top.Query_ID], Bi[top.Target_ID], top, fam, (None if spec is None else (Ai[spec.Query_ID], Bi[spec.Target_ID], spec)), len(A), len(B)
 
 
-def draw_pair(row, ma, mb, orientation, out):
+def draw_pair(row, ma, mb, orientation, out, q_col="top_motif_tomtom_q"):
     style.use(base_pt=7.0, small_pt=7.0)
     import matplotlib.pyplot as plt
     from matplotlib import font_manager
@@ -133,7 +135,7 @@ def draw_pair(row, ma, mb, orientation, out):
         draw_logo(axes[k], M, bold, width, starts[k])
         axes[k].set_ylabel(tf, rotation=0, ha="right", va="center", labelpad=2)
         axes[k].set_title(word, pad=1)
-    q = row["top_motif_tomtom_q"]
+    q = row[q_col]
     axes[1].text(0.5, -0.12, f"Tomtom q = {q:.1g}" + ("" if q <= 0.05 else " (not shared)"), transform=axes[1].transAxes, ha="center", va="top")
     fig.text(0.5, 0.97, row["pair"], ha="center", va="top", fontweight="bold")
     fig.text(0.5, 0.89, row["category"].replace("_", " "), ha="center", va="top")
@@ -212,5 +214,38 @@ def main():
              "specific_motif_A", "specific_motif_B", "specific_motif_tomtom_q", "af3_tier", "af3_median_iptm", "af3_median_ipsae", "dna_included"]].to_string(index=False))
 
 
+def specific():
+    """python build_pair_sheet.py --specific : logos of the specific word pair for every pair in pairs.tsv (same layout as png/)."""
+    R = pd.read_csv(HERE / "pairs.tsv", sep="\t", keep_default_na=False)
+    FAM = pd.read_csv(PM / "per_tf_raw/denovo_families.tsv", sep="\t")
+    tmp = HERE / "_tmp_specific"
+    tmp.mkdir(exist_ok=True)
+    out = HERE / "png_specific"
+    out.mkdir(exist_ok=True)
+    mats = []
+    for r in R.to_dict("records"):
+        if r["note"]:
+            draw_missing(r, r["note"], out / f"{r['pair']}.png")
+            continue
+        tw = top_words(r["tf_A"], r["tf_B"], tmp, FAM)
+        ma, mb, spec = tw[4]
+        assert (ma["cons"], mb["cons"]) == (r["specific_motif_A"], r["specific_motif_B"]), (r["pair"], ma["cons"], mb["cons"])
+        r["specific_motif_tomtom_q"] = float(r["specific_motif_tomtom_q"])
+        for who, m in (("A", ma), ("B", mb)):
+            for i, v in enumerate(m["M"]):
+                mats.append(dict(pair=r["pair"], tf=who, word=m["cons"], position=i + 1, A=v[0], C=v[1], G=v[2], T=v[3]))
+        draw_pair(r, ma, mb, spec.Orientation, out / f"{r['pair']}.png", q_col="specific_motif_tomtom_q")
+        print(r["pair"], ma["cons"], mb["cons"], spec.Orientation, r["specific_motif_tomtom_q"], flush=True)
+    for f in tmp.iterdir():
+        f.unlink()
+    tmp.rmdir()
+    pd.DataFrame(mats).to_csv(HERE / "motif_matrices_specific.tsv", sep="\t", index=False)
+
+
 if __name__ == "__main__":
-    refresh_af3() if "--af3-only" in sys.argv else main()
+    if "--af3-only" in sys.argv:
+        refresh_af3()
+    elif "--specific" in sys.argv:
+        specific()
+    else:
+        main()
