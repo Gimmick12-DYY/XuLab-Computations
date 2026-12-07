@@ -52,7 +52,7 @@ for i in WL:
     for k in range(ND):
         g = np.concatenate([rng.choice(pools[d], size=min(c, len(pools[d])), replace=False) for d, c in need.items()])
         if k == 0: DRAW0[TFS[i]] = g
-        gp = rng.choice(nl, size=len(lk), replace=False); mm[k] = metr(i, g); pm[k] = metr(i, gp); POOL["matched"][k].append(pooled(i, g)); POOL["plain"][k].append(pooled(i, gp))
+        gp = rng.choice(nl, size=min(len(lk), len(nl)), replace=False); mm[k] = metr(i, g); pm[k] = metr(i, gp); POOL["matched"][k].append(pooled(i, g)); POOL["plain"][k].append(pooled(i, gp))
     lv = metr(i, lk); POOL["linked"].append(pooled(i, lk))
     for j, m in enumerate(MN):
         CVR.append({"TF": TFS[i], "genes per set": len(lk), "measure": m, "ABC-linked genes": lv[j], "matched random, draw 0 (plotted)": metr(i, DRAW0[TFS[i]])[j],
