@@ -104,6 +104,7 @@ def read_motif(f):
 def gather_denovo(pattern, tf_from_path):
     res = defaultdict(list)
     for f in glob.glob(pattern):
+        if not re.search(r"/motif\d+\.motif$", f): continue   # skip motifN.similar/RV files
         tf = canon(tf_from_path(f))
         if tf in cells: res[tf].append(read_motif(f))
     return {k: sorted(v, key=lambda r: r["rank"]) for k, v in res.items()}
