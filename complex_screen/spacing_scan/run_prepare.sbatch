@@ -20,4 +20,4 @@ $PY scan_pairs.py prepare --run-dir "$RUN" --cpus 4 --motifs motifs_all3081.tsv 
   --triple $X/complex_screen/funnel_v2_20261120/pair_funnel_v2_20261120_triple.tsv \
   --peaks-dir /vast/som/xujie_lab/TAGATG-293T/bigwig/peaks --genome $X/downstream/cache/hg38.fa \
   --repeats ref/rmsk.txt.gz --homer /nas/longleaf/rhel9/apps/homer/5.1/data/knownTFs/vertebrates/known.motifs \
-  --meme $X/downstream/cache/HOCOMOCOv11_full_HUMAN_mono_meme_format.meme --extra-pairs NFYA-RBBP4
+  --meme $X/downstream/cache/HOCOMOCOv11_full_HUMAN_mono_meme_format.meme --extra-pairs NFYA-RBBP4,FOXK1-MLX,HOXD10-SREBF2,MLX-MSX2

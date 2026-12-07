@@ -1,0 +1,4 @@
+pair	peaks_a	peaks_b	core_a	core_b	composite	cobound_windows	n_both	expected	observed	expected_null	fold	p	rank_of_expected_bin	windows_needed_note	note
+FOXK1-MLX	1175	34236	TAAACA	CACGTG	TAAACANNNNNNNCACGTG	91.0	1.0	AB_same|convergent:7	0.0	0.0		1.0	1 of 116	about 5-20 windows carrying the arrangement are detectable (her calibration)	
+HOXD10-SREBF2	1275	1518	TTTACG	CACGCC	TTTACGNNCACGCC	7.0	0.0	AB_same:2							
+MLX-MSX2	34236	0													untestable: no peaks for MSX2
