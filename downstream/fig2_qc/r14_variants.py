@@ -49,8 +49,8 @@ def cpg_like(c, s):
     return np.array(r, bool)
 
 
-def distal_rows(t):
-    d = np.flatnonzero((np.nan_to_num(D[t].padj.values, nan=1) < 0.05) & (D[t].lfc.values > 1) & (Rg[f"summit_{t}"].values >= 0))
+def distal_rows(t, cut=0.05):
+    d = np.flatnonzero((np.nan_to_num(D[t].padj.values, nan=1) < cut) & (D[t].lfc.values > 1) & (Rg[f"summit_{t}"].values >= 0))
     c, s = Rg.chrom.values[d], Rg[f"summit_{t}"].values[d].astype(np.int64)
     tmp = O13 / "r14_tmp2.bed"; pd.DataFrame({0: c, 1: s, 2: s + 1, 3: np.arange(len(s))}).to_csv(tmp, sep="\t", header=False, index=False)
     near = np.zeros(len(s), bool); near[[int(l.split("\t")[3]) for l in sh(f"bedtools window -u -w 1000 -a {tmp} -b {tss}").splitlines()]] = True
@@ -164,45 +164,46 @@ def evaluate(V, c, s, blk, raw, rawcnt, pool, poolcnt, tfs_eval):
     txt = "\n".join(lines); print(txt, flush=True); (O13 / f"r14{V}_summary.txt").write_text(txt)
 
 
-# ---- rows ----
-print("A distal rows", flush=True)
-rowsA, rowsB = [], []
-for b, t in enumerate(TFS):
-    c, s = distal_rows(t)
-    ca, sa = c[:1000], s[:1000]; o = sort_own(t, ca, sa); rowsA.append(pd.DataFrame({"block": b, "chrom": ca[o], "summit": sa[o]}))
-    i, cen = motif_centre(t, c, s)
-    print(f"  {t}: motif hits {len(i)} of {len(s)} distal" if t in MOT else f"  {t}: no HOCOMOCO v11 motif, block skipped", flush=True)
-    i, cen = i[:1000], cen[:1000]; cb = c[i]
-    if len(i):
-        o = sort_own(t, cb, cen); rowsB.append(pd.DataFrame({"block": b, "chrom": cb[o], "summit": cen[o]}))
-hq = hq_five()
-for V, R in (("A", pd.concat(rowsA, ignore_index=True)), ("B", pd.concat(rowsB, ignore_index=True))):
-    c, s, blk = R.chrom.values, R.summit.values.astype(np.int64), R.block.values.astype(int)
-    C, T = all_counts(c, s); sc_ = sum(C.values()); st_ = sum(T.values())
-    rawcnt = np.stack([C[t] for t in TFS]); raw = np.stack([C[t] * 1e6 / T[t] for t in TFS])
-    poolcnt = np.stack([sc_ - C[t] for t in TFS]); pool = np.stack([(sc_ - C[t]) * 1e6 / (st_ - T[t]) for t in TFS])
-    chip = chip_prof(c, s, 2000, 50)
-    evaluate(V, c, s, blk, raw, rawcnt, pool, poolcnt, TFS if V == "A" else list(MOT))
-    nb = np.bincount(blk, minlength=6); bn = np.array([f"{t} ChIP-diff. distal" + (" + motif" if V == "B" else "") for t in TFS])
-    extra = {}
-    if V == "A":
-        extra["imp"] = imp_prof(c, s, 10)
-        I = extra["imp"]; Mi = np.array([[np.nanmean(np.nanmean(I[i, blk == b], 0)[[10]]) / max(np.nanmean(np.nanmean(I[i, blk == b], 0)[np.r_[0:3, 18:21]]), 1e-9) for b in range(6)] for i in range(6)])
-        Ti = table(Mi, [f"{t} (ours imputed)" for t in TFS], [f"{t} block" for t in TFS]); Ti.to_csv(O13 / "r14A_imputed_peakflank.tsv", sep="\t", float_format="%.3f")
-        print("A imputed peak/flank\n", Ti.round(2).to_string(), "\nown rank", {t: int(1 + (Mi[i] > Mi[i, i]).sum()) for i, t in enumerate(TFS)}, flush=True)
-        # C: high-quality cells, same rows
-        hc = np.stack([hist(hq[t], c, s) for t in TFS]); ht = np.array([sum(len(v) for v in hq[t].values()) for t in TFS], float)
-        hraw = hc * (1e6 / ht)[:, None, None]
-        evaluate("C", c, s, blk, hraw, hc, pool, poolcnt, TFS)
-        np.savez_compressed(SD / "tornado14_C.npz", tfs=np.array(TFS), block=blk, block_names=np.array([f"{t} ChIP-diff. distal" for t in TFS]),
-                            block_n=nb, chip=chip, ours=hraw.astype(np.float32), mode="cpm", ours_label="ours, top-25% cells")
-        # D: ratio
-        g = lambda X: gaussian_filter1d(X.astype(float), 2, axis=2)
-        rs, ps = g(raw), g(pool); eps = ps[:, :, FL].mean(axis=(1, 2))[:, None, None]
-        ratio = np.log2((rs + eps) / (ps + eps))
-        evaluate("D", c, s, blk, raw, rawcnt, pool, poolcnt, TFS)
-        np.savez_compressed(SD / "tornado14_D.npz", tfs=np.array(TFS), block=blk, block_names=np.array([f"{t} ChIP-diff. distal" for t in TFS]),
-                            block_n=nb, chip=chip, ours=ratio.astype(np.float32), mode="ratio", ours_label="log2 ours / pool")
-    np.savez_compressed(SD / f"tornado14_{V}.npz", tfs=np.array(TFS), block=blk, block_names=bn, block_n=nb, chip=chip,
-                        ours=raw.astype(np.float32), mode="cpm", ours_label="ours (raw)", **extra)
-print("done")
+if __name__ == "__main__":
+    # ---- rows ----
+    print("A distal rows", flush=True)
+    rowsA, rowsB = [], []
+    for b, t in enumerate(TFS):
+        c, s = distal_rows(t)
+        ca, sa = c[:1000], s[:1000]; o = sort_own(t, ca, sa); rowsA.append(pd.DataFrame({"block": b, "chrom": ca[o], "summit": sa[o]}))
+        i, cen = motif_centre(t, c, s)
+        print(f"  {t}: motif hits {len(i)} of {len(s)} distal" if t in MOT else f"  {t}: no HOCOMOCO v11 motif, block skipped", flush=True)
+        i, cen = i[:1000], cen[:1000]; cb = c[i]
+        if len(i):
+            o = sort_own(t, cb, cen); rowsB.append(pd.DataFrame({"block": b, "chrom": cb[o], "summit": cen[o]}))
+    hq = hq_five()
+    for V, R in (("A", pd.concat(rowsA, ignore_index=True)), ("B", pd.concat(rowsB, ignore_index=True))):
+        c, s, blk = R.chrom.values, R.summit.values.astype(np.int64), R.block.values.astype(int)
+        C, T = all_counts(c, s); sc_ = sum(C.values()); st_ = sum(T.values())
+        rawcnt = np.stack([C[t] for t in TFS]); raw = np.stack([C[t] * 1e6 / T[t] for t in TFS])
+        poolcnt = np.stack([sc_ - C[t] for t in TFS]); pool = np.stack([(sc_ - C[t]) * 1e6 / (st_ - T[t]) for t in TFS])
+        chip = chip_prof(c, s, 2000, 50)
+        evaluate(V, c, s, blk, raw, rawcnt, pool, poolcnt, TFS if V == "A" else list(MOT))
+        nb = np.bincount(blk, minlength=6); bn = np.array([f"{t} ChIP-diff. distal" + (" + motif" if V == "B" else "") for t in TFS])
+        extra = {}
+        if V == "A":
+            extra["imp"] = imp_prof(c, s, 10)
+            I = extra["imp"]; Mi = np.array([[np.nanmean(np.nanmean(I[i, blk == b], 0)[[10]]) / max(np.nanmean(np.nanmean(I[i, blk == b], 0)[np.r_[0:3, 18:21]]), 1e-9) for b in range(6)] for i in range(6)])
+            Ti = table(Mi, [f"{t} (ours imputed)" for t in TFS], [f"{t} block" for t in TFS]); Ti.to_csv(O13 / "r14A_imputed_peakflank.tsv", sep="\t", float_format="%.3f")
+            print("A imputed peak/flank\n", Ti.round(2).to_string(), "\nown rank", {t: int(1 + (Mi[i] > Mi[i, i]).sum()) for i, t in enumerate(TFS)}, flush=True)
+            # C: high-quality cells, same rows
+            hc = np.stack([hist(hq[t], c, s) for t in TFS]); ht = np.array([sum(len(v) for v in hq[t].values()) for t in TFS], float)
+            hraw = hc * (1e6 / ht)[:, None, None]
+            evaluate("C", c, s, blk, hraw, hc, pool, poolcnt, TFS)
+            np.savez_compressed(SD / "tornado14_C.npz", tfs=np.array(TFS), block=blk, block_names=np.array([f"{t} ChIP-diff. distal" for t in TFS]),
+                                block_n=nb, chip=chip, ours=hraw.astype(np.float32), mode="cpm", ours_label="ours, top-25% cells")
+            # D: ratio
+            g = lambda X: gaussian_filter1d(X.astype(float), 2, axis=2)
+            rs, ps = g(raw), g(pool); eps = ps[:, :, FL].mean(axis=(1, 2))[:, None, None]
+            ratio = np.log2((rs + eps) / (ps + eps))
+            evaluate("D", c, s, blk, raw, rawcnt, pool, poolcnt, TFS)
+            np.savez_compressed(SD / "tornado14_D.npz", tfs=np.array(TFS), block=blk, block_names=np.array([f"{t} ChIP-diff. distal" for t in TFS]),
+                                block_n=nb, chip=chip, ours=ratio.astype(np.float32), mode="ratio", ours_label="log2 ours / pool")
+        np.savez_compressed(SD / f"tornado14_{V}.npz", tfs=np.array(TFS), block=blk, block_names=bn, block_n=nb, chip=chip,
+                            ours=raw.astype(np.float32), mode="cpm", ours_label="ours (raw)", **extra)
+    print("done")
