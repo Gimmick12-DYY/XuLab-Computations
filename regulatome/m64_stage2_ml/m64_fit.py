@@ -6,9 +6,12 @@ from sklearn.preprocessing import StandardScaler
 B = "/work/users/d/y/dyy12/XuLab/regulatome/m64_stage2_ml"
 assert hashlib.sha256(open(f"{B}/tf_folds.tsv", "rb").read()).hexdigest() == open(f"{B}/tf_folds.tsv.sha256").read().split()[0]
 TASKS = [(f, r, m) for f, rs in (("links", ["ABC", "ABC+R", "ABC+R+X", "R+X", "ABC+Rntc+X"]), ("allpairs", ["ABC", "ABC+R+X", "R+X"])) for r in rs for m in ("lgb", "enet")]
-frame, rung, model = TASKS[int(sys.argv[1])]; print("task", frame, rung, model, flush=True)
+frame, rung, model = TASKS[int(sys.argv[1])]; LABEL = sys.argv[2] if len(sys.argv) > 2 else "z2"; assert LABEL in ("z2", "fc50i", "fc50ii"); print("task", frame, rung, model, "label", LABEL, flush=True)
 F = np.load(f"{B}/out/features.npz", allow_pickle=True); NT, NG = F["OK"].shape
-OK = F["OK"]; Zf = np.nan_to_num(F["Z"]); POS = OK & (np.abs(Zf) >= 2); FA = F["FA"]; LINK = FA[:, :, 0] > 0
+OK = F["OK"]; Zf = np.nan_to_num(F["Z"]); FA = F["FA"]
+if LABEL == "z2": POS = OK & (np.abs(Zf) >= 2)
+elif LABEL == "fc50i": POS = OK & ((F["LFC"] >= np.log2(1.5)) | (F["LFC"] <= -1.0))
+else: POS = OK & (np.abs(F["LFC"]) >= np.log2(1.5)); LINK = FA[:, :, 0] > 0
 ROW = OK & LINK if frame == "links" else OK; ti, gj = np.nonzero(ROW); y = POS[ti, gj].astype(int)
 blocks = []
 if "ABC" in rung: blocks.append(FA[ti, gj, :])
@@ -37,6 +40,6 @@ for a in range(5):
 for b in range(5):
     tr = DEV & (cfold != b); te = TST & (cfold == b); p, bi = fit_predict(tr, 0, te); test[te] = p; its.append(("test", -1, b, bi))
 assert np.isfinite(dev_main[DEV]).all() and np.isfinite(dev_tf[DEV]).all() and np.isfinite(test[TST]).all()
-tag = f"{frame}_{rung.replace('+', '_')}_{model}"
+tag = f"{frame}_{rung.replace('+', '_')}_{model}" + ("" if LABEL == "z2" else f"_{LABEL}")
 np.savez_compressed(f"{B}/out/pred_{tag}.npz", ti=ti, gj=gj, dev_main=dev_main, dev_tf=dev_tf, test=test)
 pd.DataFrame(its, columns=["split", "tf_fold", "chrom_fold", "trees"]).to_csv(f"{B}/out/trees_{tag}.tsv", sep="\t", index=False); print("done", tag, flush=True)

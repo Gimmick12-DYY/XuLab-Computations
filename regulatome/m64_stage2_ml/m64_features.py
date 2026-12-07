@@ -84,6 +84,13 @@ TFF = pd.DataFrame({"tf": TFS, "set": [SP[t] for t in TFS], "peaks_q005": NPK, "
 TFF.to_csv(f"{B}/tf_folds.tsv", sep="\t", index=False); h = hashlib.sha256(open(f"{B}/tf_folds.tsv", "rb").read()).hexdigest(); open(f"{B}/tf_folds.tsv.sha256", "w").write(h + "  tf_folds.tsv\n")
 print(TFF.groupby(["set", "fold"]).agg(n=("tf", "size"), peaks=("peaks_q005", "median"), links=("stage1_links", "sum")).to_string(), "\nsha256", h, flush=True)
 CF = pd.read_csv(f"{R}/m18_ml_v2/folds.tsv", sep="\t").set_index("gene")["fold"].reindex(UG); assert CF.notna().all(); CF = CF.values.astype(int)
+# fold-change label (m64 Amendment 1): log2((KD CP10k + 0.1)/(NTC CP10k + 0.1)), mean over the TF's units (m50 / m57)
+FU = np.load(f"{R}/m50_stage1_log2fc/out/unit_mean_cp10k.npz", allow_pickle=True); u_ = FU["units"].astype(str); g_ = pd.Series(np.arange(len(FU["genes"])), index=FU["genes"].astype(str)); g_ = g_[~g_.index.duplicated(keep="last")]; cc = g_.reindex(UG).values; mc = ~np.isnan(cc); ci = cc[mc].astype(int)
+AL = {"CBX1": "HP1", "CBX3": "HP1", "CBX5": "HP1", "ZUP1": "ZUFSP"}; D_ = {}
+for k, u in enumerate(u_):
+    t = AL.get(u.split("|")[0], u.split("|")[0]); a = np.full(NGn, np.nan); a[mc] = np.log2((FU["kd_cp10k"][k][ci] + .1) / (FU["ntc_cp10k"][k][ci] + .1)); D_.setdefault(t, []).append(a)
+LFC = np.nan_to_num(np.vstack([np.mean(D_[t], 0) for t in TFS])).astype(np.float32); LFC[~OK] = 0
+print("fold change 50 % (i) positives:", int((OK & ((LFC >= np.log2(1.5)) | (LFC <= -1))).sum()), "| (ii):", int((OK & (np.abs(LFC) >= np.log2(1.5))).sum()), flush=True)
 np.savez_compressed(f"{B}/out/features.npz", tfs=np.array(TFS), genes=UG, Z=Z.astype(np.float32), OK=OK, FA=FA, abc_names=np.array(ABCN), r_ext=r_ext, r_ntc=r_ntc, tf_ext=tf_ext, tf_ntc=tf_ntc,
-                    XX=XX, x_names=np.array(XN), tf_set=np.array([SP[t] for t in TFS]), tf_fold=np.array([fold.get(t, -1) for t in TFS]), chrom_fold=CF, npk=NPK)
+                    XX=XX, x_names=np.array(XN), tf_set=np.array([SP[t] for t in TFS]), tf_fold=np.array([fold.get(t, -1) for t in TFS]), chrom_fold=CF, npk=NPK, LFC=LFC)
 print("done", flush=True)

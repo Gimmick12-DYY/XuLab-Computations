@@ -4,20 +4,23 @@ import numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 sys.path.insert(0, "/work/users/d/y/dyy12/XuLab/figures_paletteC"); import regulome_palette as rp
 B = "/work/users/d/y/dyy12/XuLab/regulatome/m64_stage2_ml"; O = f"{B}/out"; PL = f"{B}/plots"
+LABEL = sys.argv[1] if len(sys.argv) > 1 else "z2"; SUF = "" if LABEL == "z2" else f"_{LABEL}"; LBL = {"z2": "|z| >= 2", "fc50i": "fold change 50 % (i): up >= 1.5x or down <= 0.5x", "fc50ii": "fold change 50 % (ii): up >= 1.5x or down <= 1/1.5x"}[LABEL]
 F = np.load(f"{O}/features.npz", allow_pickle=True); TFS = F["tfs"].astype(str); OK = F["OK"]; Zf = np.nan_to_num(F["Z"]); FA = F["FA"]; LINK = (FA[:, :, 0] > 0) & OK
-POS = OK & (np.abs(Zf) >= 2); UP = OK & (Zf >= 2); DN = OK & (Zf <= -2); SET = F["tf_set"].astype(str); NT, NG = OK.shape
+if LABEL == "z2": POS = OK & (np.abs(Zf) >= 2); UP = OK & (Zf >= 2); DN = OK & (Zf <= -2)
+else:
+    LF = F["LFC"]; UP = OK & (LF >= np.log2(1.5)); DN = OK & ((LF <= -1.0) if LABEL == "fc50i" else (LF <= -np.log2(1.5))); POS = UP | DN; SET = F["tf_set"].astype(str); NT, NG = OK.shape
 SETS = {"dev (43 TFs)": SET == "development", "test (20 TFs)": SET == "heldout", "all 63 TFs": np.ones(NT, bool)}
 LR = {"links": ["ABC", "ABC+R", "ABC+R+X", "R+X", "ABC+Rntc+X"], "allpairs": ["ABC", "ABC+R+X", "R+X"]}
 LAB = {"ABC": "ABC features only", "ABC+R": "ABC + RNA-seq", "ABC+R+X": "ABC + RNA-seq + other external", "R+X": "RNA-seq + other external (no ABC)", "ABC+Rntc+X": "side check: ABC + NTC pseudo-bulk + other external"}
 def load(frame, rung, model):
-    d = np.load(f"{O}/pred_{frame}_{rung.replace('+', '_')}_{model}.npz"); out = {}
+    d = np.load(f"{O}/pred_{frame}_{rung.replace('+', '_')}_{model}{SUF}.npz"); out = {}
     for k in ("dev_main", "dev_tf", "test"):
         M = np.full((NT, NG), np.nan); M[d["ti"], d["gj"]] = d[k]; out[k] = M
     return out
 def row(sel_tf, kept, extra):
     T = POS[sel_tf].sum(); ib = (kept & POS)[sel_tf].sum(); n = kept[sel_tf].sum(); ibu = (kept & UP)[sel_tf].sum(); ibd = (kept & DN)[sel_tf].sum()
     pt = [(kept[i] & POS[i]).sum() / kept[i].sum() * 100 for i in np.flatnonzero(sel_tf) if kept[i].sum()]; rt = [(kept[i] & POS[i]).sum() / POS[i].sum() * 100 for i in np.flatnonzero(sel_tf) if kept[i].sum() and POS[i].sum()]
-    return dict(extra, **{"TFs with a list": int((kept[sel_tf].sum(1) > 0).sum()), "list size (pairs)": int(n), "targets (|z| >= 2)": int(T), "in both": int(ib), "precision %": 100 * ib / max(n, 1), "recall %": 100 * ib / T,
+    return dict(extra, **{"TFs with a list": int((kept[sel_tf].sum(1) > 0).sum()), "list size (pairs)": int(n), "targets": int(T), "in both": int(ib), "precision %": 100 * ib / max(n, 1), "recall %": 100 * ib / T,
                           "per-TF median precision %": float(np.median(pt)) if pt else np.nan, "per-TF median recall %": float(np.median(rt)) if rt else np.nan,
                           "up: precision %": 100 * ibu / max(n, 1), "up: recall %": 100 * ibu / UP[sel_tf].sum(), "down: precision %": 100 * ibd / max(n, 1), "down: recall %": 100 * ibd / DN[sel_tf].sum()})
 def keep_per_tf(S, base, frac):
@@ -54,17 +57,19 @@ for sname, key, slab in SPLITS:
             rows.append(row(sel, keep_pooled(S, allb, sel, n1), {"frame": "all TF x gene pairs", "set": sname, "split": slab, "model": mm, "rung": LAB[rung], "keep": f"top {n1:,} pairs (= Stage 1 list size)"}))
             rows.append(row(sel, keep_pooled(S, allb, sel, n2), {"frame": "all TF x gene pairs", "set": sname, "split": slab, "model": mm, "rung": LAB[rung], "keep": f"top {n2:,} pairs (= number of targets)"}))
             rows.append(row(sel, keep_top_genes(S, allb, 2196), {"frame": "all TF x gene pairs", "set": sname, "split": slab, "model": mm, "rung": LAB[rung], "keep": "top 2,196 genes per TF"}))
+    rows.append({"frame": "reference", "set": sname, "split": slab, "rung": "share of all TF x gene pairs that are targets", "precision %": 100 * POS[sel].sum() / OK[sel].sum()})
+    rows.append({"frame": "reference", "set": sname, "split": slab, "rung": "share of all TF x gene pairs that are linked (Stage 1)", "precision %": 100 * LINK[sel].sum() / OK[sel].sum()})
     print(sname, slab, "done", flush=True)
 LD = pd.DataFrame(rows)
 # summary: Stage 1 links frame, LightGBM, per-TF keep, main split + test
-SM = LD[(LD.frame == "Stage 1 links") & (LD.split != "cross-validated, TF folds only (genes not held out)") & (LD.model.isin(["-", "LightGBM", "unfitted"])) & (~LD.keep.str.contains("pooled")) & (~LD.rung.str.startswith("side check"))]
+SM = LD[(LD.frame.isin(["Stage 1 links", "reference"])) & (LD.split != "cross-validated, TF folds only (genes not held out)") & (LD.model.isin(["-", "LightGBM", "unfitted"])) & (~LD.keep.fillna("").str.contains("pooled")) & (~LD.rung.str.startswith("side check"))]
 SM = SM[["set", "rung", "keep", "list size (pairs)", "in both", "precision %", "recall %", "per-TF median precision %", "per-TF median recall %"]]
 # per TF: Stage 1 and ABC + R + X LightGBM top 50 % per TF (main split for dev, test split for test)
 PT = []
 S_dev = load("links", "ABC+R+X", "lgb"); 
 for i, t in enumerate(TFS):
     S = S_dev["test"] if SET[i] == "heldout" else S_dev["dev_main"]; g = np.flatnonzero(LINK[i]); k50 = keep_per_tf(S, LINK & (np.arange(NT) == i)[:, None], 0.5)[i]
-    PT.append({"TF": t, "set": "test" if SET[i] == "heldout" else "dev", "peaks (q <= 0.05)": int(F["npk"][i]), "Stage 1 links": len(g), "targets (|z| >= 2)": int(POS[i].sum()), "Stage 1 in both": int((LINK[i] & POS[i]).sum()),
+    PT.append({"TF": t, "set": "test" if SET[i] == "heldout" else "dev", "peaks (q <= 0.05)": int(F["npk"][i]), "Stage 1 links": len(g), "targets": int(POS[i].sum()), "Stage 1 in both": int((LINK[i] & POS[i]).sum()),
                "Stage 1 precision %": 100 * (LINK[i] & POS[i]).sum() / len(g) if len(g) else np.nan, "Stage 1 recall %": 100 * (LINK[i] & POS[i]).sum() / max(POS[i].sum(), 1),
                "model top 50 %: kept": int(k50.sum()), "model top 50 %: in both": int((k50 & POS[i]).sum()), "model top 50 %: precision %": 100 * (k50 & POS[i]).sum() / k50.sum() if k50.sum() else np.nan, "model top 50 %: recall %": 100 * (k50 & POS[i]).sum() / max(POS[i].sum(), 1)})
 PT = pd.DataFrame(PT)
@@ -77,7 +82,8 @@ NOTES = ["Stage 2 (m64 SPEC.md): a model scores Stage 1 ABC links (lab MACS2 pea
          "TFs without any Stage 1 link (%d of 63: %s) contribute nothing to the Stage 1 links frame but their targets count in recall." % (int((LINK.sum(1) == 0).sum()), ", ".join(TFS[LINK.sum(1) == 0])),
          "All TF x gene pairs frame: the same features with link = no and ABC features empty for non-links; top N pairs pooled over the TFs of the set.",
          "LightGBM fixed settings (no grid), early stopping on an inner validation TF fold; elastic-net logistic as linear reference."]
-OUTX = f"{O}/stage2_ml_precision_recall.xlsx"
+NOTES.insert(0, f"Label (Perturb-seq targets) in this file: {LBL}.")
+OUTX = f"{O}/stage2_ml_precision_recall{SUF}.xlsx"
 with pd.ExcelWriter(OUTX) as w:
     SM.to_excel(w, sheet_name="summary", index=False); PT.to_excel(w, sheet_name="per_TF", index=False); LD.to_excel(w, sheet_name="ladder", index=False); pd.DataFrame({"note": NOTES}).to_excel(w, sheet_name="notes", index=False)
 # curves
@@ -100,11 +106,11 @@ for mode in ("slide", "paper"):
         for k, c in COL.items():
             a = CUR[sname][k]; ax.plot(a[:, 0], a[:, 1], color=c, ls="--" if k.startswith("Stage 1") else "-", label=k)
         r_, p_ = CUR[sname]["stage1"]; ax.plot([r_], [p_], "o", color=Pp.neutral.ink, ms=9 if sl else 4, zorder=5); ax.annotate(f"Stage 1 list\n{p_:.1f} % / {r_:.1f} %", (r_, p_), xytext=(-8, 14), textcoords="offset points", ha="right", fontsize=12 if sl else 6)
-        ax.set_xlabel("recall (% of |z| ≥ 2 targets)"); ax.set_title(sname.replace("dev", "development TFs, cross-validated").replace("test (20 TFs)", "test TFs (20), scored once"), loc="left")
+        ax.set_xlabel("recall (% of |z| ≥ 2 targets)" if LABEL == "z2" else "recall (% of fold-change targets)"); ax.set_title(sname.replace("dev", "development TFs, cross-validated").replace("test (20 TFs)", "test TFs (20), scored once"), loc="left")
         ax.set_xlim(0, None); ax.set_ylim(0, None)
     axs[0].set_ylabel("precision (% of kept links)"); axs[1].legend(loc="upper right")
     os.makedirs(PL, exist_ok=True)
-    for ext in ("png", "pdf", "svg"): fig.savefig(f"{PL}/stage2_precision_recall_curve_{mode}.{ext}", dpi=300 if sl else 600)
+    for ext in ("png", "pdf", "svg"): fig.savefig(f"{PL}/stage2_precision_recall_curve{SUF}_{mode}.{ext}", dpi=300 if sl else 600)
     plt.close(fig)
 pd.set_option("display.width", 250); pd.set_option("display.max_columns", 20); pd.set_option("display.max_rows", 500)
 print(SM.round(2).to_string(index=False)); print("done")
