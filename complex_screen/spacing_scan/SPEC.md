@@ -1,4 +1,11 @@
-# Spacing / orientation scan on the frozen v2 candidates: frozen spec (v1, 2026-12-07)
+# Spacing / orientation scan on the frozen v2 candidates: frozen spec (v2, 2026-12-07)
+
+**v2 scope change (user, 2026-12-07, before any scan ran):** the full 1,198 list is not scanned. Run only the
+v2 candidates with structural support: AF3 5-seed strong/weak OR Boltz strong/weak (union, 128 pairs),
+independent of the motif step. Comparison set: v2 candidates without structural support, matched 1:1 per
+decile of log10 co-bound windows (same seed). Positive controls kept: NFYA-RBBP4, FOXK1-MLX, HOXD10-SREBF2,
+MLX-MSX2 (the CAP-SELEX ones are underpowered: 1, 0 and no windows with both motifs, see capselex/).
+Item 7 below describes the v1 control set and applies only with `--scope all`. Everything else is unchanged.
 
 Written and committed before the run. Any change to a rule below needs a new spec version and a note of why.
 

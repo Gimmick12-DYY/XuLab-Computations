@@ -102,6 +102,11 @@ def cmd_prepare(a):
     cand = pd.read_csv(cfg["candidates"], sep="\t")
     tri = pd.read_csv(cfg["triple"], sep="\t")
     cand_set = set(cand.loc[cand.candidate.astype(str) == "True", "pair"])
+    struct = cand.af3_5seed_final.isin(["strong", "weak"]) | cand.boltz_tier.isin(["strong", "weak"])
+    struct_set = cand_set & set(cand.loc[struct, "pair"])
+    if a.scope == "structural":  # user 2026-12-07: only v2 pairs with AF3 5-seed or Boltz support (strong/weak)
+        unsupported = cand_set - struct_set
+        cand_set = struct_set
     known = set(allp.loc[allp.known.astype(str) == "True", "pair"]) if "known" in allp else set()
     nfam = mot.groupby("pair").size()
     allp["n_families"] = allp.pair.map(nfam).fillna(0).astype(int)
@@ -109,6 +114,9 @@ def cmd_prepare(a):
     tfs = sorted(set(allp.tf_a) | set(allp.tf_b))
     nopk = [t for t in tfs if len(peaks(cfg, t)) == 0]
     todo = allp[~allp.tf_a.isin(nopk) & ~allp.tf_b.isin(nopk)]
+    if a.scope == "structural":  # only the pairs that can enter this run
+        need = cand_set | unsupported | set((a.extra_pairs or "").split(","))
+        todo = todo[todo.pair.isin(need)]
     print(f"TFs without peaks (skipped): {', '.join(nopk)}; counting windows for {len(todo)} pairs", flush=True)
     for t in tfs:  # warm the cache before forking
         peaks(cfg, t)
@@ -123,18 +131,22 @@ def cmd_prepare(a):
     # depth-matched controls: pairs below 0.75 (best_pct), not candidates, not known, same testability rules;
     # matched to the candidates' distribution of co-bound windows (deciles of log10), fixed seed
     ok = (allp.n_families >= 2) & (allp.cobound_windows >= 1)
-    c_pool = allp[ok & (allp.best_pct < 0.75) & ~allp.pair.isin(cand_set) & ~allp.pair.isin(known)].copy()
+    if a.scope == "structural":  # comparison: v2 candidates without structural support, matched 1:1 per bin
+        c_pool = allp[ok & allp.pair.isin(unsupported)].copy()
+    else:
+        c_pool = allp[ok & (allp.best_pct < 0.75) & ~allp.pair.isin(cand_set) & ~allp.pair.isin(known)].copy()
     c_ref = allp[ok & (allp.group == "candidate")]
     edges = np.quantile(np.log10(c_ref.cobound_windows), np.linspace(0, 1, SPEC["control_bins"] + 1))
     edges[0], edges[-1] = -np.inf, np.inf
     bin_of = lambda x: np.clip(np.searchsorted(edges, np.log10(x), side="right") - 1, 0, SPEC["control_bins"] - 1)
     c_pool["bin"] = bin_of(c_pool.cobound_windows)
     rng = np.random.default_rng(SPEC["control_seed"])
-    per_bin = SPEC["n_controls"] // SPEC["control_bins"]
+    ref_bins = np.bincount(bin_of(c_ref.cobound_windows), minlength=SPEC["control_bins"])
     picked = []
     for k in range(SPEC["control_bins"]):
+        n_k = int(ref_bins[k]) if a.scope == "structural" else SPEC["n_controls"] // SPEC["control_bins"]
         g = c_pool[c_pool.bin == k].pair.to_numpy()
-        picked += list(rng.choice(g, size=min(per_bin, len(g)), replace=False))
+        picked += list(rng.choice(g, size=min(n_k, len(g)), replace=False))
     allp.loc[allp.pair.isin(picked), "group"] = "control"
     extra = [x for x in (a.extra_pairs or "").split(",") if x]  # positive-control pairs (not in any comparison)
     allp.loc[allp.pair.isin(extra) & (allp.group == ""), "group"] = "positive_control"
@@ -498,6 +510,8 @@ def main():
         p.add_argument(f"--{k}", required=True)
     p.add_argument("--peak-pattern", default="TF.{tf}_peaks.q005.narrowPeak")
     p.add_argument("--cpus", type=int, default=1)
+    p.add_argument("--scope", choices=["structural", "all"], default="structural",
+                   help="structural: v2 pairs with AF3 5-seed or Boltz strong/weak support (default); all: the 1,198")
     p.add_argument("--extra-pairs", help="comma-separated positive-control pairs, run but kept out of comparisons")
     for name in ("scan", "status", "merge"):
         q = sub.add_parser(name)
