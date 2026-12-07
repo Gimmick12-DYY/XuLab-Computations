@@ -25,6 +25,11 @@ cluster is the usual cause of "unchanged output."
 
 ## Log (newest first)
 
+### 2026-12-07 — Regulome Stage 1 closed; Stage 2 redefined as the ML model (m64)
+- **Context:** Yuyang fixed the Stage 1 settings and moved to Stage 2: "Yep we can use |z| >=2 as the cutoff, and let's move to stage 2: Machine learning with external information".
+- **Change:** Stage 1 closed on links = lab MACS2 peaks q <= 0.05, promoter + ABC + 10 kb; Perturb-seq targets = |z| >= 2 (m23 z, top-25 % sgRNA cells, 63 TFs, 11,228 genes). Stage 1 numbers (m57 report_q05): 183,470 links, 17,820 in both, precision 9.71 %, recall 27.86 %. Stage 2 is now the ML model built on the Stage 1 ABC result plus external data (bulk HEK293T RNA-seq from GEO GSE197081 / GSE135505, ATAC, H3K27ac, Hi-C/ABC, gene annotation); this replaces the 2026-11-18 definition (coordinated binding). Motif, coordinated binding and co-binding are Stage 3. Final test TFs = split_v1 held-out TFs among the 63 (20), scored once.
+- **Files:** regulatome/m64_stage2_ml/SPEC.md; data/rnaseq_hek293t/.
+
 ### 2026-11-11 — Figure 5 Step 2 Regulome model with Perturb-seq train/test separation (m7_step2): null on both targets
 - **Context:** Fit the Regulome model (elastic net, LightGBM, small network) on train and validation chromosomes only, with a declared rule (SPEC.md section 7), train-only centring, two reference predictors, and pseudo-TF and mis-paired controls. Canonical Hi-C ABC links are primary; power-law is the sensitivity arm.
 - **Change:** regulatome/m7_step2/: chromosome gene split and 5 TF folds, committed with sha256; features for raw and imputed binding on both link sets; 3,108 fits; freeze 203c542 (Amendment 5); test scoring once (jobs 8864797-8864801).
