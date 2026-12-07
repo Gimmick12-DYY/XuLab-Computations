@@ -25,6 +25,11 @@ cluster is the usual cause of "unchanged output."
 
 ## Log (newest first)
 
+### 2026-12-07 — Perturb-seq benchmark changed to fold change 50 % (replaces |z| >= 2)
+- **Context:** Yuyang (PI suggestion): "let's instead use 50% up-regulation and 50% down-regulation"; then "No we want this, I think that is very reasonable, the original one is not good, the main problem will be the fact that why our ABC modeling being so bad".
+- **Change:** Perturb-seq targets = fold change >= 1.5x up or <= 0.5x down (mean CP10k in the top-25 % sgRNA cells vs GEM-weighted NTC, pseudocount 0.1, m50); symmetric (down <= 1/1.5x) and |z| >= 2 reported beside it. Stage 2 (m64) main label switched to it (Amendment 1); m65b adds the fold-change table and a per-gene CV to m65_fc15_cv; m66 diagnoses the low precision (reproducibility, expression, promiscuous genes, list overlap, link type and distance, per-TF covariates, bulk ChIP).
+- **Files:** regulatome/m64_stage2_ml/SPEC.md, regulatome/m65b_fc50_table/, regulatome/m66_abc_diagnosis_fc50/.
+
 ### 2026-12-07 — Regulome Stage 1 closed; Stage 2 redefined as the ML model (m64)
 - **Context:** Yuyang fixed the Stage 1 settings and moved to Stage 2: "Yep we can use |z| >=2 as the cutoff, and let's move to stage 2: Machine learning with external information".
 - **Change:** Stage 1 closed on links = lab MACS2 peaks q <= 0.05, promoter + ABC + 10 kb; Perturb-seq targets = |z| >= 2 (m23 z, top-25 % sgRNA cells, 63 TFs, 11,228 genes). Stage 1 numbers (m57 report_q05): 183,470 links, 17,820 in both, precision 9.71 %, recall 27.86 %. Stage 2 is now the ML model built on the Stage 1 ABC result plus external data (bulk HEK293T RNA-seq from GEO GSE197081 / GSE135505, ATAC, H3K27ac, Hi-C/ABC, gene annotation); this replaces the 2026-11-18 definition (coordinated binding). Motif, coordinated binding and co-binding are Stage 3. Final test TFs = split_v1 held-out TFs among the 63 (20), scored once.
