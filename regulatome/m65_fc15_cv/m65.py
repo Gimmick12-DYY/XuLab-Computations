@@ -42,10 +42,10 @@ for i, t in enumerate(TFS):
     M, Un = [], []
     for k in range(NDRAW):
         dr = np.concatenate([rng.choice(bydec[d], min(n, len(bydec[d])), replace=False) for d, n in need.items()])
-        M.append(cvs(i, dr)); Un.append(cvs(i, rng.choice(pool, len(G), replace=False)))
+        M.append(cvs(i, dr)); Un.append(cvs(i, rng.choice(pool, min(len(G), len(pool)), replace=False)))
         if k == 0: keep_draw[t] = dr
     M, Un = np.array(M), np.array(Un)
-    per.append(dict(TF=t, linked_genes=len(G), cv_abc=obs[0], cv_random_mean=M[:, 0].mean(), cv_random_median=np.median(M[:, 0]), cv_ratio=obs[0] / M[:, 0].mean(),
+    per.append(dict(TF=t, linked_genes=len(G), random_set_size=len(keep_draw[t]), non_linked_pool=len(pool), cv_abc=obs[0], cv_random_mean=M[:, 0].mean(), cv_random_median=np.median(M[:, 0]), cv_ratio=obs[0] / M[:, 0].mean(),
                     p_cv=(1 + (M[:, 0] >= obs[0]).sum()) / (NDRAW + 1), sd_log2fc_abc=obs[1], sd_log2fc_random_mean=M[:, 1].mean(), p_sd=(1 + (M[:, 1] >= obs[1]).sum()) / (NDRAW + 1),
                     share_50pct_abc=obs[2], share_50pct_random_mean=M[:, 2].mean(), p_share=(1 + (M[:, 2] >= obs[2]).sum()) / (NDRAW + 1),
                     cv_random_unmatched_mean=Un[:, 0].mean(), p_cv_unmatched=(1 + (Un[:, 0] >= obs[0]).sum()) / (NDRAW + 1)))
