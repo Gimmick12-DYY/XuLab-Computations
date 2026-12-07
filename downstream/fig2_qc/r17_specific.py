@@ -177,6 +177,6 @@ for V, D_ in (("A", A), ("B", B)):
     ac, _ = agg(chip, blk)
     imp = imp_prof(c, s, 10)
     names = np.array([f"{t} ChIP-specific ({V})" for t in TFS] + ["random ATAC control"])
-    np.savez_compressed(SD / f"tornado17_{V}.npz", tfs=np.array(TFS), block=blk, block_n=np.bincount(blk, minlength=7), block_names=names,
+    np.savez_compressed(SD / f"tornado17_{V}.npz", tfs=np.array(TFS), chrom=c, summit=s, block=blk, block_n=np.bincount(blk, minlength=7), block_names=names,
                         chip=chip, ratio_pool=rp.astype(np.float32), imp=imp, agg_n=nb, agg_chip=ac, agg_pool=ap, agg_bg5=a5)
 print("done")

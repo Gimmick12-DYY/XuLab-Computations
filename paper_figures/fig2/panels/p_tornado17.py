@@ -70,5 +70,16 @@ def main(src, out):
                    [(z[key][i], f"{t}\nlog2 {lab}", DIV, x2, True) for i, t in enumerate(tfs)]
             render(an, nm, cols, f"fig2_tornado_r17{V}{suf}", f"Round 17{V}, rows averaged in groups (≤ 50 per block): bulk ChIP CPM; log2 {lab}" +
                    (" (all 6 thinned to ZNF777 depth, 3 seeds)" if "bg5" in key else ""), out)
+        fi = Path(src) / f"tornado17_{V}_input.npz"
+        if fi.exists():
+            zi = np.load(fi); lb = [str(x) for x in zi["labels"]]
+            dvs = ["input" in l for l in lb]
+            ci = [(zi["chip_in"][i] if dvs[i] else sm(zi["chip_in"][i]), lb[i], DIV if dvs[i] else CHIPC, x2, dvs[i]) for i in range(6)]
+            render(bn, nm, ci + [(z["ratio_pool"][i], f"{t}\nlog2 ours/pool", DIV, x2, True) for i, t in enumerate(tfs)],
+                   f"fig2_tornado_r17{V}_input", f"Round 17{V}: bulk log2 ChIP/input (ZNF282: CPM, no input); our TF / 78-TF pool, log2", out)
+            ca = [(zi["agg_chip_in"][i], lb[i], DIV if dvs[i] else CHIPC, x2, dvs[i]) for i in range(6)]
+            for key, lab, suf in (("agg_pool", "ours/pool", "_input_agg"), ("agg_bg5", "ours/other 5", "_input_bg5_agg")):
+                render(an, nm, ca + [(z[key][i], f"{t}\nlog2 {lab}", DIV, x2, True) for i, t in enumerate(tfs)],
+                       f"fig2_tornado_r17{V}{suf}", f"Round 17{V}, rows averaged (≤ 50 groups per block): bulk log2 ChIP/input (ZNF282 CPM); log2 {lab}", out)
         render(bn, nm, [(z["imp"][i].astype(float), f"{t}\nours (imputed)", IMPC, ["-10 kb", "0", "+10 kb"], False) for i, t in enumerate(tfs)],
                f"fig2_tornado_r17{V}_imputed", f"Round 17{V}, same rows: our imputed (Mdrop5, 1 kb bins; grey = outside mask)", out)
