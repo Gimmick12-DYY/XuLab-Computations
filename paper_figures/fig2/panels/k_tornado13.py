@@ -64,6 +64,12 @@ def main(src, out):
         z = np.load(f); tfs = [str(t) for t in z["tfs"]]; x2 = ["-2 kb", "0", "+2 kb"]
         cols = [(sm(z["chip"][i]), f"{t}\nChIP", CHIPC, x2) for i, t in enumerate(tfs)] + [(sm(z["raw"][i]), f"{t}\nours (raw)", OURC, x2) for i, t in enumerate(tfs)]
         tornado(z, cols, "fig2_tornado_ourdiff_raw", "Sites differential in OUR raw data (one TF vs the other 5, BH q < 0.05, FC > 2), ±2 kb: bulk ChIP (grey), our raw (red)", out)
+    for tag, lab in (("", "summit ±250 bp sites"), ("_2kb", "2 kb windows")):
+        f = Path(src) / f"tornado13_ourdiff_raw_fulldepth{tag}.npz"
+        if f.exists():
+            z = np.load(f); tfs = [str(t) for t in z["tfs"]]; x2 = ["-2 kb", "0", "+2 kb"]
+            cols = [(sm(z["chip"][i]), f"{t}\nChIP", CHIPC, x2) for i, t in enumerate(tfs)] + [(sm(z["raw"][i]), f"{t}\nours (raw)", OURC, x2) for i, t in enumerate(tfs)]
+            tornado(z, cols, f"fig2_tornado_ourdiff_raw_fulldepth{tag}", f"Differential in OUR raw data at full depth ({lab}; one TF vs other 5, BH q < 0.05, FC > 2): bulk ChIP (grey), our raw (red)", out)
     f = Path(src) / "tornado13_ourdiff_imputed.npz"
     if f.exists():
         z = np.load(f); tfs = [str(t) for t in z["tfs"]]
