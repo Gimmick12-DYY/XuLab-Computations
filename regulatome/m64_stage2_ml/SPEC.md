@@ -34,3 +34,6 @@ Dev numbers are cross-validated; test numbers are one-time; each with its Stage 
 
 ## Outputs
 ~/Desktop/HEK293T-ATGTAG/perturbseq_matrix/stage2_ml/stage2_ml_precision_recall.xlsx (sheets summary, per_TF, ladder, notes); ~/Desktop/HEK293T-ATGTAG/Figure5/stage2_ml/stage2_precision_recall_curve_{slide,paper} (palette C, Arial, slide labels >= 12 pt). Scripts m64_features.py, m64_fit.py, m64_summary.py, run_*.sbatch.
+
+## Amendment 1 (2026-12-07, before any fit; user: "let's instead use 50% up-regulation and 50% down-regulation" and "No we want this, I think that is very reasonable, the original one is not good")
+Main label = fold change 50 %, definition (i): up >= 1.5x or down <= 0.5x; fold change = log2((KD mean CP10k + 0.1)/(GEM-weighted NTC mean CP10k + 0.1)) averaged over the TF's units (m50), stored as LFC in features.npz. Beside it, same features, split, rungs, models and metrics, each its own fit array and summary: (ii) symmetric, up >= 1.5x or down <= 1/1.5x; and |z| >= 2 (secondary). Outputs carry the suffix _fc50i / _fc50ii (none for |z| >= 2). Up / down = sign of the fold change (of z for |z| >= 2). Tables add two reference lines per set: share of all TF-gene pairs that are targets, share of all pairs that are linked.
