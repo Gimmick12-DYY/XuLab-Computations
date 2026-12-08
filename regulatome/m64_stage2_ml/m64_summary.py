@@ -101,14 +101,14 @@ COL = {"Stage 1 order by peak signalValue": "#8C8C8C", LAB["ABC"]: "#D98C1F", LA
 for mode in ("slide", "paper"):
     Pp = rp.use(); sl = mode == "slide"
     if sl: plt.rcParams.update({"font.size": 14, "axes.labelsize": 14, "axes.titlesize": 14, "xtick.labelsize": 13, "ytick.labelsize": 13, "legend.fontsize": 12, "axes.linewidth": 0.9, "lines.linewidth": 2.0})
-    fig, axs = plt.subplots(1, 2, figsize=(12.9, 5.6) if sl else (7.2, 3.0), sharey=True); fig.subplots_adjust(left=0.07, right=0.99, bottom=0.13, top=0.9, wspace=0.08)
+    fig, axs = plt.subplots(1, 2, figsize=(12.9, 5.6) if sl else (7.2, 3.0), sharey=False); fig.subplots_adjust(left=0.07, right=0.99, bottom=0.13, top=0.9, wspace=0.08)
     for ax, sname in zip(axs, CUR):
         for k, c in COL.items():
             a = CUR[sname][k]; ax.plot(a[:, 0], a[:, 1], color=c, ls="--" if k.startswith("Stage 1") else "-", label=k)
-        r_, p_ = CUR[sname]["stage1"]; ax.plot([r_], [p_], "o", color=Pp.neutral.ink, ms=9 if sl else 4, zorder=5); ax.annotate(f"Stage 1 list\n{p_:.1f} % / {r_:.1f} %", (r_, p_), xytext=(-8, 14), textcoords="offset points", ha="right", fontsize=12 if sl else 6)
+        r_, p_ = CUR[sname]["stage1"]; ax.plot([r_], [p_], "o", color=Pp.neutral.ink, ms=9 if sl else 4, zorder=5); ax.annotate(f"Stage 1 list\n{p_:.1f} % / {r_:.1f} %", (r_, p_), xytext=(-10, -34), textcoords="offset points", ha="right", fontsize=12 if sl else 6)
         ax.set_xlabel("recall (% of |z| ≥ 2 targets)" if LABEL == "z2" else "recall (% of fold-change targets)"); ax.set_title(sname.replace("dev", "development TFs, cross-validated").replace("test (20 TFs)", "test TFs (20), scored once"), loc="left")
-        ax.set_xlim(0, None); ax.set_ylim(0, None)
-    axs[0].set_ylabel("precision (% of kept links)"); axs[1].legend(loc="upper right")
+        ax.set_xlim(0, None); ax.set_ylim(0, 1.08 * max(np.nanmax(CUR[sname][k][:, 1]) for k in COL))
+    axs[0].set_ylabel("precision (% of kept links)"); axs[0].legend(loc="upper right")
     os.makedirs(PL, exist_ok=True)
     for ext in ("png", "pdf", "svg"): fig.savefig(f"{PL}/stage2_precision_recall_curve{SUF}_{mode}.{ext}", dpi=300 if sl else 600)
     plt.close(fig)
