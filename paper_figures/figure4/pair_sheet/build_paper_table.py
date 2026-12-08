@@ -107,6 +107,11 @@ def main():
     ap.add_argument("--spacing", default=str(DEFAULT_SPACING))
     ap.add_argument("--png", default="")
     ap.add_argument("--readme-note", default="")
+    ap.add_argument("--words", default="", help="per-pair word table (denovo_funnel.py pair_denovo_motif_1198.tsv); default: pairs.tsv specific words")
+    ap.add_argument("--word-prefix", default="heldout", help="column prefix in --words (heldout or discovery)")
+    ap.add_argument("--matrices", default="", help="PWMs of the --words pairs (motif_matrices_denovo.tsv); default motif_matrices_specific.tsv")
+    ap.add_argument("--logo-dir", default="", help="logo folder; logos missing there are drawn (build_pair_sheet.draw_pair); default png_specific")
+    ap.add_argument("--funnel-lines", default="", help="text file whose lines replace the README funnel block")
     a = ap.parse_args()
 
     groups, order = {}, []
@@ -117,7 +122,13 @@ def main():
             groups[x[0]] = x[1] if len(x) > 1 else ""
     C = pd.read_csv(CS / "candidates_frozen_v2/candidates_all3081.tsv", sep="\t").set_index("pair")
     P = pd.read_csv(HERE / "pairs.tsv", sep="\t", keep_default_na=False).set_index("pair")
-    M = pd.read_csv(HERE / "motif_matrices_specific.tsv", sep="\t")
+    M = pd.read_csv(a.matrices or HERE / "motif_matrices_specific.tsv", sep="\t")
+    WD = pd.read_csv(a.words, sep="\t").set_index("pair") if a.words else None
+    LOGO = Path(a.logo_dir) if a.logo_dir else HERE / "png_specific"
+    LOGO.mkdir(parents=True, exist_ok=True)
+    a.logo_path = LOGO
+    import build_pair_sheet as BPS
+    DNA = BPS.dna_map()
     FAM = pd.read_csv(PM / "per_tf_raw/denovo_families.tsv", sep="\t").set_index("family").n_tf
     SP = spacing_table(a.spacing)
     tmp = HERE / "_tmp_paper"
@@ -137,6 +148,20 @@ def main():
     rows = []
     for p in order:
         c, r = C.loc[p], (P.loc[p] if p in P.index else None)
+        if WD is not None:   # words, family counts and AF3 values from the given word table / AF3 score files, not pairs.tsv
+            w, x = WD.loc[p], a.word_prefix
+            wa, wb = w.get(f"{x}_word_A", ""), w.get(f"{x}_word_B", "")
+            wa, wb = ("" if pd.isna(wa) else wa), ("" if pd.isna(wb) else wb)
+            ns, mi, mp = BPS.af3_seeds(p)
+            r = pd.Series(dict(specific_motif_A=wa, specific_motif_B=wb, af3_seeds_strong="" if pd.isna(ns) else ns, af3_median_iptm="" if pd.isna(mi) else mi,
+                               af3_median_ipsae="" if pd.isna(mp) else mp, dna_included=DNA.get(frozenset((c.tf_a, c.tf_b)), "not tested")))
+            g = M[M.pair == p]
+            png = LOGO / f"{p}.png"
+            if wa and not png.exists() and len(g):
+                ma = dict(cons=wa, M=g[g.tf == "A"].sort_values("position")[["A", "C", "G", "T"]].values)
+                mb = dict(cons=wb, M=g[g.tf == "B"].sort_values("position")[["A", "C", "G", "T"]].values)
+                BPS.draw_pair(dict(pair=p, tf_A=c.tf_a, tf_B=c.tf_b, category="novel AF3 " + str(c.af3_5seed_final), q=float(w[f"{x}_q"])), ma, mb,
+                              w[f"{x}_orientation"], png, q_col="q")
         sp = SP.get(p, {})
         nf = lambda w: (int(FAM.get(int(fam[w][0].replace("fam", "")), 0)) if w in fam else 0)
         kn = lambda w: (kname.get(known[w][0], known[w][0]) if w in known else "none")
@@ -146,7 +171,8 @@ def main():
             "TF A": c.tf_a, "TF B": c.tf_b, "Tier": c.af3_5seed_final, "Top correlation percentile": round(float(c.best_pct), 4),
             "Matrix of top percentile": c.best_matrix,
             "Shared de novo word TF A": r.specific_motif_A if r is not None else "", "Shared de novo word TF B": r.specific_motif_B if r is not None else "",
-            "Panel TFs sharing the word (A / B)": f"{nf(p + '|A')} / {nf(p + '|B')}",
+            "Panel TFs sharing the word (A / B)": (f"{int(WD.loc[p, a.word_prefix + '_family_n_tf_A'])} / {int(WD.loc[p, a.word_prefix + '_family_n_tf_B'])}"
+                                                   if WD is not None and r.specific_motif_A else ("" if WD is not None else f"{nf(p + '|A')} / {nf(p + '|B')}")),
             "Motif logo": "",
             "Spacing status": sp.get("status", ""), "Spacing orientation": sp.get("orientation", ""),
             "Spacing gap (bp)": "" if pd.isna(sp.get("gap", np.nan)) else int(sp["gap"]),
@@ -165,7 +191,7 @@ def main():
     R = pd.DataFrame(rows)
     write_xlsx(R, a)
     if a.png:
-        render_png(R, a.png)
+        render_png(R, a.png, a.logo_path)
     print(R[COLS[:8] + COLS[9:]].to_string(index=False))
 
 
@@ -179,15 +205,18 @@ def write_xlsx(R, a):
     lines = [("TF-pair table, Figure 4 (HEK293T)", True), ("", False)]
     if a.readme_note:
         lines += [(a.readme_note, False), ("", False)]
-    lines += [("Funnel", True),
+    if a.funnel_lines:
+        lines += [("Funnel", True)] + [(l.rstrip("\n"), False) for l in open(a.funnel_lines) if l.strip()]
+    if not a.funnel_lines:
+        lines += [("Funnel", True),
               ("3,081 panel TF pairs (79 TFs)", False),
               ("-> 1,198 candidates: top correlation percentile >= 0.75 over the five element-set matrices, known pairs removed (candidates_frozen_v2)", False),
               ("-> 671 with a shared specific motif: a motif at p <= 0.05 in both TFs on both chromosome halves (HOMER known + 2,528-motif DB), "
                "generic / Tn5-flagged motifs and Codebook artifact matches removed", False),
               ("-> AF3 5-seed run on 65 of the 1,198 (only pairs >= 0.60 were run): 19 strong, 45 weak, 1 none", False),
               ("-> 15 triple-validated at strong = correlation + shared motif + AF3 strong (39 with AF3 strong or weak)", False),
-              ("Boltz-2 (annotation, not a gate): 69 of the 1,198 hit (23 strong + 46 weak); 2 of the 15 triple-validated pairs are Boltz weak, none Boltz strong.", False),
-              ("", False), ("Cutoffs", True),
+              ("Boltz-2 (annotation, not a gate): 69 of the 1,198 hit (23 strong + 46 weak); 2 of the 15 triple-validated pairs are Boltz weak, none Boltz strong.", False)]
+    lines += [("", False), ("Cutoffs", True),
               ("Correlation: top percentile >= 0.75.", False),
               ("Shared motif: p <= 0.05 in both TFs, both chromosome halves; specific = not generic / Tn5-flagged, no Codebook artifact match (Tomtom q <= 0.05).", False),
               ("AF3 5-seed: strong = at least 3 of 5 seeds with ipSAE >= 0.3 and ipTM >= 0.4; weak = not strong and max ipSAE >= 0.1.", False),
@@ -215,7 +244,7 @@ def write_xlsx(R, a):
         for j, c in enumerate(COLS, 1):
             x = ws.cell(i, j, r[c])
             x.font, x.alignment = Font(name="Arial", size=10), Alignment(vertical="center", horizontal="center", wrap_text=True)
-        png = HERE / "png_specific" / f"{r['pair']}.png"
+        png = a.logo_path / f"{r['pair']}.png"
         if png.exists():
             im = XLImage(str(png))
             im.width, im.height = 177, 141
@@ -230,7 +259,7 @@ def write_xlsx(R, a):
     wb.save(a.out)
 
 
-def render_png(R, out):
+def render_png(R, out, logo_dir=HERE / "png_specific"):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -252,7 +281,7 @@ def render_png(R, out):
             ax.add_patch(plt.Rectangle((0, y0), x[-1], rh, color="#f6f6f6"))
         for j, c in enumerate(show):
             if c == "Motif logo":
-                png = HERE / "png_specific" / f"{r['pair']}.png"
+                png = logo_dir / f"{r['pair']}.png"
                 if png.exists():
                     ax.imshow(mpimg.imread(png), extent=(x[j] + 0.05, x[j] + w[j] - 0.05, y0 + 0.03, y0 + rh - 0.03), aspect="auto", zorder=3)
                 continue

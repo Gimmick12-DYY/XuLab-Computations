@@ -1,0 +1,1199 @@
+pair	tf_a	tf_b	best_pct	best_matrix	boltz_tier	af3_5seed	motif_heldout	motif_discovery	note	discovery_word_A	discovery_word_B	discovery_q	discovery_orientation	discovery_id_A	discovery_id_B	discovery_family_n_tf_A	discovery_family_n_tf_B	discovery_n_word_pairs	heldout_word_A	heldout_word_B	heldout_q	heldout_orientation	heldout_id_A	heldout_id_B	heldout_family_n_tf_A	heldout_family_n_tf_B	heldout_n_word_pairs	motif_db_v2
+ADNP-DR1	ADNP	DR1	0.8289	enhancer	none	not_run	fail	fail																				pass
+ADNP-E4F1	ADNP	E4F1	0.9604	enhancer	none	not_run	fail	fail																				pass
+ADNP-EPAS1	ADNP	EPAS1	0.8111	TSS	none	weak	fail	pass		AWRMVRMKRWWS	ATGCCGAG	0.0126062	+	ADNP_35	EPAS1_50	2.0	2.0	2.0										pass
+ADNP-ETS2	ADNP	ETS2	0.8186	repressive	none	not_run	fail	pass		TGGGTCTAAA	GTGGGTCCAA	0.0303303	+	ADNP_19	ETS2_20	5.0	4.0	1.0										fail
+ADNP-EZH2	ADNP	EZH2	0.8909	repressive	none	not_run	fail	fail																				pass
+ADNP-FOXK1	ADNP	FOXK1	0.877	TSS	none	not_run	fail	fail																				fail
+ADNP-GLYR1	ADNP	GLYR1	0.767	repressive	none	not_run	fail	fail																				pass
+ADNP-HOXA10	ADNP	HOXA10	0.7621	all	none	not_run	fail	fail																				pass
+ADNP-HOXB6	ADNP	HOXB6	0.8354	TSS	none	not_run	fail	fail																				pass
+ADNP-HOXC4	ADNP	HOXC4	0.865	repressive	none	not_run	fail	fail																				fail
+ADNP-HOXC9	ADNP	HOXC9	0.9055	repressive	none	not_run	fail	fail																				pass
+ADNP-MAZ	ADNP	MAZ	0.8316	repressive	none	not_run	fail	fail																				pass
+ADNP-MBD3	ADNP	MBD3	0.8114	no quiescent	none	not_run	fail	pass		TGATCAATCA	TAATCAGTCA	0.0245297	+	ADNP_0	MBD3_6	7.0	5.0	2.0										pass
+ADNP-MEF2A	ADNP	MEF2A	0.9214	enhancer	none	not_run	fail	pass		TAGGGAACCT	AGGCTTCCTA	0.0346655	-	ADNP_12	MEF2A_12	7.0	9.0	1.0										pass
+ADNP-MLX	ADNP	MLX	0.9263	TSS	none	not_run	fail	fail																				pass
+ADNP-MTF2	ADNP	MTF2	0.9166	no quiescent	none	strong	fail	fail																				pass
+ADNP-NFYA	ADNP	NFYA	0.8841	all	none	not_run	fail	fail																				pass
+ADNP-NME2	ADNP	NME2	0.9124	repressive	none	not_run	fail	fail																				pass
+ADNP-PCGF6	ADNP	PCGF6	0.952	TSS	none	not_run	fail	pass		ARTACAGT	AGTACAGTCT	0.00247853	+	ADNP_55	PCGF6_7	7.0	3.0	1.0										pass
+ADNP-POGK	ADNP	POGK	0.7728	enhancer	none	not_run	fail	pass		ATGAATGT	ACATTCCTCT	0.0222371	-	ADNP_54	POGK_16	5.0	2.0	2.0										pass
+ADNP-SMARCA1	ADNP	SMARCA1	0.7845	TSS	none	not_run	fail	fail																				pass
+ADNP-SOX4	ADNP	SOX4	0.9176	enhancer	none	not_run	fail	pass		KGCGGAGT	TCTGACTCCGCC	0.0352853	-	ADNP_45	SOX4_42	9.0	9.0	1.0										pass
+ADNP-SRCAP	ADNP	SRCAP	0.8961	repressive	none	not_run	fail	fail																				pass
+ADNP-SREBF2	ADNP	SREBF2	0.9721	enhancer	none	not_run	fail	fail																				fail
+ADNP-THAP6	ADNP	THAP6	0.9007	TSS	none	not_run	fail	fail																				fail
+ADNP-TRAFD1	ADNP	TRAFD1	0.8565	repressive	none	not_run	fail	fail																				fail
+ADNP-ZBTB40	ADNP	ZBTB40	0.8043	repressive	none	not_run	fail	fail																				pass
+ADNP-ZBTB7A	ADNP	ZBTB7A	0.8653	enhancer	none	not_run	fail	pass		TTGGCAGT	ACCGCCAAGC	0.0397643	-	ADNP_53	ZBTB7A_14	5.0	4.0	1.0										pass
+ADNP-ZIC2	ADNP	ZIC2	0.8789	enhancer	none	not_run	fail	pass		ATGAATGT	GTGAATGT	0.0298926	+	ADNP_54	ZIC2_40	5.0	3.0	1.0										fail
+ADNP-ZNF143	ADNP	ZNF143	0.8299	enhancer	none	not_run	fail	fail																				fail
+ADNP-ZNF282	ADNP	ZNF282	0.8231	TSS	none	not_run	fail	pass		TTGGCAGT	TGCTTGGTAGTC	0.035934	+	ADNP_53	ZNF282_28	5.0	4.0	1.0										fail
+ADNP-ZNF507	ADNP	ZNF507	0.755	enhancer	none	not_run	fail	fail																				fail
+ADNP-ZUFSP	ADNP	ZUFSP	0.8718	repressive	none	not_run	fail	fail																				pass
+AKAP8L-CHAMP1	AKAP8L	CHAMP1	0.9182	repressive	none	not_run	fail	fail																				pass
+AKAP8L-DR1	AKAP8L	DR1	0.8124	all	none	not_run	fail	fail																				fail
+AKAP8L-E4F1	AKAP8L	E4F1	0.9607	TSS	none	not_run	fail	fail																				pass
+AKAP8L-ETS2	AKAP8L	ETS2	0.9955	enhancer	none	not_run	fail	fail																				pass
+AKAP8L-EZH2	AKAP8L	EZH2	0.9296	TSS	none	not_run	fail	pass		ACCCCACGCA	TGCGTGGCGC	0.0417184	-	AKAP8L_14	EZH2_11	2.0	7.0	1.0										pass
+AKAP8L-FLYWCH1	AKAP8L	FLYWCH1	0.7793	TSS	none	not_run	fail	pass		GAGACTGG	TACCAGACTC	0.0325304	-	AKAP8L_53	FLYWCH1_8	5.0	10.0	1.0										fail
+AKAP8L-FOXJ3	AKAP8L	FOXJ3	0.8231	TSS	none	not_run	fail	fail																				fail
+AKAP8L-FOXK1	AKAP8L	FOXK1	0.8215	enhancer	none	not_run	fail	pass		GAGACTGG	GAGACTGGAGCT	0.0117235	+	AKAP8L_53	FOXK1_28	5.0	10.0	1.0										fail
+AKAP8L-GLYR1	AKAP8L	GLYR1	0.8429	TSS	none	not_run	fail	fail																				pass
+AKAP8L-HOXA10	AKAP8L	HOXA10	0.9004	enhancer	none	not_run	fail	fail																				pass
+AKAP8L-HOXB6	AKAP8L	HOXB6	0.8527	repressive	none	not_run	fail	fail																				pass
+AKAP8L-HOXB9	AKAP8L	HOXB9	0.8341	enhancer	none	not_run	fail	fail																				pass
+AKAP8L-HOXC4	AKAP8L	HOXC4	0.8549	TSS	none	not_run	fail	fail																				fail
+AKAP8L-HOXC9	AKAP8L	HOXC9	0.7738	TSS	none	not_run	fail	fail																				fail
+AKAP8L-HOXD10	AKAP8L	HOXD10	0.8754	enhancer	none	weak	fail	fail																				fail
+AKAP8L-HP1	AKAP8L	HP1	0.7751	TSS	none	not_run	fail	pass		TGCAKACTAT	GGACAGTATGCA	0.00115526	-	AKAP8L_20	HP1_44	10.0	2.0	3.0										fail
+AKAP8L-MAZ	AKAP8L	MAZ	0.8186	repressive	none	not_run	fail	fail																				pass
+AKAP8L-MEF2A	AKAP8L	MEF2A	0.8533	TSS	none	not_run	fail	fail																				pass
+AKAP8L-MLX	AKAP8L	MLX	0.9137	TSS	none	not_run	fail	fail																				fail
+AKAP8L-MTF2	AKAP8L	MTF2	0.9296	TSS	none	not_run	fail	fail																				pass
+AKAP8L-NFYA	AKAP8L	NFYA	0.7761	enhancer	none	not_run	fail	fail																				fail
+AKAP8L-NME2	AKAP8L	NME2	0.8429	enhancer	none	not_run	fail	fail																				fail
+AKAP8L-NRF1	AKAP8L	NRF1	0.8611	enhancer	none	not_run	fail	fail																				pass
+AKAP8L-SAFB	AKAP8L	SAFB	0.8289	TSS	none	not_run	fail	fail																				pass
+AKAP8L-SMARCA1	AKAP8L	SMARCA1	0.9724	TSS	none	not_run	fail	fail																				fail
+AKAP8L-SOX4	AKAP8L	SOX4	0.852	enhancer	none	not_run	fail	fail																				pass
+AKAP8L-SRCAP	AKAP8L	SRCAP	0.7715	enhancer	none	weak	fail	pass		GGTGCCTT	AAGGCACCTCTC	0.0117557	-	AKAP8L_57	SRCAP_35	9.0	6.0	1.0										fail
+AKAP8L-SREBF2	AKAP8L	SREBF2	0.9341	TSS	none	not_run	fail	pass		AATTGGTTTA	AAAACTGGTTCA	0.0248149	+	AKAP8L_8	SREBF2_29	5.0	6.0	2.0										fail
+AKAP8L-STAG2	AKAP8L	STAG2	0.9156	repressive	none	not_run	fail	fail																				fail
+AKAP8L-TBX3	AKAP8L	TBX3	0.7829	enhancer	none	not_run	fail	pass		TTCAGRGCAA	TGSCTCWGRG	0.0350298	-	AKAP8L_0	TBX3_7	10.0	4.0	1.0										fail
+AKAP8L-TRAFD1	AKAP8L	TRAFD1	0.9055	enhancer	none	not_run	fail	fail																				fail
+AKAP8L-ZNF143	AKAP8L	ZNF143	0.8322	repressive	none	not_run	fail	fail																				fail
+AKAP8L-ZNF512B	AKAP8L	ZNF512B	0.8724	repressive	none	not_run	fail	fail																				fail
+AKAP8L-ZNF644	AKAP8L	ZNF644	0.9098	enhancer	none	not_run	fail	pass		GCTGGATAATTA	AATTACACAGCT	0.0124898	-	AKAP8L_39	ZNF644_44	7.0	9.0	1.0										fail
+AKAP8L-ZNF746	AKAP8L	ZNF746	0.7696	enhancer	none	not_run	fail	fail																				fail
+AKAP8L-ZUFSP	AKAP8L	ZUFSP	0.8991	repressive	none	not_run	fail	fail																				fail
+CHAMP1-DDIT3	CHAMP1	DDIT3	0.7601	TSS	none	not_run	fail	fail																				pass
+CHAMP1-DNMT1	CHAMP1	DNMT1	0.853	enhancer	none	not_run	fail	fail																				fail
+CHAMP1-DR1	CHAMP1	DR1	0.9685	TSS	none	not_run	fail	fail																				pass
+CHAMP1-E4F1	CHAMP1	E4F1	0.9821	TSS	none	not_run	fail	fail																				pass
+CHAMP1-EPAS1	CHAMP1	EPAS1	0.7601	TSS	none	not_run	fail	fail																				fail
+CHAMP1-EZH2	CHAMP1	EZH2	0.7696	enhancer	none	not_run	fail	fail																				pass
+CHAMP1-FLYWCH1	CHAMP1	FLYWCH1	0.7653	repressive	none	not_run	fail	fail																				pass
+CHAMP1-FOXJ3	CHAMP1	FOXJ3	0.7527	repressive	none	not_run	fail	fail																				fail
+CHAMP1-FOXK1	CHAMP1	FOXK1	0.8569	enhancer	none	not_run	fail	fail																				fail
+CHAMP1-GLYR1	CHAMP1	GLYR1	0.8429	enhancer	none	not_run	fail	fail																				pass
+CHAMP1-HOXA10	CHAMP1	HOXA10	0.7627	TSS	none	not_run	fail	pass		ATTGGTCK	GATTGGTTGCTG	0.0202059	+	CHAMP1_45	HOXA10_28	3.0	7.0	1.0										pass
+CHAMP1-HOXB8	CHAMP1	HOXB8	0.7864	repressive	none	not_run	fail	fail																				fail
+CHAMP1-HOXB9	CHAMP1	HOXB9	0.8734	enhancer	none	not_run	fail	fail																				pass
+CHAMP1-HOXC4	CHAMP1	HOXC4	0.8754	enhancer	none	not_run	fail	fail																				pass
+CHAMP1-HOXC9	CHAMP1	HOXC9	0.902	no quiescent	none	not_run	fail	fail																				fail
+CHAMP1-HOXD10	CHAMP1	HOXD10	0.7683	TSS	none	not_run	fail	fail																				fail
+CHAMP1-MAZ	CHAMP1	MAZ	0.95	TSS	none	not_run	fail	fail																				fail
+CHAMP1-MBD3	CHAMP1	MBD3	0.9341	enhancer	none	not_run	fail	fail																				pass
+CHAMP1-MEF2A	CHAMP1	MEF2A	0.9078	all	none	not_run	fail	fail																				pass
+CHAMP1-MEF2D	CHAMP1	MEF2D	0.8234	enhancer	none	not_run	fail	fail																				fail
+CHAMP1-MLX	CHAMP1	MLX	0.9945	TSS	none	not_run	fail	fail																				pass
+CHAMP1-MTF2	CHAMP1	MTF2	0.9604	enhancer	none	not_run	fail	pass		ATTGGTCK	CCATTGGTCTGT	0.0227358	+	CHAMP1_45	MTF2_32	3.0	10.0	1.0										pass
+CHAMP1-NFYA	CHAMP1	NFYA	0.9055	repressive	none	not_run	fail	fail																				pass
+CHAMP1-NME2	CHAMP1	NME2	0.8588	enhancer	none	not_run	fail	fail																				pass
+CHAMP1-NRF1	CHAMP1	NRF1	0.8604	enhancer	none	not_run	fail	pass		AGGGTTAGGT	ACCTAACTCC	0.0347863	-	CHAMP1_11	NRF1_22	2.0	9.0	1.0										pass
+CHAMP1-POGK	CHAMP1	POGK	0.7773	repressive	none	not_run	fail	fail																				fail
+CHAMP1-RBBP4	CHAMP1	RBBP4	0.8043	repressive	none	not_run	fail	fail																				pass
+CHAMP1-RBPJ	CHAMP1	RBPJ	0.8871	TSS	none	not_run	fail	fail																				fail
+CHAMP1-SMARCA1	CHAMP1	SMARCA1	0.7868	enhancer	none	not_run	fail	fail																				pass
+CHAMP1-SOX4	CHAMP1	SOX4	0.9841	TSS	none	not_run	fail	fail																				pass
+CHAMP1-SREBF2	CHAMP1	SREBF2	0.7984	TSS	none	not_run	fail	fail																				fail
+CHAMP1-THAP6	CHAMP1	THAP6	0.8955	enhancer	none	not_run	fail	fail																				pass
+CHAMP1-TRAFD1	CHAMP1	TRAFD1	0.9406	TSS	none	not_run	fail	fail																				fail
+CHAMP1-WIZ	CHAMP1	WIZ	0.8017	TSS	none	not_run	fail	fail																				fail
+CHAMP1-ZBTB7A	CHAMP1	ZBTB7A	0.9146	enhancer	none	not_run	fail	fail																				pass
+CHAMP1-ZIC2	CHAMP1	ZIC2	0.8445	repressive	none	not_run	fail	fail																				fail
+CHAMP1-ZNF143	CHAMP1	ZNF143	0.9672	repressive	none	not_run	fail	fail																				fail
+CHAMP1-ZNF507	CHAMP1	ZNF507	0.7614	enhancer	none	not_run	fail	fail																				pass
+CHAMP1-ZNF512	CHAMP1	ZNF512	0.8406	enhancer	none	not_run	fail	fail																				fail
+CHAMP1-ZNF512B	CHAMP1	ZNF512B	0.9062	TSS	none	not_run	fail	fail																				fail
+CHAMP1-ZNF644	CHAMP1	ZNF644	0.9419	repressive	none	not_run	fail	fail																				pass
+CHAMP1-ZNF746	CHAMP1	ZNF746	0.9692	repressive	none	not_run	fail	fail																				pass
+CHAMP1-ZUFSP	CHAMP1	ZUFSP	0.9497	enhancer	weak	not_run	fail	fail																				fail
+CTCF-DDIT3	CTCF	DDIT3	0.9351	all	none	not_run	fail	fail																				pass
+CTCF-E2F3	CTCF	E2F3	0.8546	all	none	not_run	fail	fail																				pass
+CTCF-GLYR1	CTCF	GLYR1	0.7676	enhancer	none	not_run	fail	fail																				pass
+CTCF-HES1	CTCF	HES1	0.8316	repressive	none	not_run	fail	pass		CGCGGAGT	GGCGGAGT	0.0239598	+	CTCF_68	HES1_48	3.0	9.0	1.0										pass
+CTCF-MBD3	CTCF	MBD3	0.8241	TSS	none	not_run	fail	fail																				pass
+CTCF-MLX	CTCF	MLX	0.7696	repressive	none	not_run	fail	fail																				pass
+CTCF-MSX2	CTCF	MSX2	0.7579	repressive	none	not_run	untestable	untestable	no de novo run for MSX2																			fail
+CTCF-NR1D2	CTCF	NR1D2	0.7764	repressive	none	not_run	untestable	untestable	no de novo run for NR1D2																			fail
+CTCF-PA2G4	CTCF	PA2G4	0.8137	all	none	not_run	fail	pass		TGAAAACCTCCA	GGAGCTTTTG	0.0357074	-	CTCF_36	PA2G4_22	7.0	7.0	1.0										pass
+CTCF-RBBP4	CTCF	RBBP4	0.9539	all	none	not_run	fail	fail																				pass
+CTCF-RBBP7	CTCF	RBBP7	0.8484	all	none	not_run	fail	fail																				pass
+CTCF-RELA	CTCF	RELA	0.8585	repressive	none	not_run	untestable	untestable	no de novo run for RELA																			fail
+CTCF-SAFB	CTCF	SAFB	0.8413	no quiescent	none	weak	fail	fail																				pass
+CTCF-XPA	CTCF	XPA	0.8978	all	none	not_run	fail	fail																				pass
+CTCF-ZNF367	CTCF	ZNF367	0.865	repressive	none	not_run	fail	fail																				pass
+CTCF-ZNF703	CTCF	ZNF703	0.8919	all	none	not_run	fail	fail																				pass
+CTCF-ZNF768	CTCF	ZNF768	0.7647	all	none	not_run	fail	fail																				pass
+DDIT3-E2F3	DDIT3	E2F3	0.9396	all	weak	not_run	fail	fail																				pass
+DDIT3-E4F1	DDIT3	E4F1	0.8348	enhancer	none	not_run	fail	pass		TTTACGCATGCG	CGCCTGCG	0.0428521	+	DDIT3_43	E4F1_53	10.0	10.0	1.0										pass
+DDIT3-GLYR1	DDIT3	GLYR1	0.9312	enhancer	none	not_run	fail	pass		AGCCGAAC	AACYGAACAG	0.0442165	+	DDIT3_60	GLYR1_18	7.0	7.0	1.0										pass
+DDIT3-HES1	DDIT3	HES1	0.9091	repressive	weak	not_run	fail	fail																				pass
+DDIT3-HOXC4	DDIT3	HOXC4	0.9088	TSS	none	not_run	fail	pass		AGCGTGATTG	GCGTGATGGG	0.0126802	+	DDIT3_13	HOXC4_13	5.0	3.0	1.0										fail
+DDIT3-MAZ	DDIT3	MAZ	0.8289	TSS	none	not_run	fail	fail																				pass
+DDIT3-MBD3	DDIT3	MBD3	0.961	enhancer	none	not_run	fail	pass		AGCGTGATTG	CAATCACGCT	1.08467e-05	-	DDIT3_13	MBD3_14	5.0	5.0	1.0										pass
+DDIT3-MLX	DDIT3	MLX	0.9013	enhancer	strong	not_run	fail	fail																				pass
+DDIT3-MTF2	DDIT3	MTF2	0.8406	enhancer	none	strong	fail	fail																				pass
+DDIT3-NFYA	DDIT3	NFYA	0.9078	enhancer	strong	not_run	fail	fail																				pass
+DDIT3-NME2	DDIT3	NME2	0.8367	TSS	weak	not_run	fail	fail																				pass
+DDIT3-PA2G4	DDIT3	PA2G4	0.852	all	weak	not_run	fail	fail																				pass
+DDIT3-RBBP4	DDIT3	RBBP4	0.9838	repressive	strong	not_run	fail	pass		AGCCGAAC	GTTCGGCT	0.000324784	-	DDIT3_60	RBBP4_69	7.0	7.0	1.0										pass
+DDIT3-RBBP7	DDIT3	RBBP7	0.9224	all	weak	strong	fail	fail																				pass
+DDIT3-RBPJ	DDIT3	RBPJ	0.7868	enhancer	none	not_run	fail	fail																				pass
+DDIT3-SAFB	DDIT3	SAFB	0.9198	all	weak	not_run	fail	pass		ATTGGAAACT	AGTTTGCA	0.0256314	-	DDIT3_22	SAFB_63	7.0	10.0	1.0										pass
+DDIT3-SOX4	DDIT3	SOX4	0.8289	TSS	none	not_run	fail	pass		ATTGACAGCG	ATTGACAG	6.654e-05	+	DDIT3_12	SOX4_64	2.0	9.0	1.0										pass
+DDIT3-STAG2	DDIT3	STAG2	0.865	all	none	not_run	fail	fail																				pass
+DDIT3-TBX3	DDIT3	TBX3	0.7754	all	weak	strong	fail	pass		TTTACGCATGCG	GTTTACGC	0.0497007	+	DDIT3_43	TBX3_52	10.0	10.0	1.0										fail
+DDIT3-WIZ	DDIT3	WIZ	0.7829	enhancer	none	not_run	fail	pass		ATATGGAGAG	ATCTGAAGAG	0.0275204	+	DDIT3_18	WIZ_20	8.0	8.0	1.0										pass
+DDIT3-XPA	DDIT3	XPA	0.9685	all	strong	not_run	pass	pass		ATTGACAGCG	CTGTCAAT	0.000103041	-	DDIT3_12	XPA_64	2.0	9.0	3.0	TTTACGCATGCG	TMCGCCTSCG	0.0142251	+	DDIT3_43	XPA_22	10.0	10.0	2.0	pass
+DDIT3-ZNF143	DDIT3	ZNF143	0.8137	repressive	strong	not_run	fail	fail																				pass
+DDIT3-ZNF367	DDIT3	ZNF367	0.9234	repressive	strong	not_run	fail	fail																				pass
+DDIT3-ZNF507	DDIT3	ZNF507	0.7984	TSS	none	not_run	fail	fail																				pass
+DDIT3-ZNF512B	DDIT3	ZNF512B	0.8137	enhancer	none	not_run	fail	fail																				pass
+DDIT3-ZNF644	DDIT3	ZNF644	0.7715	enhancer	none	not_run	fail	fail																				pass
+DDIT3-ZNF703	DDIT3	ZNF703	0.9692	all	none	not_run	fail	fail																				pass
+DDIT3-ZNF746	DDIT3	ZNF746	0.8455	enhancer	weak	not_run	fail	fail																				pass
+DDIT3-ZNF768	DDIT3	ZNF768	0.8737	all	none	not_run	fail	fail																				pass
+DNMT1-E4F1	DNMT1	E4F1	0.7728	enhancer	none	not_run	fail	fail																				pass
+DNMT1-EPAS1	DNMT1	EPAS1	0.8231	TSS	none	not_run	fail	fail																				fail
+DNMT1-ETS2	DNMT1	ETS2	0.7929	enhancer	none	not_run	fail	fail																				fail
+DNMT1-HOXD10	DNMT1	HOXD10	0.9477	repressive	none	not_run	fail	pass		GTGGAGACTA	TAGGCTTCAC	0.0217895	-	DNMT1_17	HOXD10_20	6.0	4.0	1.0										fail
+DNMT1-MEF2A	DNMT1	MEF2A	0.9961	enhancer	none	not_run	fail	fail																				fail
+DNMT1-PCGF6	DNMT1	PCGF6	0.8533	TSS	none	not_run	fail	fail																				pass
+DNMT1-SREBF2	DNMT1	SREBF2	0.8212	no quiescent	none	not_run	fail	fail																				fail
+DNMT1-TRAFD1	DNMT1	TRAFD1	0.7614	enhancer	none	not_run	fail	pass		AGACCTAATGAA	ACATTTGGTC	0.0328305	-	DNMT1_29	TRAFD1_5	10.0	10.0	1.0										pass
+DNMT1-ZNF644	DNMT1	ZNF644	0.7984	TSS	none	not_run	fail	pass		TCATTATACAGC	AATTACACAGCT	0.0152836	+	DNMT1_34	ZNF644_44	9.0	9.0	1.0										fail
+DR1-E4F1	DR1	E4F1	0.9701	no quiescent	none	not_run	fail	fail																				pass
+DR1-EPAS1	DR1	EPAS1	0.9364	TSS	none	not_run	fail	pass		ATGAGAGGTCTT	ATGAGTGGTCAT	0.00215178	+	DR1_38	EPAS1_25	10.0	10.0	1.0										pass
+DR1-ETS2	DR1	ETS2	0.9896	TSS	none	not_run	fail	fail																				pass
+DR1-EZH2	DR1	EZH2	0.9396	all	none	not_run	fail	fail																				pass
+DR1-FLYWCH1	DR1	FLYWCH1	0.864	no quiescent	none	not_run	fail	fail																				pass
+DR1-FOXJ3	DR1	FOXJ3	0.7845	TSS	none	not_run	fail	fail																				fail
+DR1-FOXK1	DR1	FOXK1	0.8546	all	none	not_run	fail	fail																				fail
+DR1-GLYR1	DR1	GLYR1	0.8783	repressive	none	not_run	fail	fail																				pass
+DR1-HOXA10	DR1	HOXA10	0.9445	enhancer	none	not_run	fail	pass		TTGCGYAT	CGCATGCGCGAG	0.0466599	-	DR1_52	HOXA10_44	10.0	10.0	1.0										pass
+DR1-HOXB6	DR1	HOXB6	0.9513	all	none	not_run	fail	fail																				pass
+DR1-HOXB9	DR1	HOXB9	0.8552	TSS	none	not_run	fail	fail																				pass
+DR1-HOXC4	DR1	HOXC4	0.9033	all	none	not_run	fail	fail																				fail
+DR1-HOXC9	DR1	HOXC9	1.0	TSS	strong	not_run	fail	fail																				pass
+DR1-HOXD10	DR1	HOXD10	0.8153	TSS	none	not_run	fail	fail																				fail
+DR1-HP1	DR1	HP1	0.8111	TSS	strong	not_run	fail	fail																				pass
+DR1-MAZ	DR1	MAZ	0.9695	enhancer	none	not_run	fail	fail																				fail
+DR1-MBD3	DR1	MBD3	0.9578	enhancer	none	not_run	fail	fail																				pass
+DR1-MEF2A	DR1	MEF2A	1.0	all	none	not_run	fail	fail																				pass
+DR1-MEF2D	DR1	MEF2D	0.9406	TSS	none	not_run	fail	fail																				pass
+DR1-MLX	DR1	MLX	0.9607	TSS	strong	not_run	fail	fail																				pass
+DR1-MTF2	DR1	MTF2	0.9919	repressive	none	not_run	fail	pass		TTGCGYAT	CATGCGCGAG	0.0311237	-	DR1_52	MTF2_13	10.0	7.0	1.0										pass
+DR1-NFYA	DR1	NFYA	0.9546	repressive	weak	strong	fail	fail																				pass
+DR1-NME2	DR1	NME2	0.912	enhancer	none	not_run	fail	fail																				pass
+DR1-NRF1	DR1	NRF1	0.9007	repressive	none	not_run	fail	fail																				fail
+DR1-POGK	DR1	POGK	0.9672	repressive	none	not_run	fail	fail																				fail
+DR1-RBBP4	DR1	RBBP4	0.9214	enhancer	none	not_run	fail	fail																				pass
+DR1-RBPJ	DR1	RBPJ	0.8848	TSS	none	not_run	fail	fail																				fail
+DR1-SMARCA1	DR1	SMARCA1	0.8724	all	none	not_run	fail	fail																				fail
+DR1-SOX4	DR1	SOX4	0.9753	enhancer	none	not_run	fail	fail																				pass
+DR1-SRCAP	DR1	SRCAP	0.9169	TSS	none	not_run	fail	fail																				fail
+DR1-SREBF2	DR1	SREBF2	0.8325	all	weak	not_run	fail	fail																				fail
+DR1-THAP6	DR1	THAP6	0.9588	all	strong	not_run	fail	fail																				fail
+DR1-TRAFD1	DR1	TRAFD1	0.9831	enhancer	none	not_run	fail	fail																				fail
+DR1-WIZ	DR1	WIZ	0.9546	repressive	none	not_run	fail	pass		CGAAAGCT	CAGCTTTC	0.0109609	-	DR1_50	WIZ_64	10.0	10.0	1.0										pass
+DR1-XPA	DR1	XPA	0.7761	enhancer	none	not_run	fail	pass		TSGCGCCACT	GTGGCGCCAGAG	0.0137957	-	DR1_7	XPA_45	7.0	4.0	1.0										pass
+DR1-ZBTB40	DR1	ZBTB40	0.8965	TSS	none	not_run	fail	pass		GCTGTGGAAT	TGTTCCACGGCT	0.0477465	-	DR1_2	ZBTB40_34	9.0	6.0	1.0										pass
+DR1-ZBTB7A	DR1	ZBTB7A	0.9497	enhancer	none	not_run	fail	pass		CCCACCATTG	CAATGGTGGG	1.48927e-05	-	DR1_4	ZBTB7A_10	3.0	7.0	3.0										pass
+DR1-ZIC2	DR1	ZIC2	0.925	enhancer	none	not_run	fail	fail																				fail
+DR1-ZNF143	DR1	ZNF143	0.9929	repressive	weak	not_run	fail	pass		TCATKTGA	TCATGTGAAT	0.00949547	+	DR1_56	ZNF143_15	1.0	3.0	1.0										fail
+DR1-ZNF282	DR1	ZNF282	0.8987	enhancer	none	not_run	fail	fail																				pass
+DR1-ZNF507	DR1	ZNF507	0.7614	enhancer	none	not_run	fail	fail																				pass
+DR1-ZNF512	DR1	ZNF512	0.9513	repressive	none	not_run	fail	fail																				pass
+DR1-ZNF512B	DR1	ZNF512B	0.9234	repressive	none	not_run	fail	fail																				fail
+DR1-ZNF644	DR1	ZNF644	0.9594	repressive	none	not_run	fail	pass		ACTGGTGGAT	ATTGGTGGATGA	0.00186823	+	DR1_10	ZNF644_24	2.0	8.0	2.0										pass
+DR1-ZNF746	DR1	ZNF746	0.9909	enhancer	strong	not_run	fail	fail																				pass
+DR1-ZUFSP	DR1	ZUFSP	0.9724	TSS	none	not_run	fail	fail																				pass
+E2F3-GLYR1	E2F3	GLYR1	0.7975	all	none	not_run	fail	fail																				pass
+E2F3-HES1	E2F3	HES1	0.8069	all	none	not_run	fail	fail																				pass
+E2F3-MBD3	E2F3	MBD3	0.8948	enhancer	none	weak	fail	fail																				pass
+E2F3-MLX	E2F3	MLX	0.8137	enhancer	none	not_run	fail	fail																				pass
+E2F3-MTF2	E2F3	MTF2	0.8659	TSS	none	not_run	fail	fail																				pass
+E2F3-NFYA	E2F3	NFYA	0.8754	TSS	none	not_run	fail	fail																				pass
+E2F3-NME2	E2F3	NME2	0.79	TSS	none	not_run	fail	fail																				pass
+E2F3-PA2G4	E2F3	PA2G4	0.8841	all	none	not_run	fail	fail																				pass
+E2F3-RBBP4	E2F3	RBBP4	0.9971	no quiescent	weak	not_run	fail	fail																				pass
+E2F3-RBBP7	E2F3	RBBP7	0.8955	all	none	weak	fail	fail																				pass
+E2F3-SAFB	E2F3	SAFB	0.826	all	none	not_run	fail	fail																				pass
+E2F3-SOX4	E2F3	SOX4	0.803	TSS	none	weak	fail	fail																				pass
+E2F3-STAG2	E2F3	STAG2	0.8163	all	none	not_run	fail	fail																				pass
+E2F3-TBX3	E2F3	TBX3	0.7975	all	none	not_run	fail	fail																				fail
+E2F3-XPA	E2F3	XPA	0.9782	all	none	not_run	fail	fail																				pass
+E2F3-ZNF367	E2F3	ZNF367	0.8549	repressive	none	not_run	fail	fail																				pass
+E2F3-ZNF512B	E2F3	ZNF512B	0.7683	TSS	none	not_run	fail	fail																				pass
+E2F3-ZNF644	E2F3	ZNF644	0.8153	enhancer	none	not_run	fail	fail																				fail
+E2F3-ZNF703	E2F3	ZNF703	0.8897	all	none	not_run	fail	pass		ATCACAGTGG	AATCAGAGTGGG	0.00735132	+	E2F3_19	ZNF703_34	10.0	3.0	1.0										pass
+E2F3-ZNF768	E2F3	ZNF768	0.8461	all	none	not_run	fail	fail																				pass
+E4F1-ETS2	E4F1	ETS2	0.9916	all	none	not_run	fail	pass		CATGTAGTATGT	ATGTATTATGTT	0.00227336	+	E4F1_37	ETS2_23	8.0	8.0	2.0										pass
+E4F1-EZH2	E4F1	EZH2	0.9841	all	none	not_run	fail	fail																				pass
+E4F1-FLYWCH1	E4F1	FLYWCH1	0.9224	TSS	none	not_run	fail	fail																				pass
+E4F1-FOXK1	E4F1	FOXK1	0.9023	TSS	none	not_run	fail	pass		AGGTCTAT	AATGTCTATA	0.0199371	+	E4F1_59	FOXK1_19	10.0	5.0	1.0										pass
+E4F1-GLYR1	E4F1	GLYR1	0.9572	repressive	none	not_run	fail	pass		GAAWTRTG	CCACATTT	0.0205292	-	E4F1_54	GLYR1_60	6.0	6.0	1.0										pass
+E4F1-HOXA10	E4F1	HOXA10	0.9026	enhancer	none	not_run	fail	pass		CGCCTGCG	CGCATGCGCGAG	0.0307051	-	E4F1_53	HOXA10_44	10.0	10.0	1.0										pass
+E4F1-HOXB6	E4F1	HOXB6	0.938	all	none	not_run	fail	fail																				pass
+E4F1-HOXB8	E4F1	HOXB8	0.7868	enhancer	none	not_run	fail	fail																				fail
+E4F1-HOXB9	E4F1	HOXB9	0.9023	TSS	none	not_run	fail	pass		CGCCTGCG	CGGGCGCAGGCG	0.0147946	-	E4F1_53	HOXB9_40	10.0	10.0	1.0										pass
+E4F1-HOXC4	E4F1	HOXC4	1.0	TSS	none	not_run	fail	fail																				fail
+E4F1-HOXC9	E4F1	HOXC9	1.0	all	none	not_run	fail	fail																				pass
+E4F1-MAZ	E4F1	MAZ	0.9929	repressive	none	not_run	fail	fail																				pass
+E4F1-MBD3	E4F1	MBD3	0.9971	no quiescent	none	not_run	fail	fail																				pass
+E4F1-MEF2A	E4F1	MEF2A	0.9977	all	none	not_run	fail	fail																				fail
+E4F1-MEF2D	E4F1	MEF2D	0.8796	TSS	none	not_run	fail	fail																				pass
+E4F1-MLX	E4F1	MLX	1.0	all	none	not_run	fail	pass		TGTTGCTG	TGTTRGTG	0.0154057	+	E4F1_55	MLX_60	10.0	8.0	1.0										pass
+E4F1-MTF2	E4F1	MTF2	0.9763	all	none	not_run	fail	fail																				pass
+E4F1-NFYA	E4F1	NFYA	0.9747	repressive	none	not_run	fail	fail																				pass
+E4F1-NME2	E4F1	NME2	0.9091	repressive	none	not_run	fail	fail																				pass
+E4F1-NRF1	E4F1	NRF1	0.8289	enhancer	none	not_run	fail	fail																				pass
+E4F1-POGK	E4F1	POGK	1.0	enhancer	none	not_run	fail	pass		TCMGTCTT	WAGABGGA	0.0138057	-	E4F1_60	POGK_54	2.0	2.0	1.0										pass
+E4F1-RBBP4	E4F1	RBBP4	0.925	enhancer	none	not_run	fail	fail																				pass
+E4F1-RBPJ	E4F1	RBPJ	0.9007	repressive	none	not_run	fail	fail																				pass
+E4F1-SMARCA1	E4F1	SMARCA1	0.9841	TSS	none	not_run	fail	fail																				pass
+E4F1-SOX4	E4F1	SOX4	0.9821	repressive	none	weak	fail	fail																				pass
+E4F1-SRCAP	E4F1	SRCAP	0.9724	TSS	none	not_run	fail	pass		TCAGTTGCTACA	AGTTGCGA	0.0192774	+	E4F1_39	SRCAP_45	8.0	5.0	1.0										pass
+E4F1-SREBF2	E4F1	SREBF2	0.9484	all	none	not_run	fail	fail																				fail
+E4F1-THAP6	E4F1	THAP6	0.987	all	none	not_run	fail	fail																				pass
+E4F1-TRAFD1	E4F1	TRAFD1	0.9932	TSS	none	not_run	fail	fail																				pass
+E4F1-WIZ	E4F1	WIZ	0.9964	no quiescent	none	not_run	fail	pass		AGGGCTATAA	AGTGCTGTAA	0.0281023	+	E4F1_10	WIZ_16	3.0	8.0	1.0										pass
+E4F1-XPA	E4F1	XPA	0.8289	enhancer	none	not_run	fail	pass		CGCCTGCG	TMCGCCTSCG	0.0220427	+	E4F1_53	XPA_22	10.0	10.0	2.0										pass
+E4F1-ZBTB40	E4F1	ZBTB40	0.977	TSS	none	not_run	fail	fail																				fail
+E4F1-ZBTB43	E4F1	ZBTB43	0.7595	all	none	not_run	fail	fail																				pass
+E4F1-ZBTB7A	E4F1	ZBTB7A	0.9578	TSS	none	weak	fail	fail																				pass
+E4F1-ZIC2	E4F1	ZIC2	0.9724	TSS	none	not_run	fail	fail																				pass
+E4F1-ZNF143	E4F1	ZNF143	0.9964	no quiescent	none	not_run	fail	fail																				pass
+E4F1-ZNF282	E4F1	ZNF282	0.8659	TSS	none	not_run	fail	fail																				pass
+E4F1-ZNF507	E4F1	ZNF507	0.8316	repressive	none	not_run	fail	fail																				pass
+E4F1-ZNF512	E4F1	ZNF512	0.9864	TSS	none	weak	fail	fail																				pass
+E4F1-ZNF512B	E4F1	ZNF512B	0.9552	TSS	none	not_run	fail	fail																				pass
+E4F1-ZNF644	E4F1	ZNF644	0.987	all	none	not_run	fail	pass		TCCGCAACTC	CTCCGCAAATCC	0.0106015	+	E4F1_20	ZNF644_39	5.0	2.0	1.0										pass
+E4F1-ZNF746	E4F1	ZNF746	0.9977	all	none	not_run	fail	pass		TGTTGCTG	GCTGTTGGTG	0.0453524	+	E4F1_55	ZNF746_12	10.0	6.0	2.0										pass
+E4F1-ZUFSP	E4F1	ZUFSP	0.989	all	none	not_run	fail	fail																				pass
+EPAS1-EZH2	EPAS1	EZH2	0.8822	enhancer	none	weak	fail	pass		GTGAATGTTG	AACATYCWCT	0.0348344	-	EPAS1_0	EZH2_1	3.0	8.0	1.0										fail
+EPAS1-FLYWCH1	EPAS1	FLYWCH1	0.8935	enhancer	none	not_run	fail	pass		CTCTTTATGGCA	TAAAGAGG	0.0426029	-	EPAS1_31	FLYWCH1_57	6.0	6.0	1.0										fail
+EPAS1-FOXK1	EPAS1	FOXK1	0.8458	TSS	none	not_run	fail	fail																				fail
+EPAS1-HOXC4	EPAS1	HOXC4	0.902	no quiescent	none	not_run	fail	fail																				pass
+EPAS1-HOXD10	EPAS1	HOXD10	0.8475	enhancer	none	not_run	fail	pass		GAGTGTGTCA	CTGACAGACT	0.028535	-	EPAS1_4	HOXD10_21	2.0	8.0	1.0										fail
+EPAS1-HP1	EPAS1	HP1	0.792	TSS	none	weak	fail	fail																				fail
+EPAS1-MAZ	EPAS1	MAZ	0.8111	TSS	none	not_run	fail	fail																				fail
+EPAS1-MEF2A	EPAS1	MEF2A	0.9176	enhancer	none	not_run	fail	pass		TGTGTGATGA	AAGTGTGATG	0.0225458	+	EPAS1_3	MEF2A_20	9.0	6.0	1.0										fail
+EPAS1-NRF1	EPAS1	NRF1	0.7881	repressive	none	not_run	fail	pass		CTCTTTATGGCA	CACATTATGGCA	0.00156597	+	EPAS1_31	NRF1_27	6.0	6.0	1.0										fail
+EPAS1-RBPJ	EPAS1	RBPJ	0.875	TSS	none	not_run	fail	fail																				fail
+EPAS1-SETDB1	EPAS1	SETDB1	0.8296	enhancer	none	not_run	untestable	untestable	no de novo run for SETDB1																			pass
+EPAS1-SRCAP	EPAS1	SRCAP	0.8572	repressive	none	not_run	fail	fail																				fail
+EPAS1-SREBF2	EPAS1	SREBF2	0.8338	TSS	weak	strong	fail	fail																				fail
+EPAS1-TRAFD1	EPAS1	TRAFD1	0.9214	enhancer	none	not_run	fail	pass		ATCTGCAG	CTGCACATCT	0.0377648	-	EPAS1_56	TRAFD1_8	9.0	6.0	1.0										fail
+EPAS1-ZNF143	EPAS1	ZNF143	0.7507	repressive	none	not_run	fail	pass		TTAGCCTAGC	AAGCTAGGATAA	0.00776669	-	EPAS1_17	ZNF143_29	3.0	3.0	1.0										fail
+EPAS1-ZNF367	EPAS1	ZNF367	0.7588	enhancer	none	not_run	fail	pass		GGACAAACTCCA	GCAGTGTGTC	0.0221172	-	EPAS1_27	ZNF367_15	6.0	8.0	4.0										fail
+EPAS1-ZNF512B	EPAS1	ZNF512B	0.8614	TSS	none	not_run	fail	fail																				fail
+EPAS1-ZUFSP	EPAS1	ZUFSP	0.9007	TSS	none	not_run	fail	pass		VTYACACG	TCACACGC	0.0258202	+	EPAS1_48	ZUFSP_58	2.0	4.0	2.0										fail
+ETS2-EZH2	ETS2	EZH2	0.9672	repressive	none	not_run	fail	pass		ATATCCAATT	TAYCCAMT	0.00889818	+	ETS2_16	EZH2_51	5.0	4.0	1.0										fail
+ETS2-FLYWCH1	ETS2	FLYWCH1	0.8289	enhancer	none	not_run	fail	fail																				fail
+ETS2-FOXJ3	ETS2	FOXJ3	0.9552	TSS	none	not_run	fail	pass		CCATTCAT	ATGAATGGAT	0.00488392	-	ETS2_56	FOXJ3_18	8.0	8.0	2.0										fail
+ETS2-FOXK1	ETS2	FOXK1	0.8757	repressive	none	weak	fail	pass		GGACTTAAGT	TGGGCTCAAGTG	0.0322348	+	ETS2_22	FOXK1_24	4.0	4.0	2.0										fail
+ETS2-GLYR1	ETS2	GLYR1	0.8718	repressive	none	not_run	fail	fail																				pass
+ETS2-HOXB6	ETS2	HOXB6	0.9169	all	none	not_run	fail	fail																				pass
+ETS2-HOXB8	ETS2	HOXB8	0.7984	TSS	none	not_run	fail	pass		CCATTCAT	TAGCCATTTATT	0.0455325	+	ETS2_56	HOXB8_29	8.0	5.0	2.0										fail
+ETS2-HOXB9	ETS2	HOXB9	0.9406	enhancer	none	not_run	fail	fail																				pass
+ETS2-HOXC4	ETS2	HOXC4	0.9808	all	none	not_run	fail	fail																				fail
+ETS2-HOXC9	ETS2	HOXC9	0.9896	repressive	none	not_run	fail	pass		CACAGAACGC	AGGCATTCWGTG	0.0190005	-	ETS2_21	HOXC9_24	2.0	8.0	4.0										fail
+ETS2-HOXD10	ETS2	HOXD10	0.9312	TSS	none	not_run	fail	pass		STAGTKTACTCT	AGAGTAAACT	5.96534e-05	-	ETS2_27	HOXD10_19	7.0	7.0	2.0										fail
+ETS2-HP1	ETS2	HP1	0.8844	TSS	weak	not_run	fail	pass		ATGTATTATGTT	ATTTAKKAAKTT	0.0271723	+	ETS2_23	HP1_27	8.0	5.0	1.0										fail
+ETS2-MAZ	ETS2	MAZ	0.9808	all	none	not_run	fail	pass		ACCCTTATAA	CTTTATAA	0.0146441	+	ETS2_15	MAZ_50	10.0	9.0	1.0										fail
+ETS2-MBD3	ETS2	MBD3	0.8153	TSS	none	not_run	fail	fail																				fail
+ETS2-MEF2A	ETS2	MEF2A	0.9656	TSS	none	not_run	fail	fail																				fail
+ETS2-MEF2D	ETS2	MEF2D	0.8163	all	none	not_run	fail	fail																				fail
+ETS2-MLX	ETS2	MLX	0.95	TSS	none	not_run	fail	fail																				pass
+ETS2-MTF2	ETS2	MTF2	0.9695	enhancer	none	not_run	fail	fail																				pass
+ETS2-NFYA	ETS2	NFYA	0.8484	all	none	not_run	fail	pass		CGTCTTCTAAGG	TCTTCTATGG	0.0015499	+	ETS2_40	NFYA_23	10.0	10.0	2.0										pass
+ETS2-POGK	ETS2	POGK	0.9124	repressive	none	not_run	fail	fail																				pass
+ETS2-RBPJ	ETS2	RBPJ	0.9831	enhancer	none	weak	fail	pass		TAGCSATCTTGG	CGCCATCTTG	0.0338914	+	ETS2_36	RBPJ_11	9.0	6.0	1.0										fail
+ETS2-SMARCA1	ETS2	SMARCA1	0.9552	TSS	none	not_run	fail	pass		CCATTCAT	ATGGATGGGTGG	0.0316832	-	ETS2_56	SMARCA1_34	8.0	8.0	1.0										fail
+ETS2-SOX4	ETS2	SOX4	0.9685	all	none	not_run	fail	pass		GTAATTGATAGT	ATTGACAG	0.0194708	+	ETS2_43	SOX4_64	9.0	9.0	1.0										fail
+ETS2-SRCAP	ETS2	SRCAP	0.8497	repressive	none	not_run	fail	fail																				fail
+ETS2-SREBF2	ETS2	SREBF2	0.8406	enhancer	none	not_run	fail	fail																				fail
+ETS2-THAP6	ETS2	THAP6	0.8897	all	none	not_run	fail	fail																				fail
+ETS2-TRAFD1	ETS2	TRAFD1	0.987	TSS	none	not_run	fail	pass		TCMCCCGCAB	TMACCCGC	0.0345274	+	ETS2_14	TRAFD1_54	6.0	4.0	1.0										fail
+ETS2-WIZ	ETS2	WIZ	0.9802	no quiescent	none	not_run	fail	fail																				pass
+ETS2-ZBTB40	ETS2	ZBTB40	0.9909	all	none	not_run	fail	fail																				fail
+ETS2-ZBTB43	ETS2	ZBTB43	0.903	enhancer	none	not_run	fail	fail																				fail
+ETS2-ZBTB7A	ETS2	ZBTB7A	0.9951	TSS	none	not_run	fail	fail																				fail
+ETS2-ZIC2	ETS2	ZIC2	0.9364	TSS	none	not_run	fail	fail																				fail
+ETS2-ZNF143	ETS2	ZNF143	0.9786	TSS	none	not_run	fail	fail																				fail
+ETS2-ZNF507	ETS2	ZNF507	0.801	enhancer	none	not_run	fail	fail																				fail
+ETS2-ZNF512	ETS2	ZNF512	0.7653	repressive	none	weak	fail	pass		TCMCCCGCAB	AGGTGCGGGTTA	0.0218987	-	ETS2_14	ZNF512_39	6.0	3.0	2.0										fail
+ETS2-ZNF512B	ETS2	ZNF512B	0.9724	repressive	none	weak	fail	fail																				fail
+ETS2-ZNF644	ETS2	ZNF644	0.949	enhancer	none	not_run	fail	pass		CACAGAACGC	CGCGTTCGGTGC	0.0136275	-	ETS2_21	ZNF644_28	2.0	2.0	1.0										pass
+ETS2-ZNF746	ETS2	ZNF746	0.9731	all	none	not_run	fail	pass		AAGCATTCCGGG	CCAAGAATTCTT	0.0419782	-	ETS2_42	ZNF746_40	8.0	8.0	1.0										pass
+ETS2-ZNF777	ETS2	ZNF777	0.8653	enhancer	none	not_run	fail	pass		AGTAAGGTGA	AGTAAAGTAA	0.0189637	+	ETS2_7	ZNF777_14	2.0	9.0	1.0										fail
+ETS2-ZUFSP	ETS2	ZUFSP	0.9779	all	weak	not_run	fail	fail																				fail
+EZH2-FLYWCH1	EZH2	FLYWCH1	0.7692	repressive	none	not_run	fail	pass		AYYACCCA	TGGGTGGTCC	0.0330447	-	EZH2_43	FLYWCH1_12	3.0	6.0	2.0										fail
+EZH2-FOXJ3	EZH2	FOXJ3	0.7812	TSS	none	not_run	fail	fail																				fail
+EZH2-FOXK1	EZH2	FOXK1	0.7871	TSS	none	weak	fail	fail																				pass
+EZH2-GLYR1	EZH2	GLYR1	0.8549	enhancer	none	not_run	fail	fail																				pass
+EZH2-HOXB6	EZH2	HOXB6	0.9296	TSS	none	not_run	fail	fail																				pass
+EZH2-HOXB8	EZH2	HOXB8	0.8023	repressive	none	not_run	fail	fail																				pass
+EZH2-HOXC4	EZH2	HOXC4	0.8289	TSS	none	not_run	fail	fail																				pass
+EZH2-HOXC9	EZH2	HOXC9	0.9296	all	weak	not_run	fail	fail																				pass
+EZH2-HOXD10	EZH2	HOXD10	0.8734	enhancer	none	not_run	fail	fail																				pass
+EZH2-MAZ	EZH2	MAZ	0.9659	TSS	none	not_run	fail	fail																				pass
+EZH2-MBD3	EZH2	MBD3	0.9166	no quiescent	none	not_run	fail	fail																				pass
+EZH2-MEF2A	EZH2	MEF2A	0.977	TSS	none	not_run	fail	fail																				pass
+EZH2-MLX	EZH2	MLX	0.9763	all	weak	not_run	fail	fail																				pass
+EZH2-NFYA	EZH2	NFYA	0.9909	enhancer	none	not_run	fail	fail																				pass
+EZH2-NME2	EZH2	NME2	0.7738	no quiescent	none	not_run	fail	pass		ACCGCTTTCTGC	AGGAGAAAGGGG	0.024725	-	EZH2_27	NME2_40	10.0	10.0	1.0										pass
+EZH2-NRF1	EZH2	NRF1	0.7936	repressive	none	not_run	fail	fail																				pass
+EZH2-POGK	EZH2	POGK	0.9361	enhancer	none	not_run	fail	pass		CAGCTTCCAT	TGGAACCTGAAC	0.0457169	-	EZH2_9	POGK_34	7.0	7.0	1.0										pass
+EZH2-RBPJ	EZH2	RBPJ	0.8056	enhancer	none	not_run	fail	fail																				pass
+EZH2-SMARCA1	EZH2	SMARCA1	0.9098	repressive	none	not_run	fail	pass		ACCAGCAAGA	AGTCTTGCTG	0.0358885	-	EZH2_13	SMARCA1_3	6.0	10.0	1.0										pass
+EZH2-SOX4	EZH2	SOX4	0.989	enhancer	none	not_run	fail	pass		ACCGCTTTCTGC	CCGCTTTC	0.0027368	+	EZH2_27	SOX4_71	10.0	10.0	1.0										pass
+EZH2-SRCAP	EZH2	SRCAP	0.8877	TSS	none	not_run	fail	fail																				pass
+EZH2-SREBF2	EZH2	SREBF2	0.9864	TSS	none	not_run	fail	fail																				fail
+EZH2-THAP6	EZH2	THAP6	0.9036	no quiescent	none	not_run	fail	fail																				pass
+EZH2-TRAFD1	EZH2	TRAFD1	0.9224	TSS	none	not_run	fail	fail																				pass
+EZH2-WIZ	EZH2	WIZ	0.9883	repressive	weak	not_run	fail	fail																				pass
+EZH2-XPA	EZH2	XPA	0.7868	enhancer	none	weak	fail	fail																				pass
+EZH2-ZBTB40	EZH2	ZBTB40	0.9604	enhancer	none	not_run	fail	fail																				fail
+EZH2-ZBTB7A	EZH2	ZBTB7A	0.8364	no quiescent	none	not_run	fail	pass		CAGCTTCCAT	TCGAAGCT	0.0210894	-	EZH2_9	ZBTB7A_52	7.0	7.0	2.0										pass
+EZH2-ZIC2	EZH2	ZIC2	0.8507	enhancer	none	not_run	fail	fail																				pass
+EZH2-ZNF143	EZH2	ZNF143	0.9974	TSS	none	not_run	fail	pass		AYYACCCA	ATCACCCATCTC	0.0406403	+	EZH2_43	ZNF143_25	3.0	10.0	1.0										pass
+EZH2-ZNF282	EZH2	ZNF282	0.938	repressive	none	weak	fail	fail																				pass
+EZH2-ZNF512	EZH2	ZNF512	0.8965	TSS	none	not_run	fail	fail																				pass
+EZH2-ZNF512B	EZH2	ZNF512B	0.8212	repressive	none	not_run	fail	fail																				pass
+EZH2-ZNF644	EZH2	ZNF644	0.9539	enhancer	none	not_run	fail	fail																				fail
+EZH2-ZNF746	EZH2	ZNF746	0.9724	TSS	none	not_run	fail	fail																				pass
+EZH2-ZUFSP	EZH2	ZUFSP	0.7893	all	none	not_run	fail	fail																				fail
+FLYWCH1-GLYR1	FLYWCH1	GLYR1	0.755	enhancer	none	not_run	fail	fail																				pass
+FLYWCH1-HOXA10	FLYWCH1	HOXA10	0.7855	TSS	none	not_run	fail	fail																				fail
+FLYWCH1-HOXB6	FLYWCH1	HOXB6	0.8802	TSS	none	not_run	fail	pass		TGGGTGGTCC	GGACCACCGA	0.00137009	-	FLYWCH1_12	HOXB6_21	6.0	4.0	1.0										fail
+FLYWCH1-HOXC4	FLYWCH1	HOXC4	0.8527	repressive	none	not_run	fail	pass		TGCTGGGGAT	TGAGCCCCAGTA	0.0471344	-	FLYWCH1_15	HOXC4_30	6.0	6.0	1.0										fail
+FLYWCH1-HOXC9	FLYWCH1	HOXC9	0.9396	repressive	none	not_run	fail	fail																				pass
+FLYWCH1-HP1	FLYWCH1	HP1	0.8549	repressive	none	not_run	fail	fail																				fail
+FLYWCH1-MAZ	FLYWCH1	MAZ	0.7848	all	none	not_run	fail	fail																				pass
+FLYWCH1-MBD3	FLYWCH1	MBD3	0.7829	no quiescent	none	not_run	fail	fail																				pass
+FLYWCH1-MEF2A	FLYWCH1	MEF2A	0.9198	TSS	none	not_run	fail	fail																				pass
+FLYWCH1-MEF2D	FLYWCH1	MEF2D	0.7984	TSS	none	not_run	fail	fail																				fail
+FLYWCH1-MLX	FLYWCH1	MLX	0.8176	TSS	none	not_run	fail	fail																				pass
+FLYWCH1-MTF2	FLYWCH1	MTF2	0.9069	TSS	none	not_run	fail	fail																				fail
+FLYWCH1-NFYA	FLYWCH1	NFYA	0.8449	TSS	none	not_run	fail	fail																				pass
+FLYWCH1-PCGF6	FLYWCH1	PCGF6	0.7981	enhancer	none	not_run	fail	fail																				pass
+FLYWCH1-RBBP4	FLYWCH1	RBBP4	0.8153	TSS	none	not_run	fail	pass		TTGGCGGGAG	THCCGCCAAC	0.0331143	-	FLYWCH1_21	RBBP4_20	4.0	4.0	3.0										pass
+FLYWCH1-RBPJ	FLYWCH1	RBPJ	0.875	TSS	none	not_run	fail	fail																				fail
+FLYWCH1-SOX4	FLYWCH1	SOX4	0.852	no quiescent	none	not_run	fail	fail																				pass
+FLYWCH1-SRCAP	FLYWCH1	SRCAP	0.8351	repressive	none	not_run	fail	fail																				fail
+FLYWCH1-SREBF2	FLYWCH1	SREBF2	0.9234	enhancer	none	not_run	fail	fail																				fail
+FLYWCH1-THAP6	FLYWCH1	THAP6	0.8825	TSS	none	not_run	fail	pass		TCTCWCTGGRTC	CACACTGG	0.0197891	+	FLYWCH1_31	THAP6_43	10.0	10.0	1.0										fail
+FLYWCH1-TRAFD1	FLYWCH1	TRAFD1	0.8017	TSS	none	not_run	fail	fail																				pass
+FLYWCH1-WIZ	FLYWCH1	WIZ	0.8406	enhancer	none	not_run	fail	pass		GTGCTGTA	AGTGCTGTAA	0.0017261	+	FLYWCH1_49	WIZ_16	4.0	8.0	1.0										fail
+FLYWCH1-ZBTB40	FLYWCH1	ZBTB40	0.8828	repressive	none	not_run	fail	fail																				fail
+FLYWCH1-ZNF143	FLYWCH1	ZNF143	0.9273	repressive	none	not_run	fail	fail																				fail
+FLYWCH1-ZNF512	FLYWCH1	ZNF512	0.8507	enhancer	none	not_run	fail	fail																				fail
+FLYWCH1-ZNF512B	FLYWCH1	ZNF512B	0.8491	enhancer	none	not_run	fail	pass		CCTCGCTGTT	TCGCTKTT	0.0153666	+	FLYWCH1_17	ZNF512B_50	6.0	8.0	1.0										fail
+FLYWCH1-ZNF644	FLYWCH1	ZNF644	0.8854	enhancer	none	not_run	fail	pass		TTGGCTTGTT	GGTTTGCTGGTT	0.0234799	+	FLYWCH1_14	ZNF644_34	3.0	8.0	1.0										pass
+FLYWCH1-ZNF746	FLYWCH1	ZNF746	0.8659	TSS	none	not_run	fail	fail																				fail
+FLYWCH1-ZUFSP	FLYWCH1	ZUFSP	0.8653	enhancer	none	not_run	fail	pass		TACCAGACTC	TTACCACACTCT	0.00281471	+	FLYWCH1_8	ZUFSP_30	10.0	4.0	2.0										fail
+FOXC1-FOXK1	FOXC1	FOXK1	0.8455	enhancer	none	not_run	fail	fail																				fail
+FOXC1-HOXB8	FOXC1	HOXB8	0.7705	TSS	none	weak	fail	pass		GGCAAAGATGAA	TTTATCTCTGGC	0.0257933	-	FOXC1_39	HOXB8_28	3.0	10.0	1.0										fail
+FOXC1-HOXD10	FOXC1	HOXD10	0.7829	enhancer	none	not_run	fail	fail																				fail
+FOXC1-MEF2A	FOXC1	MEF2A	0.8186	repressive	none	not_run	fail	fail																				fail
+FOXC1-RBBP4	FOXC1	RBBP4	0.8017	TSS	none	not_run	fail	pass		CTGTTCGGCT	GTTCGGCT	0.00163484	+	FOXC1_23	RBBP4_69	7.0	7.0	1.0										fail
+FOXC1-SETDB1	FOXC1	SETDB1	0.8078	enhancer	none	not_run	untestable	untestable	no de novo run for SETDB1																			fail
+FOXC1-ZNF367	FOXC1	ZNF367	0.7754	TSS	none	not_run	fail	fail																				fail
+FOXC1-ZNF512	FOXC1	ZNF512	0.7751	TSS	none	not_run	fail	fail																				fail
+FOXC1-ZNF746	FOXC1	ZNF746	0.7793	repressive	none	not_run	fail	fail																				fail
+FOXJ3-HOXC4	FOXJ3	HOXC4	0.9851	enhancer	none	weak	fail	fail																				fail
+FOXJ3-HP1	FOXJ3	HP1	0.8491	enhancer	none	not_run	fail	pass		GGCTTCAACT	CAGTGGAAGC	0.0185299	-	FOXJ3_20	HP1_6	6.0	6.0	1.0										fail
+FOXJ3-MEF2A	FOXJ3	MEF2A	0.9471	TSS	none	not_run	fail	fail																				fail
+FOXJ3-MLX	FOXJ3	MLX	0.7588	enhancer	none	not_run	fail	pass		TAAAGCGG	GCGCTTTACA	0.0446112	-	FOXJ3_48	MLX_24	10.0	7.0	1.0										pass
+FOXJ3-SRCAP	FOXJ3	SRCAP	0.8984	TSS	none	not_run	fail	pass		CCTTTTTG	CGTTWTTC	0.0327921	+	FOXJ3_47	SRCAP_59	7.0	3.0	1.0										fail
+FOXJ3-SREBF2	FOXJ3	SREBF2	0.838	repressive	none	not_run	fail	fail																				fail
+FOXJ3-TBX3	FOXJ3	TBX3	0.7793	repressive	none	not_run	fail	fail																				fail
+FOXJ3-ZNF143	FOXJ3	ZNF143	0.8984	TSS	none	not_run	fail	pass		AACACCATTT	AACTCCACTT	0.0421091	+	FOXJ3_19	ZNF143_6	10.0	6.0	1.0										fail
+FOXJ3-ZNF512	FOXJ3	ZNF512	0.791	repressive	none	not_run	fail	pass		ATGAATGGAT	TCTGGATGGATA	0.046519	+	FOXJ3_18	ZNF512_30	8.0	8.0	1.0										fail
+FOXJ3-ZNF644	FOXJ3	ZNF644	0.755	enhancer	none	not_run	fail	pass		CCMTCCATCCAT	ATTGGTGGATGA	0.0147557	-	FOXJ3_37	ZNF644_24	8.0	8.0	2.0										fail
+FOXJ3-ZUFSP	FOXJ3	ZUFSP	0.7757	TSS	weak	not_run	fail	fail																				fail
+FOXK1-HOXA10	FOXK1	HOXA10	0.8338	TSS	none	not_run	fail	pass		CAAAGTGTCC	AGGACTCTTT	0.0484698	-	FOXK1_12	HOXA10_8	2.0	7.0	1.0										fail
+FOXK1-HOXB6	FOXK1	HOXB6	0.8922	no quiescent	none	not_run	fail	fail																				pass
+FOXK1-HOXB8	FOXK1	HOXB8	0.9036	no quiescent	none	not_run	fail	fail																				fail
+FOXK1-HOXB9	FOXK1	HOXB9	0.9107	TSS	none	not_run	fail	fail																				pass
+FOXK1-HOXC4	FOXK1	HOXC4	0.8601	TSS	none	weak	fail	fail																				fail
+FOXK1-HOXC9	FOXK1	HOXC9	0.8406	TSS	none	not_run	fail	fail																				pass
+FOXK1-HP1	FOXK1	HP1	0.875	TSS	none	not_run	fail	fail																				pass
+FOXK1-MAZ	FOXK1	MAZ	0.8682	TSS	none	not_run	fail	pass		CCATTTGTGC	GTTGCACAACTG	0.0442945	-	FOXK1_20	MAZ_32	6.0	6.0	1.0										fail
+FOXK1-MEF2A	FOXK1	MEF2A	0.9955	TSS	none	not_run	fail	pass		ASAACCTT	GCAAGGTTGT	0.0076636	-	FOXK1_52	MEF2A_15	4.0	2.0	2.0										pass
+FOXK1-MEF2D	FOXK1	MEF2D	0.8056	TSS	none	not_run	fail	fail																				fail
+FOXK1-MTF2	FOXK1	MTF2	0.9656	TSS	none	not_run	fail	fail																				fail
+FOXK1-NRF1	FOXK1	NRF1	0.9831	enhancer	none	not_run	fail	pass		TCATCCTGAT	TAATGCTGAT	0.0286818	+	FOXK1_17	NRF1_21	2.0	6.0	1.0										fail
+FOXK1-PA2G4	FOXK1	PA2G4	0.8734	enhancer	none	not_run	fail	fail																				fail
+FOXK1-RBPJ	FOXK1	RBPJ	0.7705	TSS	none	not_run	fail	fail																				fail
+FOXK1-SMARCA1	FOXK1	SMARCA1	0.9137	TSS	none	not_run	fail	fail																				fail
+FOXK1-SRCAP	FOXK1	SRCAP	0.9578	TSS	none	not_run	fail	fail																				pass
+FOXK1-SREBF2	FOXK1	SREBF2	0.8481	TSS	none	not_run	fail	fail																				fail
+FOXK1-TBX3	FOXK1	TBX3	0.765	enhancer	none	not_run	fail	fail																				pass
+FOXK1-THAP6	FOXK1	THAP6	0.989	enhancer	none	not_run	fail	fail																				fail
+FOXK1-TRAFD1	FOXK1	TRAFD1	0.8987	enhancer	none	not_run	fail	fail																				pass
+FOXK1-WIZ	FOXK1	WIZ	0.9802	TSS	none	not_run	fail	fail																				pass
+FOXK1-ZBTB40	FOXK1	ZBTB40	0.7533	all	none	not_run	fail	fail																				fail
+FOXK1-ZBTB43	FOXK1	ZBTB43	0.8406	TSS	none	not_run	fail	pass		TAGAAACCATGA	TCATGTTTGC	0.0373354	-	FOXK1_32	ZBTB43_18	7.0	3.0	1.0										fail
+FOXK1-ZNF143	FOXK1	ZNF143	0.9471	enhancer	none	not_run	fail	fail																				fail
+FOXK1-ZNF282	FOXK1	ZNF282	0.7715	enhancer	none	not_run	fail	fail																				pass
+FOXK1-ZNF512	FOXK1	ZNF512	0.8338	TSS	none	not_run	fail	pass		MACTGCGGACAC	GTGTCCGY	0.0156178	-	FOXK1_27	ZNF512_44	7.0	7.0	1.0										fail
+FOXK1-ZNF512B	FOXK1	ZNF512B	0.95	TSS	none	not_run	fail	fail																				fail
+FOXK1-ZNF644	FOXK1	ZNF644	0.9325	enhancer	none	not_run	fail	fail																				fail
+FOXK1-ZNF746	FOXK1	ZNF746	0.8127	TSS	none	not_run	fail	fail																				fail
+FOXK1-ZNF768	FOXK1	ZNF768	0.8549	TSS	none	not_run	fail	pass		AATGTCTATA	TGTATATA	0.0195356	+	FOXK1_19	ZNF768_50	5.0	6.0	1.0										fail
+FOXK1-ZUFSP	FOXK1	ZUFSP	0.912	enhancer	none	not_run	fail	fail																				pass
+GLYR1-HOXA10	GLYR1	HOXA10	0.765	TSS	none	not_run	fail	fail																				pass
+GLYR1-HOXB6	GLYR1	HOXB6	0.8082	TSS	none	not_run	fail	pass		AACYGAACAG	ACTGAMCA	0.028102	+	GLYR1_18	HOXB6_52	7.0	5.0	1.0										pass
+GLYR1-HOXB9	GLYR1	HOXB9	0.8549	TSS	none	not_run	fail	fail																				pass
+GLYR1-HOXC4	GLYR1	HOXC4	0.8215	enhancer	none	not_run	fail	fail																				pass
+GLYR1-HOXC9	GLYR1	HOXC9	0.9331	repressive	none	not_run	fail	fail																				pass
+GLYR1-MAZ	GLYR1	MAZ	0.8734	enhancer	none	not_run	fail	pass		CTTTATCATGGA	CTTTATAA	0.021725	+	GLYR1_44	MAZ_50	4.0	9.0	1.0										pass
+GLYR1-MBD3	GLYR1	MBD3	0.9727	enhancer	none	not_run	fail	fail																				pass
+GLYR1-MLX	GLYR1	MLX	0.9903	TSS	none	not_run	fail	fail																				pass
+GLYR1-MTF2	GLYR1	MTF2	0.9325	enhancer	none	not_run	fail	pass		AACYGAACAG	GCCGAACAGT	0.0259802	+	GLYR1_18	MTF2_11	7.0	7.0	1.0										pass
+GLYR1-NFYA	GLYR1	NFYA	0.9312	TSS	none	not_run	fail	pass		AAGATGGCGGCC	GGCGCCGTCTTC	0.0424953	-	GLYR1_30	NFYA_49	9.0	7.0	1.0										pass
+GLYR1-NME2	GLYR1	NME2	0.8004	all	none	not_run	fail	fail																				pass
+GLYR1-PCGF6	GLYR1	PCGF6	0.792	TSS	none	not_run	fail	fail																				pass
+GLYR1-POGK	GLYR1	POGK	0.8153	TSS	none	not_run	fail	fail																				pass
+GLYR1-RBBP4	GLYR1	RBBP4	0.9539	enhancer	none	not_run	fail	pass		AAGATGGCGGCC	MAACATGGCGGC	0.000586918	+	GLYR1_30	RBBP4_43	9.0	9.0	3.0										pass
+GLYR1-RBBP7	GLYR1	RBBP7	0.7803	no quiescent	none	not_run	fail	pass		AAGATGGCGGCC	GCCGCCATYTTG	0.000330874	-	GLYR1_30	RBBP7_37	9.0	9.0	1.0										pass
+GLYR1-SOX4	GLYR1	SOX4	0.9341	TSS	none	not_run	fail	fail																				pass
+GLYR1-THAP6	GLYR1	THAP6	0.8909	TSS	none	not_run	fail	pass		TGGAGTMA	GTGGAGTCAGAG	0.0125696	+	GLYR1_61	THAP6_40	5.0	6.0	2.0										fail
+GLYR1-TRAFD1	GLYR1	TRAFD1	0.8325	enhancer	none	not_run	fail	pass		GTCCAAATGTGA	ACATTTGGTC	0.002501	-	GLYR1_36	TRAFD1_5	10.0	10.0	2.0										fail
+GLYR1-WIZ	GLYR1	WIZ	0.8948	enhancer	none	not_run	fail	fail																				pass
+GLYR1-XPA	GLYR1	XPA	0.8822	enhancer	none	not_run	fail	fail																				pass
+GLYR1-ZBTB40	GLYR1	ZBTB40	0.9263	TSS	none	not_run	fail	fail																				fail
+GLYR1-ZBTB7A	GLYR1	ZBTB7A	0.8935	enhancer	none	not_run	fail	pass		CGCCACAGTA	CTGCCACAGT	0.0402377	+	GLYR1_11	ZBTB7A_21	7.0	3.0	1.0										pass
+GLYR1-ZIC2	GLYR1	ZIC2	0.925	enhancer	none	not_run	fail	fail																				pass
+GLYR1-ZNF143	GLYR1	ZNF143	0.9331	repressive	none	not_run	fail	pass		GTCCAAATGTGA	ATAGTCCAAATG	0.0325053	+	GLYR1_36	ZNF143_45	10.0	10.0	1.0										fail
+GLYR1-ZNF512	GLYR1	ZNF512	0.8659	TSS	none	not_run	fail	fail																				pass
+GLYR1-ZNF512B	GLYR1	ZNF512B	0.9098	enhancer	none	not_run	fail	fail																				pass
+GLYR1-ZNF644	GLYR1	ZNF644	0.9695	enhancer	none	not_run	fail	fail																				pass
+GLYR1-ZNF703	GLYR1	ZNF703	0.8046	repressive	none	not_run	fail	fail																				pass
+GLYR1-ZNF746	GLYR1	ZNF746	0.801	enhancer	none	not_run	fail	fail																				pass
+GLYR1-ZNF768	GLYR1	ZNF768	0.8078	enhancer	none	not_run	fail	fail																				pass
+GLYR1-ZUFSP	GLYR1	ZUFSP	0.8991	repressive	none	not_run	fail	fail																				pass
+HES1-HOXD10	HES1	HOXD10	0.7829	enhancer	none	not_run	fail	pass		CTCKTTCC	TCGTTCCG	0.0353005	+	HES1_43	HOXD10_61	8.0	2.0	1.0										pass
+HES1-HP1	HES1	HP1	0.7527	TSS	weak	not_run	fail	fail																				fail
+HES1-MSX2	HES1	MSX2	0.8672	repressive	none	not_run	untestable	untestable	no de novo run for MSX2																			fail
+HES1-PA2G4	HES1	PA2G4	0.7936	repressive	none	not_run	fail	pass		RGAAGGGCTGGK	CCAGCCCTTA	0.00279377	-	HES1_19	PA2G4_21	8.0	8.0	1.0										fail
+HES1-RBBP4	HES1	RBBP4	0.9539	all	none	not_run	fail	fail																				pass
+HES1-RBBP7	HES1	RBBP7	0.7893	all	weak	not_run	fail	fail																				pass
+HES1-RELA	HES1	RELA	0.815	repressive	none	not_run	untestable	untestable	no de novo run for RELA																			fail
+HES1-SAFB	HES1	SAFB	0.7978	repressive	none	not_run	fail	fail																				pass
+HES1-SETDB1	HES1	SETDB1	0.8909	repressive	none	not_run	untestable	untestable	no de novo run for SETDB1																			fail
+HES1-TBX3	HES1	TBX3	0.764	repressive	none	not_run	fail	pass		GGCGGAGT	GGCGGAGT	0.00281024	+	HES1_48	TBX3_42	9.0	9.0	1.0										fail
+HES1-XPA	HES1	XPA	0.8909	repressive	none	not_run	fail	fail																				pass
+HES1-ZNF367	HES1	ZNF367	0.8354	repressive	strong	not_run	fail	pass		RGAAGGGCTGGK	AGCCCTTCCA	0.0206924	-	HES1_19	ZNF367_4	8.0	8.0	1.0										pass
+HES1-ZNF606	HES1	ZNF606	0.815	repressive	none	not_run	untestable	untestable	no de novo run for ZNF606																			pass
+HES1-ZNF703	HES1	ZNF703	0.8461	all	none	not_run	fail	pass		AGGCTTTCTG	TAGACAGCCT	0.0301127	-	HES1_3	ZNF703_9	10.0	3.0	1.0										pass
+HES1-ZNF79	HES1	ZNF79	0.9234	repressive	none	not_run	untestable	untestable	no de novo run for ZNF79																			fail
+HOXA10-HOXB6	HOXA10	HOXB6	0.841	TSS	none	not_run	fail	fail																				pass
+HOXA10-HOXC9	HOXA10	HOXC9	0.9289	enhancer	none	not_run	fail	pass		CAGCGTTGCCTT	GGGCAAAGCT	0.0331185	-	HOXA10_41	HOXC9_4	7.0	4.0	1.0										pass
+HOXA10-HP1	HOXA10	HP1	0.7601	TSS	none	weak	fail	fail																				fail
+HOXA10-MBD3	HOXA10	MBD3	0.8789	enhancer	none	weak	fail	fail																				pass
+HOXA10-MEF2A	HOXA10	MEF2A	0.7705	TSS	none	not_run	fail	fail																				fail
+HOXA10-MLX	HOXA10	MLX	0.8588	enhancer	none	not_run	fail	fail																				pass
+HOXA10-MTF2	HOXA10	MTF2	0.9176	enhancer	none	not_run	fail	pass		CGCATGCGCGAG	CATGCGCGAG	2.51801e-06	+	HOXA10_44	MTF2_13	10.0	7.0	1.0										pass
+HOXA10-NFYA	HOXA10	NFYA	0.8796	TSS	none	not_run	fail	fail																				pass
+HOXA10-RBBP4	HOXA10	RBBP4	0.8578	TSS	none	strong	fail	fail																				pass
+HOXA10-RBPJ	HOXA10	RBPJ	0.8374	enhancer	none	not_run	fail	fail																				pass
+HOXA10-SMARCA1	HOXA10	SMARCA1	0.7981	enhancer	none	not_run	fail	fail																				fail
+HOXA10-SOX4	HOXA10	SOX4	0.9023	TSS	none	not_run	fail	fail																				pass
+HOXA10-SRCAP	HOXA10	SRCAP	0.9214	enhancer	none	not_run	fail	fail																				pass
+HOXA10-SREBF2	HOXA10	SREBF2	0.8043	repressive	none	not_run	fail	fail																				fail
+HOXA10-THAP6	HOXA10	THAP6	0.7936	enhancer	none	not_run	fail	fail																				fail
+HOXA10-TRAFD1	HOXA10	TRAFD1	0.8023	repressive	none	not_run	fail	fail																				pass
+HOXA10-XPA	HOXA10	XPA	0.7501	TSS	none	strong	fail	fail																				pass
+HOXA10-ZBTB40	HOXA10	ZBTB40	0.95	TSS	none	not_run	fail	fail																				fail
+HOXA10-ZBTB7A	HOXA10	ZBTB7A	0.8945	TSS	none	not_run	fail	fail																				fail
+HOXA10-ZNF143	HOXA10	ZNF143	0.7553	no quiescent	none	not_run	fail	pass		GCGTGCGG	GCGTGCAGAC	0.0351774	+	HOXA10_62	ZNF143_17	10.0	10.0	1.0										fail
+HOXA10-ZNF282	HOXA10	ZNF282	0.79	repressive	none	not_run	fail	pass		AGGACTCTTT	TAAGGACTCCTC	0.0189699	+	HOXA10_8	ZNF282_25	7.0	1.0	4.0										pass
+HOXA10-ZNF512	HOXA10	ZNF512	0.8231	TSS	none	not_run	fail	fail																				fail
+HOXA10-ZNF644	HOXA10	ZNF644	0.8059	repressive	none	not_run	fail	pass		GATTGGTTGCTG	ATTGGTGGATGA	0.0179776	+	HOXA10_28	ZNF644_24	7.0	8.0	1.0										fail
+HOXA10-ZNF703	HOXA10	ZNF703	0.7562	TSS	none	not_run	fail	fail																				pass
+HOXA10-ZNF746	HOXA10	ZNF746	0.8621	repressive	none	not_run	fail	fail																				fail
+HOXA10-ZUFSP	HOXA10	ZUFSP	0.9156	repressive	none	not_run	fail	fail																				fail
+HOXA5-HP1	HOXA5	HP1	0.8877	enhancer	weak	not_run	fail	fail																				fail
+HOXA5-ZNF503	HOXA5	ZNF503	0.9234	repressive	none	not_run	untestable	untestable	no de novo run for ZNF503																			fail
+HOXA5-ZNF79	HOXA5	ZNF79	0.7793	repressive	none	not_run	untestable	untestable	no de novo run for ZNF79																			fail
+HOXB6-HOXB8	HOXB6	HOXB8	0.7965	enhancer	none	not_run	fail	pass		TTTCTCCGGC	CGCTGGAGAA	0.0476919	-	HOXB6_10	HOXB8_2	4.0	5.0	2.0										pass
+HOXB6-HOXB9	HOXB6	HOXB9	0.802	TSS	none	not_run	fail	pass		GTCTGCTGCT	TCTTCTGC	0.0190199	+	HOXB6_2	HOXB9_62	3.0	8.0	1.0										fail
+HOXB6-HOXC9	HOXB6	HOXC9	0.9438	all	none	not_run	fail	fail																				pass
+HOXB6-MAZ	HOXB6	MAZ	0.9078	enhancer	none	not_run	fail	fail																				pass
+HOXB6-MBD3	HOXB6	MBD3	0.9	no quiescent	none	not_run	fail	fail																				pass
+HOXB6-MEF2A	HOXB6	MEF2A	0.9406	TSS	none	not_run	fail	fail																				fail
+HOXB6-MEF2D	HOXB6	MEF2D	0.7614	enhancer	none	not_run	fail	fail																				fail
+HOXB6-MLX	HOXB6	MLX	0.9419	repressive	none	not_run	fail	pass		TTTCTCCGGC	TTCTSCGG	0.0210636	+	HOXB6_10	MLX_65	4.0	10.0	1.0										pass
+HOXB6-MTF2	HOXB6	MTF2	0.9685	repressive	none	not_run	fail	fail																				pass
+HOXB6-NFYA	HOXB6	NFYA	0.9354	repressive	none	not_run	fail	fail																				pass
+HOXB6-NME2	HOXB6	NME2	0.7829	enhancer	none	not_run	fail	fail																				pass
+HOXB6-NRF1	HOXB6	NRF1	0.877	TSS	none	not_run	fail	fail																				pass
+HOXB6-POGK	HOXB6	POGK	0.9198	TSS	none	not_run	fail	fail																				pass
+HOXB6-RBBP4	HOXB6	RBBP4	0.8653	enhancer	none	not_run	fail	fail																				pass
+HOXB6-RBPJ	HOXB6	RBPJ	0.8303	TSS	none	not_run	fail	pass		GTAGTTAA	CTAACTAC	0.0111042	-	HOXB6_50	RBPJ_55	5.0	3.0	1.0										fail
+HOXB6-SMARCA1	HOXB6	SMARCA1	0.8131	no quiescent	none	not_run	fail	fail																				pass
+HOXB6-SOX4	HOXB6	SOX4	0.939	no quiescent	none	not_run	fail	fail																				pass
+HOXB6-SRCAP	HOXB6	SRCAP	0.765	enhancer	none	not_run	fail	fail																				pass
+HOXB6-SREBF2	HOXB6	SREBF2	0.9513	repressive	none	not_run	fail	fail																				fail
+HOXB6-THAP6	HOXB6	THAP6	0.8578	all	none	not_run	fail	fail																				fail
+HOXB6-TRAFD1	HOXB6	TRAFD1	0.9059	all	none	not_run	fail	fail																				pass
+HOXB6-WIZ	HOXB6	WIZ	0.9098	enhancer	none	not_run	fail	fail																				pass
+HOXB6-ZBTB40	HOXB6	ZBTB40	0.8903	enhancer	none	not_run	fail	fail																				fail
+HOXB6-ZBTB7A	HOXB6	ZBTB7A	0.926	enhancer	none	not_run	fail	fail																				pass
+HOXB6-ZIC2	HOXB6	ZIC2	0.8932	TSS	none	not_run	fail	fail																				pass
+HOXB6-ZNF143	HOXB6	ZNF143	0.9883	TSS	none	not_run	fail	fail																				pass
+HOXB6-ZNF282	HOXB6	ZNF282	0.8406	TSS	none	not_run	fail	fail																				pass
+HOXB6-ZNF512	HOXB6	ZNF512	0.8987	enhancer	none	not_run	fail	fail																				pass
+HOXB6-ZNF512B	HOXB6	ZNF512B	0.8659	TSS	none	not_run	fail	fail																				pass
+HOXB6-ZNF644	HOXB6	ZNF644	0.9072	repressive	none	not_run	fail	fail																				fail
+HOXB6-ZNF746	HOXB6	ZNF746	0.9656	TSS	weak	not_run	fail	fail																				fail
+HOXB6-ZUFSP	HOXB6	ZUFSP	0.9289	repressive	weak	not_run	fail	fail																				fail
+HOXB8-HOXC4	HOXB8	HOXC4	0.9448	TSS	none	not_run	fail	fail																				fail
+HOXB8-HOXC9	HOXB8	HOXC9	0.9448	TSS	none	not_run	fail	fail																				fail
+HOXB8-HP1	HOXB8	HP1	0.9078	enhancer	strong	not_run	fail	pass		TCTTTATTAGKG	CCTTGATACAGA	0.0168842	-	HOXB8_38	HP1_42	9.0	4.0	1.0										fail
+HOXB8-MEF2A	HOXB8	MEF2A	0.9438	all	none	not_run	fail	pass		TGTGATGG	AAGTGTGATG	0.0385964	+	HOXB8_51	MEF2A_20	2.0	6.0	1.0										fail
+HOXB8-NRF1	HOXB8	NRF1	0.8627	TSS	none	not_run	fail	fail																				fail
+HOXB8-SMARCA1	HOXB8	SMARCA1	0.7579	repressive	none	not_run	fail	fail																				pass
+HOXB8-ZNF746	HOXB8	ZNF746	0.8507	TSS	none	not_run	fail	fail																				fail
+HOXB9-HOXC4	HOXB9	HOXC4	0.9864	TSS	none	not_run	fail	fail																				fail
+HOXB9-HOXC9	HOXB9	HOXC9	0.8909	TSS	none	not_run	fail	fail																				fail
+HOXB9-MAZ	HOXB9	MAZ	0.8682	TSS	none	not_run	fail	fail																				fail
+HOXB9-MBD3	HOXB9	MBD3	0.9107	TSS	none	not_run	fail	pass		CTTCAGCT	CKTTAGCT	0.0113791	+	HOXB9_60	MBD3_52	6.0	4.0	1.0										pass
+HOXB9-MEF2A	HOXB9	MEF2A	0.998	enhancer	none	not_run	fail	fail																				pass
+HOXB9-MEF2D	HOXB9	MEF2D	0.8533	TSS	none	not_run	fail	fail																				pass
+HOXB9-MLX	HOXB9	MLX	0.875	TSS	none	not_run	fail	fail																				pass
+HOXB9-MTF2	HOXB9	MTF2	0.927	TSS	none	not_run	fail	fail																				pass
+HOXB9-NFYA	HOXB9	NFYA	0.8289	TSS	none	not_run	fail	fail																				pass
+HOXB9-NRF1	HOXB9	NRF1	0.8351	repressive	none	not_run	fail	fail																				pass
+HOXB9-POGK	HOXB9	POGK	0.8604	enhancer	none	not_run	fail	fail																				fail
+HOXB9-RBBP4	HOXB9	RBBP4	0.8734	enhancer	none	strong	fail	fail																				pass
+HOXB9-SOX4	HOXB9	SOX4	0.8783	repressive	none	not_run	fail	fail																				pass
+HOXB9-SRCAP	HOXB9	SRCAP	0.8449	TSS	none	not_run	fail	fail																				fail
+HOXB9-SREBF2	HOXB9	SREBF2	0.8659	TSS	none	not_run	fail	fail																				fail
+HOXB9-THAP6	HOXB9	THAP6	0.9091	repressive	none	not_run	fail	fail																				pass
+HOXB9-TRAFD1	HOXB9	TRAFD1	0.9695	enhancer	none	not_run	fail	pass		TGCGTTGC	TGCCTTGCTT	0.0159419	+	HOXB9_65	TRAFD1_0	9.0	9.0	2.0										pass
+HOXB9-WIZ	HOXB9	WIZ	0.7965	enhancer	none	not_run	fail	pass		TCTAGGGCTT	CAGCCATAGACC	0.0298184	-	HOXB9_21	WIZ_35	6.0	3.0	1.0										pass
+HOXB9-XPA	HOXB9	XPA	0.765	enhancer	none	strong	fail	fail																				pass
+HOXB9-ZBTB40	HOXB9	ZBTB40	0.8695	repressive	none	not_run	fail	pass		CTTCAGCT	GGCGTCAGCT	0.00977971	+	HOXB9_60	ZBTB40_5	6.0	6.0	1.0										fail
+HOXB9-ZBTB7A	HOXB9	ZBTB7A	0.8861	repressive	none	not_run	fail	fail																				pass
+HOXB9-ZIC2	HOXB9	ZIC2	0.875	TSS	none	not_run	fail	fail																				pass
+HOXB9-ZNF143	HOXB9	ZNF143	0.9724	repressive	none	not_run	fail	fail																				fail
+HOXB9-ZNF512	HOXB9	ZNF512	0.8098	repressive	none	not_run	fail	fail																				fail
+HOXB9-ZNF512B	HOXB9	ZNF512B	0.7527	TSS	none	not_run	fail	fail																				pass
+HOXB9-ZNF644	HOXB9	ZNF644	0.9224	TSS	none	not_run	fail	fail																				pass
+HOXB9-ZNF746	HOXB9	ZNF746	0.8215	enhancer	weak	not_run	fail	fail																				pass
+HOXB9-ZUFSP	HOXB9	ZUFSP	0.8627	TSS	none	not_run	fail	pass		TAGACTAC	GGAGTCTAGGAC	0.0325942	-	HOXB9_49	ZUFSP_25	7.0	3.0	1.0										pass
+HOXC4-HOXC9	HOXC4	HOXC9	0.9701	no quiescent	none	not_run	fail	pass		AGGCATTC	AGGCATTCAG	0.00488665	+	HOXC4_61	HOXC9_6	8.0	8.0	2.0										fail
+HOXC4-HOXD10	HOXC4	HOXD10	0.7893	enhancer	none	not_run	fail	fail																				fail
+HOXC4-MAZ	HOXC4	MAZ	0.8192	no quiescent	none	not_run	fail	fail																				fail
+HOXC4-MBD3	HOXC4	MBD3	0.7893	TSS	none	not_run	fail	fail																				fail
+HOXC4-MEF2A	HOXC4	MEF2A	0.9925	enhancer	none	not_run	fail	fail																				fail
+HOXC4-MEF2D	HOXC4	MEF2D	0.9971	repressive	none	not_run	fail	pass		CAGCAATCAY	AGGTCAGCAATC	0.0404847	+	HOXC4_5	MEF2D_44	5.0	5.0	1.0										pass
+HOXC4-MLX	HOXC4	MLX	0.875	TSS	strong	not_run	fail	fail																				fail
+HOXC4-MTF2	HOXC4	MTF2	0.9782	TSS	none	not_run	fail	fail																				fail
+HOXC4-NME2	HOXC4	NME2	0.7601	repressive	none	weak	fail	pass		TAAATCGAATTA	TCAAATTA	0.00666492	+	HOXC4_32	NME2_55	5.0	5.0	1.0										fail
+HOXC4-NRF1	HOXC4	NRF1	0.952	TSS	none	not_run	fail	fail																				fail
+HOXC4-PCGF6	HOXC4	PCGF6	0.7984	enhancer	none	not_run	fail	fail																				fail
+HOXC4-POGK	HOXC4	POGK	0.9338	all	none	not_run	fail	fail																				fail
+HOXC4-RBPJ	HOXC4	RBPJ	0.8384	all	none	not_run	fail	fail																				fail
+HOXC4-RELA	HOXC4	RELA	0.8325	enhancer	none	not_run	untestable	untestable	no de novo run for RELA																			fail
+HOXC4-SMARCA1	HOXC4	SMARCA1	0.9695	enhancer	none	not_run	fail	fail																				pass
+HOXC4-SOX4	HOXC4	SOX4	0.838	TSS	none	not_run	fail	fail																				pass
+HOXC4-SRCAP	HOXC4	SRCAP	0.9169	TSS	none	not_run	fail	fail																				pass
+HOXC4-SREBF2	HOXC4	SREBF2	0.9364	TSS	none	not_run	fail	fail																				fail
+HOXC4-THAP6	HOXC4	THAP6	0.9224	TSS	none	not_run	fail	fail																				fail
+HOXC4-TRAFD1	HOXC4	TRAFD1	0.9062	TSS	none	not_run	fail	pass		TGAGCCCCAGTA	GAGCCCTAGT	0.0152092	+	HOXC4_30	TRAFD1_12	6.0	6.0	1.0										fail
+HOXC4-WIZ	HOXC4	WIZ	0.9471	no quiescent	none	not_run	fail	fail																				pass
+HOXC4-ZBTB40	HOXC4	ZBTB40	0.9896	TSS	none	not_run	fail	pass		GTACTCTGAT	ATCAGAGKAY	0.00227594	-	HOXC4_17	ZBTB40_20	8.0	8.0	1.0										fail
+HOXC4-ZBTB43	HOXC4	ZBTB43	0.9477	repressive	none	not_run	fail	pass		CATTTAGCAA	TTTGCTGAATGA	0.00265809	-	HOXC4_8	ZBTB43_25	10.0	1.0	1.0										fail
+HOXC4-ZBTB7A	HOXC4	ZBTB7A	0.828	all	none	not_run	fail	fail																				pass
+HOXC4-ZIC2	HOXC4	ZIC2	0.8903	enhancer	none	not_run	fail	pass		AAGTGTTTTT	AAAAACGCTTGG	0.00149615	-	HOXC4_1	ZIC2_29	10.0	1.0	1.0										pass
+HOXC4-ZNF143	HOXC4	ZNF143	0.8127	TSS	none	not_run	fail	fail																				fail
+HOXC4-ZNF282	HOXC4	ZNF282	0.875	TSS	none	not_run	fail	pass		GTACTCTGAT	MCTCTKAT	0.0138073	+	HOXC4_17	ZNF282_54	8.0	10.0	1.0										pass
+HOXC4-ZNF367	HOXC4	ZNF367	0.8844	TSS	none	weak	fail	fail																				fail
+HOXC4-ZNF512	HOXC4	ZNF512	0.9416	TSS	none	not_run	fail	fail																				fail
+HOXC4-ZNF512B	HOXC4	ZNF512B	0.9539	enhancer	none	not_run	fail	pass		TGAGCCCCAGTA	ACTGGAGCTCTT	0.0423388	-	HOXC4_30	ZNF512B_44	6.0	7.0	1.0										fail
+HOXC4-ZNF644	HOXC4	ZNF644	0.9062	TSS	none	not_run	fail	pass		GGTTCTCTGTCA	TGACAGAGTG	0.0273819	-	HOXC4_29	ZNF644_21	8.0	8.0	1.0										fail
+HOXC4-ZNF703	HOXC4	ZNF703	0.8289	enhancer	none	not_run	fail	pass		CTCCACCA	ATTTAGTGGAGG	0.0472725	-	HOXC4_51	ZNF703_26	9.0	8.0	1.0										pass
+HOXC4-ZNF746	HOXC4	ZNF746	0.9062	TSS	none	not_run	fail	pass		TAAATCGAATTA	AAATCGAA	0.0053514	+	HOXC4_32	ZNF746_53	5.0	5.0	1.0										pass
+HOXC4-ZNF777	HOXC4	ZNF777	0.9932	enhancer	none	not_run	fail	fail																				fail
+HOXC4-ZUFSP	HOXC4	ZUFSP	0.7864	all	weak	strong	fail	fail																				fail
+HOXC9-HOXD10	HOXC9	HOXD10	0.7627	TSS	none	not_run	fail	fail																				fail
+HOXC9-HP1	HOXC9	HP1	0.7705	TSS	weak	not_run	fail	fail																				fail
+HOXC9-MAZ	HOXC9	MAZ	0.9578	TSS	none	not_run	fail	fail																				fail
+HOXC9-MBD3	HOXC9	MBD3	0.9909	enhancer	none	not_run	fail	fail																				pass
+HOXC9-MEF2A	HOXC9	MEF2A	1.0	all	none	not_run	fail	fail																				fail
+HOXC9-MEF2D	HOXC9	MEF2D	0.8017	TSS	none	not_run	fail	fail																				pass
+HOXC9-MLX	HOXC9	MLX	1.0	repressive	weak	not_run	fail	pass		TTCTCCGGGA	TTCTSCGG	0.0235653	+	HOXC9_7	MLX_65	4.0	10.0	1.0										fail
+HOXC9-MTF2	HOXC9	MTF2	0.9912	repressive	none	not_run	fail	fail																				pass
+HOXC9-NFYA	HOXC9	NFYA	0.9971	repressive	none	not_run	fail	fail																				fail
+HOXC9-NME2	HOXC9	NME2	0.8909	repressive	none	not_run	fail	pass		GGGCAAAGCT	GGCAACGC	0.0431594	+	HOXC9_4	NME2_57	4.0	5.0	1.0										fail
+HOXC9-NRF1	HOXC9	NRF1	0.7881	repressive	none	not_run	fail	fail																				pass
+HOXC9-POGK	HOXC9	POGK	0.9935	all	none	not_run	fail	pass		CATTTTCTATTC	AACAGGAAAW	0.0180238	-	HOXC9_45	POGK_7	5.0	5.0	2.0										pass
+HOXC9-RBPJ	HOXC9	RBPJ	0.9234	repressive	none	not_run	fail	fail																				fail
+HOXC9-SMARCA1	HOXC9	SMARCA1	0.9007	TSS	none	not_run	fail	fail																				fail
+HOXC9-SOX4	HOXC9	SOX4	1.0	all	none	not_run	fail	fail																				fail
+HOXC9-SRCAP	HOXC9	SRCAP	0.9695	enhancer	none	not_run	fail	fail																				pass
+HOXC9-SREBF2	HOXC9	SREBF2	0.9198	TSS	none	not_run	fail	fail																				fail
+HOXC9-THAP6	HOXC9	THAP6	1.0	TSS	none	not_run	fail	pass		CAAGTGTG	CACACTGG	0.0490983	-	HOXC9_52	THAP6_43	10.0	10.0	1.0										pass
+HOXC9-TRAFD1	HOXC9	TRAFD1	0.9036	no quiescent	none	not_run	fail	pass		AGAAACACAA	GGCTGGTGTTTC	0.0474041	-	HOXC9_21	TRAFD1_23	9.0	2.0	1.0										pass
+HOXC9-WIZ	HOXC9	WIZ	0.9731	all	none	not_run	fail	fail																				fail
+HOXC9-ZBTB40	HOXC9	ZBTB40	0.8799	all	none	not_run	fail	pass		ATAACTTCTCCA	GAGAAGTTAAAT	0.0357938	-	HOXC9_36	ZBTB40_23	7.0	9.0	1.0										fail
+HOXC9-ZBTB43	HOXC9	ZBTB43	0.7699	repressive	none	not_run	fail	fail																				pass
+HOXC9-ZBTB7A	HOXC9	ZBTB7A	0.9341	TSS	none	not_run	fail	fail																				pass
+HOXC9-ZIC2	HOXC9	ZIC2	0.9821	repressive	none	not_run	fail	fail																				fail
+HOXC9-ZNF143	HOXC9	ZNF143	0.9825	all	none	not_run	fail	fail																				fail
+HOXC9-ZNF282	HOXC9	ZNF282	0.986	enhancer	none	not_run	fail	fail																				fail
+HOXC9-ZNF507	HOXC9	ZNF507	0.8179	enhancer	none	not_run	fail	fail																				fail
+HOXC9-ZNF512	HOXC9	ZNF512	0.9539	enhancer	none	not_run	fail	fail																				pass
+HOXC9-ZNF512B	HOXC9	ZNF512B	0.9477	repressive	none	not_run	fail	fail																				pass
+HOXC9-ZNF644	HOXC9	ZNF644	0.9831	enhancer	none	not_run	fail	fail																				fail
+HOXC9-ZNF746	HOXC9	ZNF746	1.0	all	none	not_run	fail	fail																				fail
+HOXC9-ZUFSP	HOXC9	ZUFSP	0.9893	all	weak	not_run	fail	pass		ATGGCCCCCAAG	GCCCCCAA	0.00491647	+	HOXC9_40	ZUFSP_48	9.0	9.0	1.0										fail
+HOXD10-MAZ	HOXD10	MAZ	0.7738	TSS	none	not_run	fail	pass		GGCTTTATCAAT	CTTTATAA	0.0181378	+	HOXD10_38	MAZ_50	4.0	9.0	1.0										fail
+HOXD10-MEF2A	HOXD10	MEF2A	0.8614	TSS	none	not_run	fail	fail																				fail
+HOXD10-MEF2D	HOXD10	MEF2D	0.7845	TSS	none	not_run	fail	pass		TAAACCTGTTTG	AAGCCTGCTT	0.0455493	+	HOXD10_39	MEF2D_11	6.0	6.0	1.0										fail
+HOXD10-MSX2	HOXD10	MSX2	0.7507	enhancer	none	not_run	untestable	untestable	no de novo run for MSX2																			fail
+HOXD10-MTF2	HOXD10	MTF2	0.8578	TSS	none	not_run	fail	pass		TGRTGTGTCC	GCTCACACCA	0.0442507	-	HOXD10_2	MTF2_4	4.0	6.0	1.0										fail
+HOXD10-NR1D2	HOXD10	NR1D2	0.8156	repressive	none	weak	untestable	untestable	no de novo run for NR1D2																			pass
+HOXD10-NRF1	HOXD10	NRF1	0.8909	TSS	none	not_run	fail	fail																				pass
+HOXD10-SMARCA1	HOXD10	SMARCA1	0.9052	enhancer	none	not_run	fail	fail																				fail
+HOXD10-TRAFD1	HOXD10	TRAFD1	0.8848	repressive	none	not_run	fail	fail																				fail
+HOXD10-ZBTB40	HOXD10	ZBTB40	0.9198	TSS	none	not_run	fail	pass		AGAGGACGCC	GGCGTCCTCTTG	0.000279433	-	HOXD10_18	ZBTB40_36	6.0	5.0	1.0										fail
+HOXD10-ZBTB7A	HOXD10	ZBTB7A	0.8338	TSS	none	not_run	fail	fail																				fail
+HOXD10-ZIC2	HOXD10	ZIC2	0.9821	TSS	none	not_run	fail	fail																				fail
+HOXD10-ZNF143	HOXD10	ZNF143	0.9471	TSS	none	not_run	fail	fail																				fail
+HOXD10-ZNF282	HOXD10	ZNF282	0.8212	repressive	none	not_run	fail	fail																				fail
+HOXD10-ZNF512B	HOXD10	ZNF512B	0.8234	enhancer	none	not_run	fail	fail																				fail
+HOXD10-ZNF644	HOXD10	ZNF644	0.8406	TSS	none	not_run	fail	pass		GTTACTGA	GGTACTGA	0.00850225	+	HOXD10_55	ZNF644_49	2.0	2.0	2.0										fail
+HOXD10-ZUFSP	HOXD10	ZUFSP	0.875	TSS	none	not_run	fail	fail																				fail
+HP1-MEF2A	HP1	MEF2A	0.9416	no quiescent	none	not_run	fail	fail																				pass
+HP1-MLX	HP1	MLX	0.8481	TSS	none	not_run	fail	fail																				fail
+HP1-SRCAP	HP1	SRCAP	0.7715	enhancer	none	not_run	fail	pass		TAAGAACCAC	GTTGTTCT	0.0116916	-	HP1_17	SRCAP_58	2.0	2.0	1.0										fail
+HP1-SREBF2	HP1	SREBF2	0.8601	TSS	strong	not_run	fail	pass		TTTCTAAG	ACTTCTAAGACT	0.0466376	+	HP1_50	SREBF2_39	10.0	10.0	1.0										fail
+HP1-TBX3	HP1	TBX3	0.7893	enhancer	weak	not_run	fail	pass		CAAAGTCG	GCAGAGTCGCTC	0.0465913	+	HP1_55	TBX3_25	5.0	3.0	1.0										pass
+HP1-THAP6	HP1	THAP6	0.8338	TSS	strong	not_run	fail	pass		ACGCCAGTGGGA	CAACCCAGTGGG	0.0321691	+	HP1_30	THAP6_26	10.0	10.0	2.0										fail
+HP1-TRAFD1	HP1	TRAFD1	0.767	enhancer	none	not_run	fail	pass		GTATGTGTAT	GGTTTGTATATC	0.0309636	+	HP1_22	TRAFD1_29	4.0	2.0	1.0										pass
+HP1-ZBTB40	HP1	ZBTB40	0.8549	repressive	none	not_run	fail	pass		GAAWAGTC	AAAAGTCT	0.0374106	+	HP1_52	ZBTB40_51	4.0	5.0	1.0										fail
+HP1-ZBTB43	HP1	ZBTB43	0.7984	TSS	none	not_run	fail	fail																				fail
+HP1-ZBTB7A	HP1	ZBTB7A	0.8617	enhancer	none	not_run	fail	fail																				pass
+HP1-ZIC2	HP1	ZIC2	0.755	enhancer	none	not_run	fail	fail																				pass
+HP1-ZNF143	HP1	ZNF143	0.8757	no quiescent	strong	not_run	fail	pass		GAAWAGTC	GTGACTAATCAG	0.0490832	-	HP1_52	ZNF143_37	4.0	4.0	1.0										fail
+HP1-ZUFSP	HP1	ZUFSP	0.8108	enhancer	none	not_run	fail	fail																				fail
+MAZ-MBD3	MAZ	MBD3	0.9578	TSS	none	not_run	fail	fail																				pass
+MAZ-MEF2A	MAZ	MEF2A	0.9364	TSS	none	not_run	fail	pass		GTTGCACAACTG	GTTGCACACT	0.0267306	+	MAZ_32	MEF2A_11	6.0	10.0	1.0										fail
+MAZ-MEF2D	MAZ	MEF2D	0.8491	enhancer	none	not_run	fail	pass		TAAGCCTGACTC	AAGCCTGCTT	0.032131	+	MAZ_34	MEF2D_11	10.0	6.0	1.0										fail
+MAZ-MLX	MAZ	MLX	0.9821	repressive	none	weak	fail	fail																				pass
+MAZ-MTF2	MAZ	MTF2	0.9448	no quiescent	none	not_run	fail	fail																				pass
+MAZ-NFYA	MAZ	NFYA	0.988	repressive	none	not_run	fail	fail																				pass
+MAZ-NME2	MAZ	NME2	0.9617	repressive	none	not_run	fail	fail																				fail
+MAZ-POGK	MAZ	POGK	0.9546	repressive	none	not_run	fail	pass		TATCCTST	AAGAGGAAATCT	0.0499187	-	MAZ_43	POGK_35	3.0	5.0	1.0										pass
+MAZ-RBBP4	MAZ	RBBP4	0.8215	enhancer	none	not_run	fail	fail																				pass
+MAZ-RBPJ	MAZ	RBPJ	0.9124	enhancer	none	weak	fail	fail																				fail
+MAZ-SMARCA1	MAZ	SMARCA1	0.9111	TSS	none	not_run	fail	fail																				fail
+MAZ-SOX4	MAZ	SOX4	1.0	TSS	none	not_run	fail	fail																				pass
+MAZ-SRCAP	MAZ	SRCAP	0.9585	TSS	none	not_run	fail	pass		GTTGTTCTGG	GTTGTTCT	0.00191735	+	MAZ_1	SRCAP_58	8.0	2.0	1.0										fail
+MAZ-SREBF2	MAZ	SREBF2	0.9062	TSS	none	not_run	fail	fail																				fail
+MAZ-THAP6	MAZ	THAP6	0.9727	repressive	none	not_run	fail	pass		GYCAGAAC	AGCCAGAACCTA	0.00705155	+	MAZ_45	THAP6_33	8.0	9.0	1.0										fail
+MAZ-TRAFD1	MAZ	TRAFD1	0.9607	TSS	none	not_run	fail	fail																				fail
+MAZ-WIZ	MAZ	WIZ	0.9896	enhancer	none	not_run	fail	fail																				fail
+MAZ-ZBTB40	MAZ	ZBTB40	0.9838	repressive	none	not_run	fail	pass		NTCTCAGAGG	TCTCTRAGAGCT	0.0392909	-	MAZ_11	ZBTB40_25	2.0	6.0	1.0										fail
+MAZ-ZBTB43	MAZ	ZBTB43	0.8549	enhancer	none	not_run	fail	fail																				fail
+MAZ-ZBTB7A	MAZ	ZBTB7A	0.9169	TSS	none	not_run	fail	fail																				fail
+MAZ-ZIC2	MAZ	ZIC2	0.9335	repressive	none	not_run	fail	fail																				fail
+MAZ-ZNF507	MAZ	ZNF507	0.8127	TSS	none	not_run	fail	fail																				pass
+MAZ-ZNF512	MAZ	ZNF512	0.9361	enhancer	none	not_run	fail	pass		TTAGTCTG	TCCAGAYTAA	0.0246226	-	MAZ_49	ZNF512_20	3.0	3.0	1.0										fail
+MAZ-ZNF512B	MAZ	ZNF512B	0.8841	enhancer	none	not_run	fail	fail																				pass
+MAZ-ZNF644	MAZ	ZNF644	0.9594	repressive	none	not_run	fail	fail																				pass
+MAZ-ZNF746	MAZ	ZNF746	0.9247	TSS	none	not_run	fail	fail																				pass
+MAZ-ZUFSP	MAZ	ZUFSP	0.8909	TSS	none	weak	fail	fail																				fail
+MBD3-MEF2A	MBD3	MEF2A	0.7812	TSS	none	not_run	fail	fail																				fail
+MBD3-MLX	MBD3	MLX	1.0	enhancer	none	not_run	fail	pass		TAATCAGTCA	TGTGACTGAT	0.0390429	-	MBD3_6	MLX_8	5.0	6.0	1.0										pass
+MBD3-MTF2	MBD3	MTF2	0.9753	enhancer	none	not_run	fail	pass		TGTTTCGTCC	GTTTCGTCCT	0.00126283	+	MBD3_15	MTF2_20	2.0	5.0	2.0										pass
+MBD3-NFYA	MBD3	NFYA	0.9701	no quiescent	none	not_run	fail	pass		CTAGCAAC	GCGGTTGCTAGG	0.00459881	-	MBD3_62	NFYA_46	5.0	5.0	3.0										pass
+MBD3-NME2	MBD3	NME2	0.9214	enhancer	none	not_run	fail	fail																				pass
+MBD3-POGK	MBD3	POGK	0.9695	enhancer	none	not_run	fail	fail																				pass
+MBD3-RBPJ	MBD3	RBPJ	0.8078	enhancer	none	not_run	fail	fail																				pass
+MBD3-SMARCA1	MBD3	SMARCA1	0.9004	enhancer	none	not_run	fail	fail																				pass
+MBD3-SOX4	MBD3	SOX4	0.9779	repressive	none	not_run	fail	fail																				pass
+MBD3-SRCAP	MBD3	SRCAP	0.9724	repressive	none	not_run	fail	fail																				pass
+MBD3-SREBF2	MBD3	SREBF2	0.792	TSS	none	not_run	fail	fail																				fail
+MBD3-THAP6	MBD3	THAP6	0.8984	TSS	none	not_run	fail	fail																				pass
+MBD3-TRAFD1	MBD3	TRAFD1	0.8153	enhancer	none	not_run	fail	pass		AATACAACCC	GGTTTGTATATC	0.0391336	-	MBD3_18	TRAFD1_29	3.0	2.0	1.0										pass
+MBD3-WIZ	MBD3	WIZ	0.9656	TSS	none	not_run	fail	fail																				pass
+MBD3-XPA	MBD3	XPA	0.949	enhancer	none	not_run	fail	fail																				pass
+MBD3-ZBTB40	MBD3	ZBTB40	0.7527	TSS	none	not_run	fail	pass		CAATCACGCT	CAATCTTGCT	0.0197141	+	MBD3_14	ZBTB40_12	5.0	10.0	2.0										fail
+MBD3-ZBTB7A	MBD3	ZBTB7A	0.9448	TSS	none	not_run	fail	fail																				pass
+MBD3-ZIC2	MBD3	ZIC2	0.9055	repressive	none	not_run	fail	fail																				pass
+MBD3-ZNF143	MBD3	ZNF143	0.9942	repressive	none	not_run	fail	fail																				pass
+MBD3-ZNF282	MBD3	ZNF282	0.7965	enhancer	none	not_run	fail	pass		CCAGATCTAA	AGATCTCG	0.0392849	-	MBD3_12	ZNF282_57	6.0	6.0	1.0										pass
+MBD3-ZNF507	MBD3	ZNF507	0.8653	enhancer	none	not_run	fail	fail																				pass
+MBD3-ZNF512	MBD3	ZNF512	0.9214	enhancer	none	not_run	fail	fail																				pass
+MBD3-ZNF644	MBD3	ZNF644	0.9701	no quiescent	none	not_run	fail	pass		CTTATGAA	GCTTCTGAAG	0.0310456	+	MBD3_60	ZNF644_0	10.0	4.0	1.0										pass
+MBD3-ZNF703	MBD3	ZNF703	0.9072	TSS	none	not_run	fail	fail																				pass
+MBD3-ZNF746	MBD3	ZNF746	0.9877	enhancer	none	not_run	fail	fail																				pass
+MBD3-ZUFSP	MBD3	ZUFSP	0.9435	enhancer	none	weak	fail	fail																				pass
+MEF2A-MLX	MEF2A	MLX	0.9711	all	none	not_run	fail	fail																				pass
+MEF2A-MTF2	MEF2A	MTF2	0.9896	TSS	none	not_run	fail	fail																				fail
+MEF2A-NFYA	MEF2A	NFYA	0.9234	enhancer	none	not_run	fail	fail																				fail
+MEF2A-NME2	MEF2A	NME2	0.8935	enhancer	none	not_run	fail	fail																				pass
+MEF2A-NRF1	MEF2A	NRF1	0.9435	enhancer	none	not_run	fail	fail																				fail
+MEF2A-PCGF6	MEF2A	PCGF6	0.9526	TSS	none	not_run	fail	pass		TTTAATGGGT	CTTAAAGGGTCA	0.0455681	+	MEF2A_5	PCGF6_34	1.0	7.0	1.0										pass
+MEF2A-POGK	MEF2A	POGK	1.0	TSS	none	not_run	fail	fail																				fail
+MEF2A-RBPJ	MEF2A	RBPJ	0.9685	TSS	none	not_run	fail	pass		WGWATCTGCCAT	AGGGCAGA	0.0408195	-	MEF2A_25	RBPJ_53	1.0	9.0	1.0										fail
+MEF2A-SAFB	MEF2A	SAFB	0.9098	enhancer	none	not_run	fail	fail																				pass
+MEF2A-SMARCA1	MEF2A	SMARCA1	0.9877	enhancer	none	not_run	fail	fail																				pass
+MEF2A-SOX4	MEF2A	SOX4	0.9458	all	none	not_run	fail	pass		CHCCCTGTCTCT	CTTCCTGCCTCT	0.00434443	+	MEF2A_31	SOX4_49	10.0	4.0	1.0										fail
+MEF2A-SRCAP	MEF2A	SRCAP	0.9555	no quiescent	none	weak	fail	pass		TTAATATACT	GWGTATAT	0.0410306	-	MEF2A_7	SRCAP_56	9.0	4.0	1.0										fail
+MEF2A-SREBF2	MEF2A	SREBF2	0.7683	TSS	none	not_run	fail	fail																				fail
+MEF2A-STAG2	MEF2A	STAG2	0.8289	TSS	none	not_run	fail	fail																				fail
+MEF2A-TBX3	MEF2A	TBX3	0.8212	repressive	none	not_run	fail	pass		GAGAAGGCCGAG	CTCGCCCTTCGG	0.038032	-	MEF2A_29	TBX3_34	7.0	7.0	1.0										pass
+MEF2A-THAP6	MEF2A	THAP6	0.989	all	none	not_run	fail	fail																				fail
+MEF2A-TRAFD1	MEF2A	TRAFD1	0.9792	enhancer	none	not_run	fail	pass		CHCCCTGTCTCT	CATGTCTCTC	0.0326947	+	MEF2A_31	TRAFD1_9	10.0	6.0	1.0										fail
+MEF2A-WIZ	MEF2A	WIZ	0.9951	TSS	none	not_run	fail	fail																				fail
+MEF2A-ZBTB40	MEF2A	ZBTB40	0.9588	all	none	not_run	fail	fail																				fail
+MEF2A-ZBTB43	MEF2A	ZBTB43	0.9633	all	none	not_run	fail	fail																				fail
+MEF2A-ZBTB7A	MEF2A	ZBTB7A	0.8945	all	none	not_run	fail	pass		ACGGTCCGGAAA	TTCCGGACCA	0.0170418	-	MEF2A_42	ZBTB7A_19	8.0	8.0	1.0										pass
+MEF2A-ZIC2	MEF2A	ZIC2	0.8841	all	none	not_run	fail	fail																				pass
+MEF2A-ZNF143	MEF2A	ZNF143	0.9656	TSS	none	not_run	fail	fail																				fail
+MEF2A-ZNF282	MEF2A	ZNF282	0.9088	TSS	none	not_run	fail	pass		CHCCCTGTCTCT	AGACACAGAGAG	0.00990503	-	MEF2A_31	ZNF282_35	10.0	10.0	1.0										pass
+MEF2A-ZNF507	MEF2A	ZNF507	0.9912	repressive	none	not_run	fail	pass		TAAATGAACT	TAGAGGAACT	0.0103855	+	MEF2A_21	ZNF507_19	6.0	5.0	1.0										fail
+MEF2A-ZNF512	MEF2A	ZNF512	0.9857	repressive	none	not_run	fail	fail																				fail
+MEF2A-ZNF512B	MEF2A	ZNF512B	0.9406	enhancer	none	not_run	fail	fail																				fail
+MEF2A-ZNF644	MEF2A	ZNF644	0.9101	all	none	not_run	fail	fail																				pass
+MEF2A-ZNF703	MEF2A	ZNF703	0.8754	enhancer	none	not_run	fail	pass		CTACTCTG	GACTACTCTGGC	0.00164938	+	MEF2A_52	ZNF703_40	5.0	3.0	2.0										fail
+MEF2A-ZNF746	MEF2A	ZNF746	0.9964	no quiescent	weak	not_run	fail	fail																				fail
+MEF2A-ZNF768	MEF2A	ZNF768	0.7984	TSS	none	not_run	fail	fail																				pass
+MEF2A-ZNF777	MEF2A	ZNF777	0.8877	enhancer	none	not_run	fail	pass		TTAATATACT	AGTAAAGTAA	0.0226367	-	MEF2A_7	ZNF777_14	9.0	9.0	2.0										fail
+MEF2A-ZUFSP	MEF2A	ZUFSP	0.9945	no quiescent	none	not_run	fail	fail																				fail
+MEF2D-MLX	MEF2D	MLX	0.8231	TSS	none	not_run	fail	fail																				pass
+MEF2D-MTF2	MEF2D	MTF2	0.8796	TSS	none	not_run	fail	fail																				pass
+MEF2D-PCGF6	MEF2D	PCGF6	0.8659	TSS	none	not_run	fail	fail																				fail
+MEF2D-POGK	MEF2D	POGK	0.8828	repressive	none	not_run	fail	fail																				fail
+MEF2D-SOX4	MEF2D	SOX4	0.7893	all	none	not_run	fail	fail																				pass
+MEF2D-SREBF2	MEF2D	SREBF2	0.8234	enhancer	none	not_run	fail	fail																				fail
+MEF2D-THAP6	MEF2D	THAP6	0.8991	repressive	none	not_run	fail	fail																				fail
+MEF2D-WIZ	MEF2D	WIZ	0.9234	repressive	none	not_run	fail	fail																				pass
+MEF2D-ZBTB40	MEF2D	ZBTB40	0.903	repressive	none	not_run	fail	pass		ATATGTTTAC	TAATATGGTCAC	0.0183167	+	MEF2D_7	ZBTB40_27	2.0	2.0	1.0										fail
+MEF2D-ZBTB43	MEF2D	ZBTB43	0.7903	enhancer	none	not_run	fail	fail																				fail
+MEF2D-ZBTB7A	MEF2D	ZBTB7A	0.7683	TSS	none	weak	fail	pass		GTCTCCAA	GCCTCCAAAC	0.0477668	+	MEF2D_53	ZBTB7A_3	6.0	7.0	1.0										pass
+MEF2D-ZNF143	MEF2D	ZNF143	0.8569	enhancer	none	not_run	fail	fail																				pass
+MEF2D-ZNF512	MEF2D	ZNF512	0.79	TSS	none	not_run	fail	pass		AGTTCACA	TGTGAAATTA	0.0435806	-	MEF2D_59	ZNF512_11	3.0	9.0	1.0										pass
+MEF2D-ZNF512B	MEF2D	ZNF512B	0.875	TSS	none	not_run	fail	fail																				pass
+MEF2D-ZNF644	MEF2D	ZNF644	0.8131	no quiescent	none	not_run	fail	fail																				pass
+MLX-MTF2	MLX	MTF2	0.9724	TSS	none	not_run	fail	fail																				pass
+MLX-NFYA	MLX	NFYA	0.9701	no quiescent	none	not_run	fail	fail																				pass
+MLX-NME2	MLX	NME2	0.9127	repressive	none	not_run	fail	pass		CCTCGTCATT	GATTGACGAG	0.0381679	-	MLX_13	NME2_16	5.0	1.0	2.0										pass
+MLX-POGK	MLX	POGK	0.9792	enhancer	none	not_run	fail	fail																				pass
+MLX-RBBP4	MLX	RBBP4	0.9721	enhancer	weak	not_run	fail	pass		CACTTCCG	TACTTCCG	0.00569187	+	MLX_61	RBBP4_55	5.0	9.0	1.0										pass
+MLX-RBBP7	MLX	RBBP7	0.8082	repressive	strong	not_run	fail	pass		CACTTCCG	TACTTCCG	0.0065774	+	MLX_61	RBBP7_51	5.0	9.0	1.0										pass
+MLX-RBPJ	MLX	RBPJ	0.8718	repressive	none	not_run	fail	fail																				pass
+MLX-SMARCA1	MLX	SMARCA1	0.9419	repressive	none	not_run	fail	fail																				pass
+MLX-SOX4	MLX	SOX4	0.9779	all	none	not_run	fail	pass		CACTTCCG	TACTTCCG	0.00748969	+	MLX_61	SOX4_60	5.0	9.0	2.0										pass
+MLX-SRCAP	MLX	SRCAP	0.9497	repressive	none	not_run	fail	fail																				pass
+MLX-SREBF2	MLX	SREBF2	0.7829	enhancer	strong	not_run	fail	fail																				fail
+MLX-THAP6	MLX	THAP6	0.9685	all	strong	not_run	fail	pass		AGTTTAACTG	CTGTGAAACT	0.0107091	-	MLX_12	THAP6_8	2.0	6.0	1.0										fail
+MLX-TRAFD1	MLX	TRAFD1	0.8841	all	weak	not_run	fail	pass		TGTGACTGAT	TGTGDCACAT	0.0105326	+	MLX_8	TRAFD1_14	6.0	6.0	2.0										pass
+MLX-WIZ	MLX	WIZ	0.9932	TSS	none	not_run	fail	fail																				pass
+MLX-XPA	MLX	XPA	0.9052	enhancer	none	not_run	fail	fail																				pass
+MLX-ZBTB40	MLX	ZBTB40	0.8763	all	none	not_run	fail	fail																				fail
+MLX-ZBTB7A	MLX	ZBTB7A	0.963	enhancer	none	not_run	fail	fail																				pass
+MLX-ZIC2	MLX	ZIC2	0.9721	enhancer	none	not_run	fail	fail																				fail
+MLX-ZNF143	MLX	ZNF143	0.9948	all	none	not_run	fail	fail																				pass
+MLX-ZNF282	MLX	ZNF282	0.8406	enhancer	weak	not_run	fail	fail																				pass
+MLX-ZNF507	MLX	ZNF507	0.8828	repressive	none	not_run	fail	fail																				pass
+MLX-ZNF512	MLX	ZNF512	0.9539	enhancer	none	not_run	fail	pass		TATGACGC	TGCGTCAT	0.0373429	-	MLX_57	ZNF512_53	6.0	4.0	2.0										fail
+MLX-ZNF512B	MLX	ZNF512B	0.9792	enhancer	none	not_run	fail	fail																				fail
+MLX-ZNF644	MLX	ZNF644	0.9864	TSS	none	not_run	fail	fail																				pass
+MLX-ZNF703	MLX	ZNF703	0.7773	repressive	none	not_run	fail	pass		GCGCTTTACA	GTAACGCGCC	0.0329818	-	MLX_24	ZNF703_20	7.0	7.0	1.0										pass
+MLX-ZNF746	MLX	ZNF746	0.9968	enhancer	none	not_run	fail	pass		TGTTRGTG	GCTGTTGGTG	0.00187151	+	MLX_60	ZNF746_12	8.0	6.0	1.0										pass
+MLX-ZUFSP	MLX	ZUFSP	0.9916	enhancer	none	not_run	fail	fail																				pass
+MSX2-NR1D2	MSX2	NR1D2	0.8851	repressive	none	not_run	untestable	untestable	no de novo run for MSX2,NR1D2																			fail
+MSX2-PA2G4	MSX2	PA2G4	0.7527	repressive	none	not_run	untestable	untestable	no de novo run for MSX2																			fail
+MSX2-RELA	MSX2	RELA	0.7579	repressive	none	not_run	untestable	untestable	no de novo run for MSX2,RELA																			fail
+MSX2-SAFB	MSX2	SAFB	0.8212	repressive	none	not_run	untestable	untestable	no de novo run for MSX2																			pass
+MSX2-SETDB1	MSX2	SETDB1	0.8935	enhancer	none	not_run	untestable	untestable	no de novo run for MSX2,SETDB1																			fail
+MSX2-SOX12	MSX2	SOX12	0.9273	repressive	none	not_run	untestable	untestable	no de novo run for MSX2,SOX12																			fail
+MSX2-TBX3	MSX2	TBX3	0.8527	repressive	none	not_run	untestable	untestable	no de novo run for MSX2																			fail
+MSX2-ZNF503	MSX2	ZNF503	0.976	repressive	none	not_run	untestable	untestable	no de novo run for MSX2,ZNF503																			fail
+MSX2-ZNF581	MSX2	ZNF581	0.9546	repressive	none	not_run	untestable	untestable	no de novo run for MSX2,ZNF581																			fail
+MSX2-ZNF606	MSX2	ZNF606	0.9692	repressive	none	not_run	untestable	untestable	no de novo run for MSX2,ZNF606																			pass
+MSX2-ZNF768	MSX2	ZNF768	0.9331	repressive	none	not_run	untestable	untestable	no de novo run for MSX2																			pass
+MSX2-ZNF79	MSX2	ZNF79	0.9182	repressive	none	not_run	untestable	untestable	no de novo run for MSX2,ZNF79																			fail
+MTF2-NFYA	MTF2	NFYA	0.9821	repressive	none	not_run	fail	pass		GGACTACAAT	TATTGCAGTCCG	0.000878577	-	MTF2_1	NFYA_44	9.0	5.0	1.0										pass
+MTF2-NME2	MTF2	NME2	0.9146	enhancer	none	not_run	fail	fail																				pass
+MTF2-POGK	MTF2	POGK	0.9588	no quiescent	none	not_run	fail	fail																				fail
+MTF2-RBPJ	MTF2	RBPJ	0.852	all	none	not_run	fail	pass		ATGGCATTCC	CGGAAGGCCA	0.0347502	-	MTF2_23	RBPJ_20	3.0	10.0	1.0										pass
+MTF2-SMARCA1	MTF2	SMARCA1	0.9656	TSS	none	not_run	fail	fail																				fail
+MTF2-SOX4	MTF2	SOX4	0.9857	repressive	none	not_run	fail	fail																				pass
+MTF2-SRCAP	MTF2	SRCAP	0.878	no quiescent	none	not_run	fail	fail																				pass
+MTF2-SREBF2	MTF2	SREBF2	0.7975	all	none	not_run	fail	fail																				fail
+MTF2-THAP6	MTF2	THAP6	0.9484	all	none	not_run	fail	fail																				pass
+MTF2-TRAFD1	MTF2	TRAFD1	0.9091	repressive	none	not_run	fail	fail																				fail
+MTF2-WIZ	MTF2	WIZ	0.9724	repressive	none	not_run	fail	pass		CCATTGGTCTGT	CATTGTTCTGTC	0.00465883	+	MTF2_32	WIZ_34	10.0	8.0	1.0										pass
+MTF2-XPA	MTF2	XPA	0.9052	enhancer	none	not_run	fail	fail																				pass
+MTF2-ZBTB40	MTF2	ZBTB40	0.975	TSS	none	not_run	fail	fail																				fail
+MTF2-ZBTB7A	MTF2	ZBTB7A	0.9766	enhancer	none	not_run	fail	pass		GCTCACACCA	NCTCACACCA	0.00234365	+	MTF2_4	ZBTB7A_6	6.0	6.0	1.0										pass
+MTF2-ZIC2	MTF2	ZIC2	0.9406	TSS	none	not_run	fail	fail																				fail
+MTF2-ZNF143	MTF2	ZNF143	0.9945	enhancer	none	not_run	fail	pass		GCCGTTTG	GCCAAACTGC	0.0376742	-	MTF2_50	ZNF143_1	4.0	1.0	1.0										fail
+MTF2-ZNF282	MTF2	ZNF282	0.8871	TSS	none	not_run	fail	fail																				fail
+MTF2-ZNF507	MTF2	ZNF507	0.8874	repressive	none	not_run	fail	fail																				pass
+MTF2-ZNF512	MTF2	ZNF512	0.9156	repressive	none	not_run	fail	fail																				fail
+MTF2-ZNF512B	MTF2	ZNF512B	0.9107	TSS	none	not_run	fail	fail																				pass
+MTF2-ZNF644	MTF2	ZNF644	0.9695	enhancer	none	not_run	fail	fail																				pass
+MTF2-ZNF746	MTF2	ZNF746	0.9851	enhancer	none	not_run	fail	fail																				pass
+MTF2-ZNF777	MTF2	ZNF777	0.8111	TSS	none	not_run	fail	fail																				fail
+MTF2-ZUFSP	MTF2	ZUFSP	0.9695	enhancer	none	not_run	fail	fail																				pass
+NFYA-NME2	NFYA	NME2	0.9241	repressive	none	not_run	fail	fail																				pass
+NFYA-POGK	NFYA	POGK	0.9234	repressive	none	not_run	fail	fail																				pass
+NFYA-RBBP4	NFYA	RBBP4	0.9971	enhancer	weak	not_run	fail	fail																				pass
+NFYA-RBBP7	NFYA	RBBP7	0.8987	TSS	none	not_run	fail	pass		CTARCGCC	CTAGCGMC	0.0171654	+	NFYA_68	RBBP7_68	2.0	2.0	1.0										pass
+NFYA-RBPJ	NFYA	RBPJ	0.8789	enhancer	none	not_run	fail	pass		AGTGATGTAAGG	TTGCATCTCT	0.0328048	-	NFYA_43	RBPJ_4	4.0	4.0	1.0										pass
+NFYA-SMARCA1	NFYA	SMARCA1	0.8475	repressive	none	not_run	fail	fail																				pass
+NFYA-SOX4	NFYA	SOX4	0.9961	repressive	none	not_run	fail	fail																				pass
+NFYA-SRCAP	NFYA	SRCAP	0.9234	repressive	none	not_run	fail	pass		CTKCCATTGG	CCAATCGCAGAG	0.015952	-	NFYA_11	SRCAP_28	9.0	9.0	1.0										pass
+NFYA-THAP6	NFYA	THAP6	0.9341	enhancer	none	not_run	fail	fail																				pass
+NFYA-TRAFD1	NFYA	TRAFD1	0.8176	TSS	none	not_run	fail	pass		CTKCCATTGG	TCTGCCATTTGG	0.0461249	+	NFYA_11	TRAFD1_28	9.0	6.0	1.0										pass
+NFYA-WIZ	NFYA	WIZ	0.9682	repressive	none	not_run	fail	pass		AGTGATGTAAGG	AGTGCTGTAA	0.00321161	+	NFYA_43	WIZ_16	4.0	8.0	1.0										pass
+NFYA-XPA	NFYA	XPA	0.9419	TSS	none	not_run	fail	fail																				pass
+NFYA-ZBTB7A	NFYA	ZBTB7A	0.975	TSS	none	not_run	fail	fail																				pass
+NFYA-ZIC2	NFYA	ZIC2	0.9471	TSS	none	not_run	fail	fail																				pass
+NFYA-ZNF143	NFYA	ZNF143	0.9838	repressive	none	not_run	fail	fail																				pass
+NFYA-ZNF507	NFYA	ZNF507	0.9137	TSS	none	not_run	fail	fail																				pass
+NFYA-ZNF512	NFYA	ZNF512	0.9419	repressive	none	not_run	fail	pass		TACCGGCC	NGCCGGAW	0.032213	-	NFYA_73	ZNF512_62	5.0	3.0	1.0										pass
+NFYA-ZNF512B	NFYA	ZNF512B	0.9072	repressive	none	not_run	fail	fail																				pass
+NFYA-ZNF644	NFYA	ZNF644	0.9916	enhancer	none	not_run	fail	pass		TACCTCAC	GTGTGAGGAA	0.0438797	-	NFYA_64	ZNF644_18	4.0	6.0	1.0										pass
+NFYA-ZNF703	NFYA	ZNF703	0.8231	TSS	none	not_run	fail	fail																				pass
+NFYA-ZNF746	NFYA	ZNF746	0.9945	enhancer	none	not_run	fail	fail																				pass
+NFYA-ZUFSP	NFYA	ZUFSP	0.9273	repressive	none	weak	fail	pass		TACCTCAC	TTACCACACTCT	0.0397625	+	NFYA_64	ZUFSP_30	4.0	4.0	1.0										pass
+NME2-POGK	NME2	POGK	0.8098	repressive	none	not_run	fail	fail																				pass
+NME2-RBBP4	NME2	RBBP4	0.9757	TSS	none	not_run	fail	pass		TACTTCCG	TACTTCCG	0.000857523	+	NME2_53	RBBP4_55	9.0	9.0	2.0										pass
+NME2-SMARCA1	NME2	SMARCA1	0.8429	TSS	none	not_run	fail	fail																				pass
+NME2-SOX4	NME2	SOX4	0.9273	TSS	none	not_run	fail	pass		TACTTCCG	TACTTCCG	0.000625403	+	NME2_53	SOX4_60	9.0	9.0	2.0										pass
+NME2-SRCAP	NME2	SRCAP	0.7984	TSS	none	not_run	fail	fail																				pass
+NME2-THAP6	NME2	THAP6	0.838	repressive	none	not_run	fail	pass		AAGAACCTAG	AGCCAGAACCTA	0.034842	+	NME2_17	THAP6_33	7.0	9.0	1.0										pass
+NME2-TRAFD1	NME2	TRAFD1	0.8909	TSS	none	not_run	fail	fail																				pass
+NME2-WIZ	NME2	WIZ	0.8844	TSS	none	not_run	fail	fail																				pass
+NME2-XPA	NME2	XPA	0.8494	enhancer	none	not_run	fail	pass		TGTCAATCAC	CTGTCAAT	0.0120666	+	NME2_5	XPA_64	9.0	9.0	2.0										pass
+NME2-ZBTB7A	NME2	ZBTB7A	0.8903	enhancer	none	not_run	fail	fail																				pass
+NME2-ZIC2	NME2	ZIC2	0.8212	repressive	none	not_run	fail	fail																				pass
+NME2-ZNF143	NME2	ZNF143	0.9438	repressive	none	not_run	fail	fail																				pass
+NME2-ZNF512	NME2	ZNF512	0.865	repressive	none	not_run	fail	fail																				pass
+NME2-ZNF512B	NME2	ZNF512B	0.8289	TSS	none	not_run	fail	fail																				pass
+NME2-ZNF644	NME2	ZNF644	0.9578	enhancer	none	not_run	fail	fail																				pass
+NME2-ZNF746	NME2	ZNF746	0.852	no quiescent	none	not_run	fail	pass		GATTGACGAG	CTCGCCAGTC	0.0150356	-	NME2_16	ZNF746_20	1.0	6.0	1.0										pass
+NME2-ZNF777	NME2	ZNF777	0.7751	TSS	none	not_run	fail	fail																				pass
+NME2-ZUFSP	NME2	ZUFSP	0.8445	repressive	none	not_run	fail	fail																				pass
+NR1D2-RELA	NR1D2	RELA	0.9672	repressive	none	weak	untestable	untestable	no de novo run for NR1D2,RELA																			fail
+NR1D2-SETDB1	NR1D2	SETDB1	0.9617	repressive	none	not_run	untestable	untestable	no de novo run for NR1D2,SETDB1																			fail
+NR1D2-SOX12	NR1D2	SOX12	0.976	repressive	none	not_run	untestable	untestable	no de novo run for NR1D2,SOX12																			pass
+NR1D2-SREBF2	NR1D2	SREBF2	0.7543	repressive	none	not_run	untestable	untestable	no de novo run for NR1D2																			fail
+NR1D2-STAG2	NR1D2	STAG2	0.9821	repressive	none	not_run	untestable	untestable	no de novo run for NR1D2																			fail
+NR1D2-TBX3	NR1D2	TBX3	0.8117	repressive	none	strong	untestable	untestable	no de novo run for NR1D2																			fail
+NR1D2-ZNF503	NR1D2	ZNF503	0.8874	repressive	none	not_run	untestable	untestable	no de novo run for NR1D2,ZNF503																			pass
+NR1D2-ZNF581	NR1D2	ZNF581	0.9617	repressive	none	not_run	untestable	untestable	no de novo run for NR1D2,ZNF581																			fail
+NR1D2-ZNF606	NR1D2	ZNF606	0.8968	repressive	none	not_run	untestable	untestable	no de novo run for NR1D2,ZNF606																			pass
+NR1D2-ZNF768	NR1D2	ZNF768	0.8316	repressive	none	not_run	untestable	untestable	no de novo run for NR1D2																			pass
+NR1D2-ZNF79	NR1D2	ZNF79	0.9825	no quiescent	none	not_run	untestable	untestable	no de novo run for NR1D2,ZNF79																			fail
+NRF1-PCGF6	NRF1	PCGF6	0.852	enhancer	none	not_run	fail	pass		GGCTGGCC	GCGCGGTTGGCC	0.0330225	+	NRF1_55	PCGF6_39	6.0	4.0	1.0										fail
+NRF1-POGK	NRF1	POGK	0.8682	TSS	none	not_run	fail	fail																				fail
+NRF1-SMARCA1	NRF1	SMARCA1	0.8987	enhancer	none	not_run	fail	fail																				fail
+NRF1-SRCAP	NRF1	SRCAP	0.8413	repressive	none	not_run	fail	fail																				pass
+NRF1-THAP6	NRF1	THAP6	0.9695	enhancer	none	not_run	fail	fail																				fail
+NRF1-TRAFD1	NRF1	TRAFD1	0.826	repressive	none	not_run	fail	fail																				fail
+NRF1-ZBTB40	NRF1	ZBTB40	0.766	repressive	none	not_run	fail	fail																				fail
+NRF1-ZBTB7A	NRF1	ZBTB7A	0.9331	repressive	none	not_run	fail	fail																				pass
+NRF1-ZIC2	NRF1	ZIC2	0.7722	repressive	none	not_run	fail	fail																				pass
+NRF1-ZNF512	NRF1	ZNF512	0.7751	repressive	none	not_run	fail	fail																				pass
+NRF1-ZNF746	NRF1	ZNF746	0.8289	TSS	none	not_run	fail	fail																				pass
+NRF1-ZUFSP	NRF1	ZUFSP	0.8179	enhancer	none	not_run	fail	fail																				fail
+PA2G4-PCGF6	PA2G4	PCGF6	0.952	TSS	none	not_run	fail	pass		AAGAAAAG	CCCTTBTCTTTG	0.0181896	-	PA2G4_64	PCGF6_25	8.0	6.0	2.0										fail
+PA2G4-RBBP4	PA2G4	RBBP4	0.989	all	none	not_run	fail	fail																				pass
+PA2G4-RBBP7	PA2G4	RBBP7	0.8724	repressive	none	not_run	fail	fail																				pass
+PA2G4-SAFB	PA2G4	SAFB	0.7864	repressive	none	not_run	fail	fail																				pass
+PA2G4-SETDB1	PA2G4	SETDB1	0.8721	no quiescent	none	not_run	untestable	untestable	no de novo run for SETDB1																			fail
+PA2G4-SOX12	PA2G4	SOX12	0.79	repressive	none	not_run	untestable	untestable	no de novo run for SOX12																			pass
+PA2G4-TBX3	PA2G4	TBX3	0.8731	repressive	none	not_run	fail	fail																				pass
+PA2G4-XPA	PA2G4	XPA	0.9273	all	none	not_run	fail	fail																				pass
+PA2G4-ZNF367	PA2G4	ZNF367	0.8124	repressive	none	not_run	fail	fail																				pass
+PA2G4-ZNF581	PA2G4	ZNF581	0.8316	repressive	none	not_run	untestable	untestable	no de novo run for ZNF581																			fail
+PA2G4-ZNF703	PA2G4	ZNF703	0.8705	all	none	not_run	fail	pass		CTTTCAGGAC	TTTCAGCACA	0.0375391	+	PA2G4_11	ZNF703_19	5.0	4.0	1.0										pass
+PA2G4-ZNF768	PA2G4	ZNF768	0.8316	repressive	none	not_run	fail	fail																				pass
+PCGF6-SAFB	PCGF6	SAFB	0.9007	TSS	none	weak	fail	fail																				pass
+PCGF6-SETDB1	PCGF6	SETDB1	0.7705	repressive	none	not_run	untestable	untestable	no de novo run for SETDB1																			fail
+PCGF6-SMARCA1	PCGF6	SMARCA1	0.7751	repressive	none	not_run	fail	fail																				pass
+PCGF6-SREBF2	PCGF6	SREBF2	0.9004	enhancer	weak	not_run	fail	pass		GAAGTCTYCTRG	CCAGGAGGATTC	0.0106041	-	PCGF6_37	SREBF2_28	4.0	4.0	1.0										fail
+PCGF6-STAG2	PCGF6	STAG2	0.8475	enhancer	none	not_run	fail	fail																				pass
+PCGF6-ZBTB40	PCGF6	ZBTB40	0.8653	enhancer	none	none	fail	pass		AAMTRVAHACAT	ATGTGTCTAT	0.00851678	-	PCGF6_29	ZBTB40_1	5.0	3.0	2.0										pass
+PCGF6-ZBTB43	PCGF6	ZBTB43	0.8789	enhancer	none	not_run	fail	fail																				fail
+PCGF6-ZIC2	PCGF6	ZIC2	0.9607	TSS	none	not_run	fail	fail																				pass
+PCGF6-ZNF503	PCGF6	ZNF503	0.8799	TSS	none	not_run	untestable	untestable	no de novo run for ZNF503																			fail
+PCGF6-ZNF581	PCGF6	ZNF581	0.7981	enhancer	weak	not_run	untestable	untestable	no de novo run for ZNF581																			fail
+PCGF6-ZNF768	PCGF6	ZNF768	0.9438	repressive	none	not_run	fail	fail																				pass
+PCGF6-ZNF777	PCGF6	ZNF777	0.7893	enhancer	none	weak	fail	pass		TGTGCAGTTC	TGTGCTGTTG	0.031421	+	PCGF6_16	ZNF777_13	6.0	8.0	1.0										fail
+POGK-RBBP4	POGK	RBBP4	0.8153	enhancer	none	not_run	fail	fail																				pass
+POGK-RBPJ	POGK	RBPJ	0.9007	repressive	none	not_run	fail	fail																				fail
+POGK-SMARCA1	POGK	SMARCA1	0.9169	TSS	none	not_run	fail	fail																				fail
+POGK-SOX4	POGK	SOX4	0.9825	all	none	not_run	fail	fail																				pass
+POGK-SRCAP	POGK	SRCAP	0.7653	TSS	none	not_run	fail	fail																				fail
+POGK-SREBF2	POGK	SREBF2	0.9864	TSS	none	not_run	fail	fail																				fail
+POGK-THAP6	POGK	THAP6	0.9059	no quiescent	none	not_run	fail	pass		GTGTACTCAGGG	GTGGAGTCAGAG	0.00165189	+	POGK_39	THAP6_40	7.0	6.0	1.0										fail
+POGK-TRAFD1	POGK	TRAFD1	0.9341	TSS	none	not_run	fail	fail																				pass
+POGK-WIZ	POGK	WIZ	0.9656	TSS	none	not_run	fail	fail																				fail
+POGK-ZBTB40	POGK	ZBTB40	0.8828	repressive	none	not_run	fail	pass		AACAGGAAAW	TTTACCTATT	0.0240751	-	POGK_7	ZBTB40_4	5.0	5.0	2.0										fail
+POGK-ZBTB7A	POGK	ZBTB7A	0.8815	TSS	none	not_run	fail	fail																				fail
+POGK-ZIC2	POGK	ZIC2	0.8789	enhancer	none	not_run	fail	fail																				pass
+POGK-ZNF143	POGK	ZNF143	0.9753	enhancer	weak	not_run	fail	pass		CCAGTCACCTTT	ATGGTGAATGGA	0.0252628	-	POGK_29	ZNF143_31	3.0	6.0	1.0										pass
+POGK-ZNF507	POGK	ZNF507	0.7637	repressive	none	not_run	fail	pass		AAGAGGAAATCT	TAGAGGAACT	0.045355	+	POGK_35	ZNF507_19	5.0	5.0	1.0										pass
+POGK-ZNF512	POGK	ZNF512	0.9792	enhancer	none	not_run	fail	pass		ATGASTSA	TGCGTCAT	0.0277074	-	POGK_56	ZNF512_53	4.0	4.0	1.0										fail
+POGK-ZNF512B	POGK	ZNF512B	0.9552	TSS	none	not_run	fail	fail																				pass
+POGK-ZNF644	POGK	ZNF644	0.9672	repressive	none	not_run	fail	fail																				fail
+POGK-ZNF746	POGK	ZNF746	0.9782	no quiescent	none	not_run	fail	pass		TAGGTCTC	TAGGCCTC	0.00537845	+	POGK_44	ZNF746_61	10.0	10.0	1.0										pass
+POGK-ZUFSP	POGK	ZUFSP	0.9757	TSS	none	not_run	fail	fail																				pass
+RBBP4-RBPJ	RBBP4	RBPJ	0.8825	TSS	none	not_run	fail	pass		MAACATGGCGGC	CGCCATCTTG	0.00869876	-	RBBP4_43	RBPJ_11	9.0	6.0	3.0										pass
+RBBP4-SAFB	RBBP4	SAFB	0.9438	all	none	weak	fail	pass		TAGTGACGCG	CGTAGTGAGGCG	0.0098609	+	RBBP4_18	SAFB_40	4.0	4.0	1.0										pass
+RBBP4-SOX4	RBBP4	SOX4	0.9948	enhancer	none	not_run	fail	pass		TACTTCCG	TACTTCCG	6.63911e-06	+	RBBP4_55	SOX4_60	9.0	9.0	3.0										pass
+RBBP4-SRCAP	RBBP4	SRCAP	0.8569	enhancer	none	not_run	fail	fail																				pass
+RBBP4-STAG2	RBBP4	STAG2	0.9338	all	none	not_run	fail	fail																				pass
+RBBP4-TBX3	RBBP4	TBX3	0.8948	all	none	weak	fail	fail																				pass
+RBBP4-WIZ	RBBP4	WIZ	0.9098	enhancer	none	not_run	fail	fail																				pass
+RBBP4-XPA	RBBP4	XPA	1.0	all	none	not_run	fail	fail																				pass
+RBBP4-ZBTB7A	RBBP4	ZBTB7A	0.9471	enhancer	none	not_run	fail	fail																				pass
+RBBP4-ZIC2	RBBP4	ZIC2	0.9539	enhancer	none	strong	fail	fail																				pass
+RBBP4-ZNF367	RBBP4	ZNF367	0.988	repressive	none	not_run	fail	fail																				pass
+RBBP4-ZNF507	RBBP4	ZNF507	0.9585	TSS	weak	not_run	fail	fail																				pass
+RBBP4-ZNF644	RBBP4	ZNF644	0.9753	enhancer	none	strong	fail	fail																				pass
+RBBP4-ZNF703	RBBP4	ZNF703	0.9763	all	none	strong	fail	fail																				pass
+RBBP4-ZNF746	RBBP4	ZNF746	0.963	enhancer	none	not_run	fail	fail																				pass
+RBBP4-ZNF768	RBBP4	ZNF768	0.9484	all	none	not_run	fail	fail																				pass
+RBBP7-SAFB	RBBP7	SAFB	0.8069	all	none	weak	fail	fail																				pass
+RBBP7-SOX4	RBBP7	SOX4	0.8092	TSS	none	not_run	fail	pass		TACTTCCG	TACTTCCG	0.000320725	+	RBBP7_51	SOX4_60	9.0	9.0	1.0										pass
+RBBP7-STAG2	RBBP7	STAG2	0.7848	all	none	not_run	fail	pass		TGTGGTTT	GMGRARCCACAS	0.0183091	-	RBBP7_58	STAG2_34	8.0	4.0	1.0										pass
+RBBP7-XPA	RBBP7	XPA	0.974	all	none	not_run	fail	fail																				pass
+RBBP7-ZIC2	RBBP7	ZIC2	0.7562	TSS	none	strong	fail	fail																				pass
+RBBP7-ZNF143	RBBP7	ZNF143	0.8117	repressive	none	not_run	fail	fail																				pass
+RBBP7-ZNF367	RBBP7	ZNF367	0.8591	all	none	not_run	fail	pass		AGGGGGAGGTAA	TTAGCCCCTCCT	0.0491646	-	RBBP7_45	ZNF367_34	5.0	1.0	1.0										pass
+RBBP7-ZNF507	RBBP7	ZNF507	0.7796	TSS	none	not_run	fail	pass		TGTGGTTT	AAACAACA	0.0485921	-	RBBP7_58	ZNF507_59	8.0	10.0	1.0										pass
+RBBP7-ZNF644	RBBP7	ZNF644	0.767	enhancer	none	strong	fail	fail																				pass
+RBBP7-ZNF703	RBBP7	ZNF703	0.9059	all	none	strong	fail	fail																				pass
+RBBP7-ZNF768	RBBP7	ZNF768	0.863	all	none	not_run	fail	fail																				pass
+RBPJ-SMARCA1	RBPJ	SMARCA1	0.801	enhancer	none	not_run	fail	fail																				fail
+RBPJ-SOX4	RBPJ	SOX4	0.938	repressive	none	not_run	fail	pass		ATGACGTA	TGCGTCAYAG	0.016293	-	RBPJ_45	SOX4_13	5.0	6.0	1.0										pass
+RBPJ-SREBF2	RBPJ	SREBF2	0.8341	enhancer	none	not_run	fail	fail																				fail
+RBPJ-WIZ	RBPJ	WIZ	0.7965	repressive	none	not_run	fail	fail																				fail
+RBPJ-ZBTB40	RBPJ	ZBTB40	0.7816	repressive	none	not_run	fail	fail																				fail
+RBPJ-ZBTB43	RBPJ	ZBTB43	0.7893	TSS	none	not_run	fail	pass		TTGCATCTCT	GTGCATCTCT	0.00311898	+	RBPJ_4	ZBTB43_17	4.0	9.0	1.0										fail
+RBPJ-ZNF143	RBPJ	ZNF143	0.9458	repressive	none	not_run	fail	pass		KCTGATTGGTCC	GTGACTAATCAG	0.0282564	-	RBPJ_24	ZNF143_37	7.0	4.0	1.0										fail
+RBPJ-ZNF512	RBPJ	ZNF512	0.8676	enhancer	none	not_run	fail	fail																				fail
+RBPJ-ZNF644	RBPJ	ZNF644	0.8916	all	none	not_run	fail	fail																				fail
+RBPJ-ZNF746	RBPJ	ZNF746	0.8406	TSS	none	not_run	fail	fail																				pass
+RELA-SETDB1	RELA	SETDB1	0.8783	repressive	none	not_run	untestable	untestable	no de novo run for RELA,SETDB1																			fail
+RELA-SOX12	RELA	SOX12	0.9156	repressive	none	not_run	untestable	untestable	no de novo run for RELA,SOX12																			pass
+RELA-STAG2	RELA	STAG2	0.8413	repressive	none	not_run	untestable	untestable	no de novo run for RELA																			fail
+RELA-ZNF503	RELA	ZNF503	0.8621	repressive	none	not_run	untestable	untestable	no de novo run for RELA,ZNF503																			fail
+RELA-ZNF581	RELA	ZNF581	0.8458	repressive	none	not_run	untestable	untestable	no de novo run for RELA,ZNF581																			fail
+RELA-ZNF606	RELA	ZNF606	0.9331	repressive	none	not_run	untestable	untestable	no de novo run for RELA,ZNF606																			fail
+RELA-ZNF79	RELA	ZNF79	0.7601	repressive	none	not_run	untestable	untestable	no de novo run for RELA,ZNF79																			fail
+SAFB-TBX3	SAFB	TBX3	0.7692	repressive	none	not_run	fail	fail																				pass
+SAFB-XPA	SAFB	XPA	0.8858	all	none	not_run	fail	pass		GTCCACCA	GTYCATCA	0.0330247	+	SAFB_57	XPA_63	6.0	2.0	1.0										pass
+SAFB-ZNF143	SAFB	ZNF143	0.7984	TSS	none	not_run	fail	fail																				pass
+SAFB-ZNF367	SAFB	ZNF367	0.8475	repressive	none	not_run	fail	fail																				pass
+SAFB-ZNF703	SAFB	ZNF703	0.8656	all	none	not_run	fail	fail																				pass
+SAFB-ZNF768	SAFB	ZNF768	0.7884	repressive	none	weak	fail	fail																				pass
+SAFB-ZNF79	SAFB	ZNF79	0.7527	repressive	none	not_run	untestable	untestable	no de novo run for ZNF79																			pass
+SETDB1-SOX12	SETDB1	SOX12	0.9724	repressive	none	not_run	untestable	untestable	no de novo run for SETDB1,SOX12																			fail
+SETDB1-STAG2	SETDB1	STAG2	0.9594	repressive	none	not_run	untestable	untestable	no de novo run for SETDB1																			pass
+SETDB1-TBX3	SETDB1	TBX3	0.9331	repressive	none	not_run	untestable	untestable	no de novo run for SETDB1																			fail
+SETDB1-ZNF503	SETDB1	ZNF503	0.9906	no quiescent	none	not_run	untestable	untestable	no de novo run for SETDB1,ZNF503																			fail
+SETDB1-ZNF581	SETDB1	ZNF581	0.987	repressive	none	not_run	untestable	untestable	no de novo run for SETDB1,ZNF581																			fail
+SETDB1-ZNF606	SETDB1	ZNF606	0.9072	repressive	none	not_run	untestable	untestable	no de novo run for SETDB1,ZNF606																			fail
+SETDB1-ZNF768	SETDB1	ZNF768	0.8828	repressive	none	not_run	untestable	untestable	no de novo run for SETDB1																			fail
+SETDB1-ZNF79	SETDB1	ZNF79	0.8939	repressive	none	not_run	untestable	untestable	no de novo run for SETDB1,ZNF79																			fail
+SMARCA1-SOX4	SMARCA1	SOX4	0.9708	enhancer	none	not_run	fail	fail																				pass
+SMARCA1-SRCAP	SMARCA1	SRCAP	0.8085	TSS	none	not_run	fail	fail																				pass
+SMARCA1-SREBF2	SMARCA1	SREBF2	0.8117	repressive	none	not_run	fail	fail																				fail
+SMARCA1-THAP6	SMARCA1	THAP6	0.7893	TSS	none	not_run	fail	fail																				pass
+SMARCA1-TRAFD1	SMARCA1	TRAFD1	0.9023	TSS	none	not_run	fail	fail																				fail
+SMARCA1-WIZ	SMARCA1	WIZ	0.8461	enhancer	none	not_run	fail	fail																				fail
+SMARCA1-ZBTB40	SMARCA1	ZBTB40	0.8316	repressive	none	not_run	fail	pass		AGTCTTGCTG	CAATCTTGCTGA	0.0017913	+	SMARCA1_3	ZBTB40_37	10.0	10.0	2.0										fail
+SMARCA1-ZBTB7A	SMARCA1	ZBTB7A	0.7738	no quiescent	none	not_run	fail	pass		CACTGTGGCT	CTGCCACAGT	0.0137868	-	SMARCA1_11	ZBTB7A_21	6.0	3.0	1.0										pass
+SMARCA1-ZNF143	SMARCA1	ZNF143	0.9802	TSS	none	not_run	fail	pass		GGCATAGGCC	AGGGCCTATG	0.0338176	-	SMARCA1_15	ZNF143_20	3.0	3.0	1.0										fail
+SMARCA1-ZNF512	SMARCA1	ZNF512	0.8137	repressive	none	not_run	fail	fail																				pass
+SMARCA1-ZNF512B	SMARCA1	ZNF512B	0.8497	repressive	none	not_run	fail	fail																				pass
+SMARCA1-ZNF644	SMARCA1	ZNF644	0.814	repressive	none	not_run	fail	fail																				pass
+SMARCA1-ZNF746	SMARCA1	ZNF746	0.8604	enhancer	none	not_run	fail	fail																				pass
+SOX12-TBX3	SOX12	TBX3	0.8316	repressive	none	weak	untestable	untestable	no de novo run for SOX12																			fail
+SOX12-ZNF367	SOX12	ZNF367	0.9156	repressive	none	not_run	untestable	untestable	no de novo run for SOX12																			pass
+SOX12-ZNF503	SOX12	ZNF503	0.9182	repressive	none	not_run	untestable	untestable	no de novo run for SOX12,ZNF503																			fail
+SOX12-ZNF581	SOX12	ZNF581	0.8429	repressive	none	not_run	untestable	untestable	no de novo run for SOX12,ZNF581																			pass
+SOX12-ZNF606	SOX12	ZNF606	0.9672	repressive	none	not_run	untestable	untestable	no de novo run for SOX12,ZNF606																			pass
+SOX12-ZNF703	SOX12	ZNF703	0.8828	repressive	none	not_run	untestable	untestable	no de novo run for SOX12																			pass
+SOX12-ZNF768	SOX12	ZNF768	0.7637	repressive	none	not_run	untestable	untestable	no de novo run for SOX12																			fail
+SOX12-ZNF79	SOX12	ZNF79	0.9724	repressive	none	not_run	untestable	untestable	no de novo run for SOX12,ZNF79																			fail
+SOX4-SRCAP	SOX4	SRCAP	0.9821	repressive	none	not_run	fail	fail																				pass
+SOX4-THAP6	SOX4	THAP6	0.9808	all	none	not_run	fail	pass		TCTGACTCCGCC	GTGGAGTCAGAG	0.00169001	-	SOX4_42	THAP6_40	9.0	6.0	1.0										pass
+SOX4-TRAFD1	SOX4	TRAFD1	0.9471	enhancer	none	not_run	fail	fail																				pass
+SOX4-WIZ	SOX4	WIZ	0.9974	TSS	none	not_run	fail	pass		CCGCTTTC	CAGCTTTC	0.0446968	+	SOX4_71	WIZ_64	10.0	10.0	1.0										pass
+SOX4-XPA	SOX4	XPA	0.8952	enhancer	none	weak	fail	pass		ATTGACAG	CTGTCAAT	0.000228288	-	SOX4_64	XPA_64	9.0	9.0	1.0										pass
+SOX4-ZBTB40	SOX4	ZBTB40	0.9114	all	none	not_run	fail	pass		TCTGACTCCGCC	TCTGACTCGAGC	0.0299126	+	SOX4_42	ZBTB40_44	9.0	10.0	1.0										fail
+SOX4-ZBTB7A	SOX4	ZBTB7A	0.9607	TSS	none	not_run	fail	fail																				pass
+SOX4-ZIC2	SOX4	ZIC2	0.9721	enhancer	none	not_run	fail	fail																				pass
+SOX4-ZNF143	SOX4	ZNF143	0.9951	repressive	none	not_run	fail	fail																				pass
+SOX4-ZNF282	SOX4	ZNF282	0.8734	enhancer	none	not_run	fail	fail																				pass
+SOX4-ZNF507	SOX4	ZNF507	0.9013	repressive	none	not_run	fail	pass		TCTGACTCCGCC	TTGACTCC	0.0348676	+	SOX4_42	ZNF507_56	9.0	5.0	1.0										pass
+SOX4-ZNF512	SOX4	ZNF512	0.9552	TSS	none	not_run	fail	pass		TGCGTCAYAG	TGCGTCAT	0.00929073	+	SOX4_13	ZNF512_53	6.0	4.0	1.0										pass
+SOX4-ZNF512B	SOX4	ZNF512B	0.9883	TSS	none	not_run	fail	pass		TCGGCTRTTTCC	GGAGACAACAGA	0.0456822	-	SOX4_44	ZNF512B_42	7.0	6.0	2.0										pass
+SOX4-ZNF644	SOX4	ZNF644	0.9961	enhancer	none	not_run	fail	fail																				pass
+SOX4-ZNF746	SOX4	ZNF746	0.9948	all	none	not_run	fail	fail																				pass
+SOX4-ZUFSP	SOX4	ZUFSP	0.9546	repressive	none	not_run	fail	fail																				fail
+SRCAP-SREBF2	SRCAP	SREBF2	0.7601	TSS	none	not_run	fail	fail																				fail
+SRCAP-THAP6	SRCAP	THAP6	0.8062	repressive	none	not_run	fail	fail																				pass
+SRCAP-TRAFD1	SRCAP	TRAFD1	0.9169	TSS	none	not_run	fail	fail																				pass
+SRCAP-WIZ	SRCAP	WIZ	0.9701	TSS	none	not_run	fail	pass		CTTCTGGG	TGCTACTGGG	0.0342517	+	SRCAP_54	WIZ_19	7.0	7.0	1.0										pass
+SRCAP-ZBTB40	SRCAP	ZBTB40	0.8429	TSS	none	not_run	fail	fail																				fail
+SRCAP-ZBTB7A	SRCAP	ZBTB7A	0.8621	repressive	none	not_run	fail	fail																				pass
+SRCAP-ZIC2	SRCAP	ZIC2	0.7939	enhancer	none	weak	fail	pass		AAGGCACCTCTC	AAGSCATCTYTG	0.0107492	+	SRCAP_35	ZIC2_26	6.0	1.0	3.0										pass
+SRCAP-ZNF143	SRCAP	ZNF143	0.7741	enhancer	none	not_run	fail	fail																				fail
+SRCAP-ZNF282	SRCAP	ZNF282	0.8533	TSS	none	not_run	fail	fail																				pass
+SRCAP-ZNF512	SRCAP	ZNF512	0.8987	enhancer	none	not_run	fail	fail																				pass
+SRCAP-ZNF512B	SRCAP	ZNF512B	0.8082	TSS	none	not_run	fail	fail																				pass
+SRCAP-ZNF644	SRCAP	ZNF644	0.8325	enhancer	none	not_run	fail	fail																				fail
+SRCAP-ZNF746	SRCAP	ZNF746	0.8653	enhancer	none	not_run	fail	fail																				pass
+SRCAP-ZUFSP	SRCAP	ZUFSP	0.7764	repressive	none	not_run	fail	pass		CTTCTGGG	GTCTTCTTGG	0.04349	+	SRCAP_54	ZUFSP_9	7.0	10.0	1.0										fail
+SREBF2-THAP6	SREBF2	THAP6	0.9747	repressive	weak	not_run	fail	fail																				fail
+SREBF2-TRAFD1	SREBF2	TRAFD1	0.9578	enhancer	none	not_run	fail	pass		CGGGGTGACC	GGTCACCCCG	1.84619e-05	-	SREBF2_16	TRAFD1_16	3.0	3.0	3.0										fail
+SREBF2-WIZ	SREBF2	WIZ	0.9974	TSS	none	not_run	fail	fail																				fail
+SREBF2-ZBTB40	SREBF2	ZBTB40	0.9406	TSS	none	not_run	fail	pass		TGACTTTT	AAAAGTCT	0.0118191	-	SREBF2_51	ZBTB40_51	5.0	5.0	1.0										pass
+SREBF2-ZBTB43	SREBF2	ZBTB43	0.9224	TSS	none	not_run	fail	fail																				fail
+SREBF2-ZBTB7A	SREBF2	ZBTB7A	0.8909	repressive	none	not_run	fail	pass		CCATGGTGAG	CAATGGTGGG	0.0233921	+	SREBF2_17	ZBTB7A_10	3.0	7.0	1.0										fail
+SREBF2-ZNF143	SREBF2	ZNF143	0.938	enhancer	none	not_run	fail	fail																				fail
+SREBF2-ZNF507	SREBF2	ZNF507	0.7939	TSS	none	not_run	fail	pass		GATGTTGTTG	AAACAACA	0.0434438	-	SREBF2_20	ZNF507_59	10.0	10.0	1.0										fail
+SREBF2-ZNF512	SREBF2	ZNF512	0.8672	repressive	none	not_run	fail	fail																				fail
+SREBF2-ZNF512B	SREBF2	ZNF512B	0.912	enhancer	none	not_run	fail	fail																				fail
+SREBF2-ZNF644	SREBF2	ZNF644	0.7984	TSS	none	not_run	fail	pass		CGTCAGAA	GCTTCTGAAG	0.028277	-	SREBF2_48	ZNF644_0	10.0	4.0	1.0										fail
+SREBF2-ZNF746	SREBF2	ZNF746	0.8546	all	strong	not_run	fail	pass		GATGTTGTTG	GCTGTTGGTG	0.0395078	+	SREBF2_20	ZNF746_12	10.0	6.0	1.0										fail
+SREBF2-ZUFSP	SREBF2	ZUFSP	0.8653	enhancer	none	not_run	fail	fail																				fail
+STAG2-XPA	STAG2	XPA	0.8763	all	none	not_run	fail	fail																				pass
+STAG2-ZNF503	STAG2	ZNF503	0.7978	repressive	none	not_run	untestable	untestable	no de novo run for ZNF503																			fail
+STAG2-ZNF606	STAG2	ZNF606	0.9594	repressive	none	not_run	untestable	untestable	no de novo run for ZNF606																			fail
+STAG2-ZNF703	STAG2	ZNF703	0.7975	all	none	not_run	fail	fail																				pass
+STAG2-ZNF79	STAG2	ZNF79	0.8098	repressive	none	not_run	untestable	untestable	no de novo run for ZNF79																			fail
+TBX3-XPA	TBX3	XPA	0.8137	all	none	not_run	fail	fail																				pass
+TBX3-ZBTB40	TBX3	ZBTB40	0.7562	TSS	none	not_run	fail	fail																				fail
+TBX3-ZNF367	TBX3	ZNF367	0.791	repressive	none	not_run	fail	fail																				fail
+TBX3-ZNF606	TBX3	ZNF606	0.7621	all	none	not_run	untestable	untestable	no de novo run for ZNF606																			fail
+TBX3-ZNF703	TBX3	ZNF703	0.7647	all	none	not_run	fail	fail																				pass
+TBX3-ZNF768	TBX3	ZNF768	0.7822	repressive	none	not_run	fail	pass		TGTGGTAT	TGTGGCATGT	0.0187923	+	TBX3_45	ZNF768_14	8.0	8.0	2.0										pass
+THAP6-TRAFD1	THAP6	TRAFD1	0.9072	repressive	none	not_run	fail	fail																				pass
+THAP6-WIZ	THAP6	WIZ	0.9198	TSS	none	not_run	fail	fail																				fail
+THAP6-ZBTB40	THAP6	ZBTB40	0.8858	all	none	not_run	fail	pass		GTGGAGTCAGAG	TCTGACTCGAGC	0.0362716	-	THAP6_40	ZBTB40_44	6.0	10.0	1.0										fail
+THAP6-ZBTB7A	THAP6	ZBTB7A	0.9137	TSS	none	not_run	fail	fail																				pass
+THAP6-ZIC2	THAP6	ZIC2	0.8413	repressive	none	not_run	fail	fail																				fail
+THAP6-ZNF143	THAP6	ZNF143	0.9877	enhancer	none	not_run	fail	fail																				fail
+THAP6-ZNF282	THAP6	ZNF282	0.8627	repressive	none	not_run	fail	fail																				fail
+THAP6-ZNF512	THAP6	ZNF512	0.8614	TSS	none	not_run	fail	pass		CTGTGAAACT	TGTGAAATTA	0.0417745	+	THAP6_8	ZNF512_11	6.0	9.0	1.0										fail
+THAP6-ZNF512B	THAP6	ZNF512B	0.8289	TSS	none	not_run	fail	pass		TGTAGTCTCCAC	GGAGACAACAGA	0.0415243	-	THAP6_37	ZNF512B_42	6.0	6.0	1.0										pass
+THAP6-ZNF644	THAP6	ZNF644	0.9578	enhancer	weak	not_run	fail	fail																				fail
+THAP6-ZNF746	THAP6	ZNF746	0.8874	all	strong	not_run	fail	pass		ACGCAATA	TATAGCGT	0.0028068	-	THAP6_46	ZNF746_47	2.0	2.0	1.0										pass
+THAP6-ZUFSP	THAP6	ZUFSP	0.9137	TSS	none	not_run	fail	fail																				fail
+TRAFD1-WIZ	TRAFD1	WIZ	0.9214	enhancer	none	not_run	fail	pass		TMACCCGC	AAAGCGGGTGAC	0.0174012	-	TRAFD1_54	WIZ_38	4.0	4.0	3.0										pass
+TRAFD1-ZBTB40	TRAFD1	ZBTB40	0.7978	all	none	not_run	fail	fail																				fail
+TRAFD1-ZBTB7A	TRAFD1	ZBTB7A	0.8387	no quiescent	none	not_run	fail	fail																				pass
+TRAFD1-ZIC2	TRAFD1	ZIC2	0.9471	TSS	none	not_run	fail	pass		AGCTCCTA	CGAGGAGCTCCT	0.042187	-	TRAFD1_52	ZIC2_33	6.0	3.0	1.0										pass
+TRAFD1-ZNF143	TRAFD1	ZNF143	0.9938	TSS	none	not_run	fail	fail																				pass
+TRAFD1-ZNF512	TRAFD1	ZNF512	0.7997	repressive	none	not_run	fail	pass		TMACCCGC	AGGTGCGGGTTA	0.00636909	-	TRAFD1_54	ZNF512_39	4.0	3.0	1.0										fail
+TRAFD1-ZNF512B	TRAFD1	ZNF512B	0.9546	repressive	none	not_run	fail	fail																				fail
+TRAFD1-ZNF644	TRAFD1	ZNF644	0.7913	all	none	not_run	fail	fail																				fail
+TRAFD1-ZNF746	TRAFD1	ZNF746	0.9289	repressive	none	not_run	fail	fail																				fail
+TRAFD1-ZUFSP	TRAFD1	ZUFSP	0.9156	repressive	none	not_run	fail	pass		CAACTGATGAGC	TCGTGAGTTG	0.0262812	-	TRAFD1_24	ZUFSP_5	3.0	3.0	1.0										fail
+WIZ-ZBTB40	WIZ	ZBTB40	0.9877	enhancer	none	not_run	fail	fail																				fail
+WIZ-ZBTB7A	WIZ	ZBTB7A	0.8987	enhancer	none	not_run	fail	fail																				pass
+WIZ-ZIC2	WIZ	ZIC2	0.7893	enhancer	none	not_run	fail	fail																				pass
+WIZ-ZNF143	WIZ	ZNF143	0.9987	enhancer	none	not_run	fail	fail																				pass
+WIZ-ZNF507	WIZ	ZNF507	0.7588	enhancer	none	not_run	fail	pass		ATGATCAT	CATGATGATGAT	0.0234535	+	WIZ_46	ZNF507_41	4.0	2.0	1.0										pass
+WIZ-ZNF512B	WIZ	ZNF512B	0.9156	repressive	none	not_run	fail	fail																				pass
+WIZ-ZNF746	WIZ	ZNF746	0.9289	enhancer	none	not_run	fail	fail																				pass
+WIZ-ZUFSP	WIZ	ZUFSP	0.9221	no quiescent	none	not_run	fail	fail																				pass
+XPA-ZBTB7A	XPA	ZBTB7A	0.875	TSS	none	not_run	fail	fail																				pass
+XPA-ZIC2	XPA	ZIC2	0.7614	enhancer	none	strong	fail	fail																				pass
+XPA-ZNF367	XPA	ZNF367	0.9211	all	none	not_run	fail	fail																				pass
+XPA-ZNF507	XPA	ZNF507	0.8241	enhancer	none	not_run	fail	fail																				pass
+XPA-ZNF512B	XPA	ZNF512B	0.8338	TSS	none	not_run	fail	pass		CTGTCAAT	CAGCTGTCAA	0.0311493	+	XPA_64	ZNF512B_19	9.0	6.0	1.0										pass
+XPA-ZNF644	XPA	ZNF644	0.8289	enhancer	none	not_run	fail	fail																				pass
+XPA-ZNF703	XPA	ZNF703	0.9257	all	none	not_run	fail	pass		GTGGCGCCAGAG	TSTGGCGC	0.0434471	-	XPA_45	ZNF703_61	4.0	7.0	1.0										pass
+XPA-ZNF746	XPA	ZNF746	0.8481	TSS	none	not_run	fail	fail																				pass
+XPA-ZNF768	XPA	ZNF768	0.9017	all	none	not_run	fail	fail																				pass
+ZBTB40-ZBTB7A	ZBTB40	ZBTB7A	0.8763	all	none	weak	fail	fail																				fail
+ZBTB40-ZIC2	ZBTB40	ZIC2	0.8909	TSS	none	not_run	fail	fail																				fail
+ZBTB40-ZNF143	ZBTB40	ZNF143	0.9828	TSS	none	not_run	fail	fail																				fail
+ZBTB40-ZNF282	ZBTB40	ZNF282	0.801	enhancer	none	not_run	fail	pass		ATCAGAGKAY	MCTCTKAT	0.0101277	-	ZBTB40_20	ZNF282_54	8.0	10.0	1.0										fail
+ZBTB40-ZNF507	ZBTB40	ZNF507	0.7588	enhancer	none	not_run	fail	pass		YTCCGTAM	TTACGGAGAC	0.00245607	-	ZBTB40_47	ZNF507_20	8.0	2.0	2.0										fail
+ZBTB40-ZNF512	ZBTB40	ZNF512	0.877	TSS	none	not_run	fail	fail																				fail
+ZBTB40-ZNF512B	ZBTB40	ZNF512B	0.9477	repressive	none	not_run	fail	fail																				fail
+ZBTB40-ZNF644	ZBTB40	ZNF644	0.9932	TSS	none	not_run	fail	fail																				fail
+ZBTB40-ZNF746	ZBTB40	ZNF746	0.9792	enhancer	none	not_run	fail	fail																				fail
+ZBTB40-ZUFSP	ZBTB40	ZUFSP	0.8903	enhancer	none	not_run	fail	fail																				fail
+ZBTB43-ZNF143	ZBTB43	ZNF143	0.8127	TSS	weak	not_run	fail	pass		GGACACCA	TGGTCTCC	0.0286143	-	ZBTB43_54	ZNF143_51	7.0	3.0	1.0										fail
+ZBTB43-ZNF282	ZBTB43	ZNF282	0.7627	TSS	none	not_run	fail	fail																				fail
+ZBTB43-ZUFSP	ZBTB43	ZUFSP	0.8199	TSS	none	not_run	fail	fail																				pass
+ZBTB7A-ZIC2	ZBTB7A	ZIC2	0.8978	no quiescent	none	not_run	fail	fail																				pass
+ZBTB7A-ZNF143	ZBTB7A	ZNF143	0.9916	TSS	none	not_run	fail	pass		ACCGCCAAGC	AGCGCMAA	0.0331758	+	ZBTB7A_14	ZNF143_54	4.0	4.0	2.0										fail
+ZBTB7A-ZNF282	ZBTB7A	ZNF282	0.8351	repressive	none	not_run	fail	pass		AGCATGTG	CCCCCATGCT	0.0464927	-	ZBTB7A_48	ZNF282_2	9.0	9.0	1.0										pass
+ZBTB7A-ZNF507	ZBTB7A	ZNF507	0.8117	repressive	none	not_run	fail	pass		GCAATTAACCAT	ATGGTAAATAGC	0.00415726	-	ZBTB7A_29	ZNF507_44	5.0	5.0	1.0										pass
+ZBTB7A-ZNF512	ZBTB7A	ZNF512	0.8325	enhancer	none	not_run	fail	fail																				pass
+ZBTB7A-ZNF512B	ZBTB7A	ZNF512B	0.8757	repressive	none	not_run	fail	fail																				pass
+ZBTB7A-ZNF644	ZBTB7A	ZNF644	0.8939	repressive	none	not_run	fail	fail																				pass
+ZBTB7A-ZNF746	ZBTB7A	ZNF746	0.863	all	none	not_run	fail	fail																				pass
+ZBTB7A-ZNF777	ZBTB7A	ZNF777	0.8627	TSS	none	not_run	fail	fail																				fail
+ZBTB7A-ZUFSP	ZBTB7A	ZUFSP	0.9107	TSS	none	not_run	fail	fail																				pass
+ZIC2-ZNF143	ZIC2	ZNF143	0.9821	TSS	none	not_run	fail	fail																				pass
+ZIC2-ZNF282	ZIC2	ZNF282	0.8017	TSS	none	not_run	fail	fail																				pass
+ZIC2-ZNF507	ZIC2	ZNF507	0.8578	TSS	none	not_run	fail	fail																				pass
+ZIC2-ZNF512	ZIC2	ZNF512	0.8961	repressive	none	not_run	fail	fail																				pass
+ZIC2-ZNF512B	ZIC2	ZNF512B	0.9727	enhancer	none	not_run	fail	fail																				fail
+ZIC2-ZNF644	ZIC2	ZNF644	0.9312	enhancer	none	not_run	fail	fail																				fail
+ZIC2-ZNF746	ZIC2	ZNF746	0.9091	repressive	none	not_run	fail	fail																				fail
+ZIC2-ZNF777	ZIC2	ZNF777	0.7893	TSS	none	not_run	fail	fail																				pass
+ZNF143-ZNF282	ZNF143	ZNF282	0.9594	repressive	weak	not_run	fail	fail																				pass
+ZNF143-ZNF507	ZNF143	ZNF507	0.8939	repressive	none	not_run	fail	pass		ATGGTGAATGGA	ATGGTAAATAGC	0.0364543	+	ZNF143_31	ZNF507_44	6.0	5.0	1.0										pass
+ZNF143-ZNF512	ZNF143	ZNF512	0.8345	all	strong	not_run	fail	fail																				fail
+ZNF143-ZNF512B	ZNF143	ZNF512B	0.9471	no quiescent	none	not_run	fail	fail																				fail
+ZNF143-ZNF644	ZNF143	ZNF644	0.9877	enhancer	weak	not_run	fail	fail																				fail
+ZNF143-ZNF746	ZNF143	ZNF746	0.9821	TSS	none	not_run	fail	fail																				fail
+ZNF143-ZNF777	ZNF143	ZNF777	0.8877	enhancer	none	not_run	fail	fail																				fail
+ZNF143-ZUFSP	ZNF143	ZUFSP	0.9695	enhancer	none	not_run	fail	fail																				fail
+ZNF282-ZNF512	ZNF282	ZNF512	0.7761	enhancer	none	not_run	fail	pass		AGACACAGAGAG	GACHCAGAGG	0.0448995	+	ZNF282_35	ZNF512_0	10.0	7.0	1.0										fail
+ZNF282-ZUFSP	ZNF282	ZUFSP	0.8575	enhancer	none	not_run	fail	fail																				fail
+ZNF367-ZNF703	ZNF367	ZNF703	0.8429	all	none	not_run	fail	fail																				fail
+ZNF367-ZNF768	ZNF367	ZNF768	0.838	repressive	none	not_run	fail	fail																				pass
+ZNF503-ZNF581	ZNF503	ZNF581	0.9896	repressive	none	not_run	untestable	untestable	no de novo run for ZNF503,ZNF581																			fail
+ZNF503-ZNF606	ZNF503	ZNF606	0.9055	repressive	none	not_run	untestable	untestable	no de novo run for ZNF503,ZNF606																			fail
+ZNF503-ZNF79	ZNF503	ZNF79	0.9724	repressive	none	not_run	untestable	untestable	no de novo run for ZNF503,ZNF79																			pass
+ZNF507-ZNF512	ZNF507	ZNF512	0.7527	enhancer	none	not_run	fail	pass		CATGATGATGAT	ATCATCAGCA	0.00100211	-	ZNF507_41	ZNF512_3	2.0	5.0	3.0										pass
+ZNF507-ZNF512B	ZNF507	ZNF512B	0.8215	enhancer	none	not_run	fail	pass		AAACAACA	GGAGACAACAGA	0.0170732	+	ZNF507_59	ZNF512B_42	10.0	6.0	1.0										fail
+ZNF507-ZNF644	ZNF507	ZNF644	0.8783	repressive	none	not_run	fail	fail																				pass
+ZNF507-ZUFSP	ZNF507	ZUFSP	0.8338	TSS	none	not_run	fail	pass		TTGACTCC	GGAGTCTAGGAC	0.0453583	-	ZNF507_56	ZUFSP_25	5.0	3.0	1.0										pass
+ZNF512-ZNF512B	ZNF512	ZNF512B	0.8289	enhancer	none	not_run	fail	fail																				fail
+ZNF512-ZNF644	ZNF512	ZNF644	0.8945	all	none	not_run	fail	pass		TGTGAAATTA	AATTACACAGCT	0.0369976	-	ZNF512_11	ZNF644_44	9.0	9.0	1.0										fail
+ZNF512B-ZNF644	ZNF512B	ZNF644	0.8523	enhancer	none	not_run	fail	fail																				fail
+ZNF512B-ZNF703	ZNF512B	ZNF703	0.7829	enhancer	none	not_run	fail	fail																				pass
+ZNF512B-ZNF746	ZNF512B	ZNF746	0.8935	enhancer	none	not_run	fail	fail																				pass
+ZNF512B-ZUFSP	ZNF512B	ZUFSP	0.7845	TSS	none	not_run	fail	fail																				fail
+ZNF581-ZNF768	ZNF581	ZNF768	0.7722	repressive	weak	not_run	untestable	untestable	no de novo run for ZNF581																			fail
+ZNF581-ZNF79	ZNF581	ZNF79	0.9289	repressive	none	not_run	untestable	untestable	no de novo run for ZNF581,ZNF79																			fail
+ZNF606-ZNF768	ZNF606	ZNF768	0.9234	repressive	none	not_run	untestable	untestable	no de novo run for ZNF606																			pass
+ZNF606-ZNF79	ZNF606	ZNF79	0.9565	repressive	none	not_run	untestable	untestable	no de novo run for ZNF606,ZNF79																			fail
+ZNF644-ZNF746	ZNF644	ZNF746	0.9808	enhancer	none	not_run	fail	fail																				pass
+ZNF644-ZNF768	ZNF644	ZNF768	0.7627	TSS	none	not_run	fail	fail																				fail
+ZNF644-ZUFSP	ZNF644	ZUFSP	0.8945	all	none	not_run	fail	fail																				fail
+ZNF703-ZNF768	ZNF703	ZNF768	0.8423	repressive	none	not_run	fail	pass		GGACGGAAACTA	CGGACGGAAAGG	0.0249261	+	ZNF703_37	ZNF768_35	8.0	3.0	1.0										pass
+ZNF746-ZUFSP	ZNF746	ZUFSP	0.961	enhancer	none	not_run	fail	pass		CGGCCGCCAA	GCGCCGCCAA	0.02064	+	ZNF746_23	ZUFSP_4	7.0	4.0	1.0										fail
+ZNF777-ZUFSP	ZNF777	ZUFSP	0.7939	TSS	none	not_run	fail	fail																				fail

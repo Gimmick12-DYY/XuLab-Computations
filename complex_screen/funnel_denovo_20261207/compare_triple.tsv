@@ -1,0 +1,128 @@
+set	rule	pair	status	af3_5seed
+15 strong	motif_heldout	ADNP-MTF2	dropped	strong
+15 strong	motif_heldout	DDIT3-MTF2	dropped	strong
+15 strong	motif_heldout	DDIT3-RBBP7	dropped	strong
+15 strong	motif_heldout	DR1-NFYA	dropped	strong
+15 strong	motif_heldout	HOXA10-RBBP4	dropped	strong
+15 strong	motif_heldout	HOXA10-XPA	dropped	strong
+15 strong	motif_heldout	HOXB9-RBBP4	dropped	strong
+15 strong	motif_heldout	HOXB9-XPA	dropped	strong
+15 strong	motif_heldout	NR1D2-TBX3	untestable	strong
+15 strong	motif_heldout	RBBP4-ZIC2	dropped	strong
+15 strong	motif_heldout	RBBP4-ZNF644	dropped	strong
+15 strong	motif_heldout	RBBP4-ZNF703	dropped	strong
+15 strong	motif_heldout	RBBP7-ZIC2	dropped	strong
+15 strong	motif_heldout	RBBP7-ZNF644	dropped	strong
+15 strong	motif_heldout	RBBP7-ZNF703	dropped	strong
+15 strong	motif_heldout	XPA-ZIC2	dropped	strong
+15 strong	motif_discovery	ADNP-MTF2	dropped	strong
+15 strong	motif_discovery	DDIT3-MTF2	dropped	strong
+15 strong	motif_discovery	DDIT3-RBBP7	dropped	strong
+15 strong	motif_discovery	DDIT3-TBX3	added	strong
+15 strong	motif_discovery	DR1-NFYA	dropped	strong
+15 strong	motif_discovery	HOXA10-RBBP4	dropped	strong
+15 strong	motif_discovery	HOXA10-XPA	dropped	strong
+15 strong	motif_discovery	HOXB9-RBBP4	dropped	strong
+15 strong	motif_discovery	HOXB9-XPA	dropped	strong
+15 strong	motif_discovery	NR1D2-TBX3	untestable	strong
+15 strong	motif_discovery	RBBP4-ZIC2	dropped	strong
+15 strong	motif_discovery	RBBP4-ZNF644	dropped	strong
+15 strong	motif_discovery	RBBP4-ZNF703	dropped	strong
+15 strong	motif_discovery	RBBP7-ZIC2	dropped	strong
+15 strong	motif_discovery	RBBP7-ZNF644	dropped	strong
+15 strong	motif_discovery	RBBP7-ZNF703	dropped	strong
+15 strong	motif_discovery	XPA-ZIC2	dropped	strong
+39 strong or weak	motif_heldout	ADNP-EPAS1	dropped	weak
+39 strong or weak	motif_heldout	ADNP-MTF2	dropped	strong
+39 strong or weak	motif_heldout	CTCF-SAFB	dropped	weak
+39 strong or weak	motif_heldout	DDIT3-MTF2	dropped	strong
+39 strong or weak	motif_heldout	DDIT3-RBBP7	dropped	strong
+39 strong or weak	motif_heldout	DR1-NFYA	dropped	strong
+39 strong or weak	motif_heldout	E2F3-MBD3	dropped	weak
+39 strong or weak	motif_heldout	E2F3-RBBP7	dropped	weak
+39 strong or weak	motif_heldout	E2F3-SOX4	dropped	weak
+39 strong or weak	motif_heldout	E4F1-SOX4	dropped	weak
+39 strong or weak	motif_heldout	E4F1-ZBTB7A	dropped	weak
+39 strong or weak	motif_heldout	E4F1-ZNF512	dropped	weak
+39 strong or weak	motif_heldout	EZH2-FOXK1	dropped	weak
+39 strong or weak	motif_heldout	EZH2-XPA	dropped	weak
+39 strong or weak	motif_heldout	EZH2-ZNF282	dropped	weak
+39 strong or weak	motif_heldout	HOXA10-MBD3	dropped	weak
+39 strong or weak	motif_heldout	HOXA10-RBBP4	dropped	strong
+39 strong or weak	motif_heldout	HOXA10-XPA	dropped	strong
+39 strong or weak	motif_heldout	HOXB9-RBBP4	dropped	strong
+39 strong or weak	motif_heldout	HOXB9-XPA	dropped	strong
+39 strong or weak	motif_heldout	HOXD10-NR1D2	untestable (was in old set)	weak
+39 strong or weak	motif_heldout	MAZ-MLX	dropped	weak
+39 strong or weak	motif_heldout	MBD3-ZUFSP	dropped	weak
+39 strong or weak	motif_heldout	MEF2D-ZBTB7A	dropped	weak
+39 strong or weak	motif_heldout	NFYA-ZUFSP	dropped	weak
+39 strong or weak	motif_heldout	NR1D2-RELA	untestable	weak
+39 strong or weak	motif_heldout	NR1D2-TBX3	untestable	strong
+39 strong or weak	motif_heldout	PCGF6-SAFB	dropped	weak
+39 strong or weak	motif_heldout	RBBP4-SAFB	dropped	weak
+39 strong or weak	motif_heldout	RBBP4-TBX3	dropped	weak
+39 strong or weak	motif_heldout	RBBP4-ZIC2	dropped	strong
+39 strong or weak	motif_heldout	RBBP4-ZNF644	dropped	strong
+39 strong or weak	motif_heldout	RBBP4-ZNF703	dropped	strong
+39 strong or weak	motif_heldout	RBBP7-SAFB	dropped	weak
+39 strong or weak	motif_heldout	RBBP7-ZIC2	dropped	strong
+39 strong or weak	motif_heldout	RBBP7-ZNF644	dropped	strong
+39 strong or weak	motif_heldout	RBBP7-ZNF703	dropped	strong
+39 strong or weak	motif_heldout	SAFB-ZNF768	dropped	weak
+39 strong or weak	motif_heldout	SOX12-TBX3	untestable	weak
+39 strong or weak	motif_heldout	SOX4-XPA	dropped	weak
+39 strong or weak	motif_heldout	SRCAP-ZIC2	dropped	weak
+39 strong or weak	motif_heldout	XPA-ZIC2	dropped	strong
+39 strong or weak	motif_discovery	ADNP-EPAS1	stays	weak
+39 strong or weak	motif_discovery	ADNP-MTF2	dropped	strong
+39 strong or weak	motif_discovery	AKAP8L-SRCAP	added	weak
+39 strong or weak	motif_discovery	CTCF-SAFB	dropped	weak
+39 strong or weak	motif_discovery	DDIT3-MTF2	dropped	strong
+39 strong or weak	motif_discovery	DDIT3-RBBP7	dropped	strong
+39 strong or weak	motif_discovery	DDIT3-TBX3	added	strong
+39 strong or weak	motif_discovery	DR1-NFYA	dropped	strong
+39 strong or weak	motif_discovery	E2F3-MBD3	dropped	weak
+39 strong or weak	motif_discovery	E2F3-RBBP7	dropped	weak
+39 strong or weak	motif_discovery	E2F3-SOX4	dropped	weak
+39 strong or weak	motif_discovery	E4F1-SOX4	dropped	weak
+39 strong or weak	motif_discovery	E4F1-ZBTB7A	dropped	weak
+39 strong or weak	motif_discovery	E4F1-ZNF512	dropped	weak
+39 strong or weak	motif_discovery	EPAS1-EZH2	added	weak
+39 strong or weak	motif_discovery	ETS2-FOXK1	added	weak
+39 strong or weak	motif_discovery	ETS2-RBPJ	added	weak
+39 strong or weak	motif_discovery	ETS2-ZNF512	added	weak
+39 strong or weak	motif_discovery	EZH2-FOXK1	dropped	weak
+39 strong or weak	motif_discovery	EZH2-XPA	dropped	weak
+39 strong or weak	motif_discovery	EZH2-ZNF282	dropped	weak
+39 strong or weak	motif_discovery	FOXC1-HOXB8	added	weak
+39 strong or weak	motif_discovery	HOXA10-MBD3	dropped	weak
+39 strong or weak	motif_discovery	HOXA10-RBBP4	dropped	strong
+39 strong or weak	motif_discovery	HOXA10-XPA	dropped	strong
+39 strong or weak	motif_discovery	HOXB9-RBBP4	dropped	strong
+39 strong or weak	motif_discovery	HOXB9-XPA	dropped	strong
+39 strong or weak	motif_discovery	HOXC4-NME2	added	weak
+39 strong or weak	motif_discovery	HOXD10-NR1D2	untestable (was in old set)	weak
+39 strong or weak	motif_discovery	MAZ-MLX	dropped	weak
+39 strong or weak	motif_discovery	MBD3-ZUFSP	dropped	weak
+39 strong or weak	motif_discovery	MEF2A-SRCAP	added	weak
+39 strong or weak	motif_discovery	MEF2D-ZBTB7A	stays	weak
+39 strong or weak	motif_discovery	NFYA-ZUFSP	stays	weak
+39 strong or weak	motif_discovery	NR1D2-RELA	untestable	weak
+39 strong or weak	motif_discovery	NR1D2-TBX3	untestable	strong
+39 strong or weak	motif_discovery	PCGF6-SAFB	dropped	weak
+39 strong or weak	motif_discovery	PCGF6-ZNF777	added	weak
+39 strong or weak	motif_discovery	RBBP4-SAFB	stays	weak
+39 strong or weak	motif_discovery	RBBP4-TBX3	dropped	weak
+39 strong or weak	motif_discovery	RBBP4-ZIC2	dropped	strong
+39 strong or weak	motif_discovery	RBBP4-ZNF644	dropped	strong
+39 strong or weak	motif_discovery	RBBP4-ZNF703	dropped	strong
+39 strong or weak	motif_discovery	RBBP7-SAFB	dropped	weak
+39 strong or weak	motif_discovery	RBBP7-ZIC2	dropped	strong
+39 strong or weak	motif_discovery	RBBP7-ZNF644	dropped	strong
+39 strong or weak	motif_discovery	RBBP7-ZNF703	dropped	strong
+39 strong or weak	motif_discovery	SAFB-ZNF768	dropped	weak
+39 strong or weak	motif_discovery	SOX12-TBX3	untestable	weak
+39 strong or weak	motif_discovery	SOX4-XPA	stays	weak
+39 strong or weak	motif_discovery	SRCAP-ZIC2	stays	weak
+39 strong or weak	motif_discovery	XPA-ZIC2	dropped	strong

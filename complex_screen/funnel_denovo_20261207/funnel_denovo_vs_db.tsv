@@ -1,0 +1,10 @@
+step	database motif (v2, old)	de novo words, held-out validated (new, main)	de novo words, discovery only
+candidates_frozen_v2	1198	1198	1198
+untestable (a TF has no de novo run)	0	79	79
+motif pass	671	1	299
+motif & Boltz strong	13	1	11
+motif & Boltz weak	22	0	12
+motif & AF3 5-seed run	40	0	17
+triple: motif & AF3 strong	15	0	1
+motif & AF3 weak	24	0	15
+triple: motif & AF3 strong or weak	39	0	16
