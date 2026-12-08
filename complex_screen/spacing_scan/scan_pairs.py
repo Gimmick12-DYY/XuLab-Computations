@@ -383,8 +383,13 @@ def cmd_merge(a):
         sys.exit("some tasks are missing; rerun them or pass --allow-missing")
     out = run / "results"
     infos = pd.DataFrame([json.loads(p.read_text()) for p in sorted((run / "chunks").glob("task_*.done.json"))])
-    read = lambda kind: pd.concat([pd.read_csv(p, sep="\t") for p in sorted((run / "chunks").glob(f"task_*.{kind}.tsv.gz"))
-                                   if p.stat().st_size > 30], ignore_index=True)
+    def read_one(p):
+        try:
+            return pd.read_csv(p, sep="\t")
+        except pd.errors.EmptyDataError:  # a task with no rows writes an empty gzip
+            return None
+    read = lambda kind: pd.concat([x for x in (read_one(p) for p in sorted((run / "chunks").glob(f"task_*.{kind}.tsv.gz")))
+                                   if x is not None and len(x)], ignore_index=True)
     tests, dec, combos = read("tests"), read("decoys"), read("combos")
     pairs = pd.read_csv(run / "pairs.tsv", sep="\t")
     mot = pd.read_csv(run / "motifs.tsv", sep="\t")
