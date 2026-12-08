@@ -101,7 +101,7 @@ for t, (f, cell) in REF.items():
                                                        "share of the TF's genes that are targets %": 100 * T[i].sum() / OK[i].sum(), "share of the TF's genes that are linked %": 100 * Lt.sum() / OK[i].sum()})
 SG = pd.DataFrame(SG)
 # a. benchmark reproducibility (halves, m66_halves.py)
-H = np.load(f"{O}/halves.npz", allow_pickle=True); hu = H["units"].astype(str); hg = pd.Index(H["genes"].astype(str)); gx = hg.get_indexer(UGa); assert (gx >= 0).all()
+H = np.load(f"{O}/halves.npz", allow_pickle=True); hu = H["units"].astype(str); hg = pd.Series(np.arange(len(H["genes"])), index=H["genes"].astype(str)); hg = hg[~hg.index.duplicated(keep="last")]; gx = hg.reindex(UGa).values; assert np.isfinite(gx).all(); gx = gx.astype(int)  # duplicate symbols: keep last, as m50
 AL = {"CBX1": "HP1", "CBX3": "HP1", "CBX5": "HP1", "ZUP1": "ZUFSP"}; grp = {}
 for k, u in enumerate(hu): grp.setdefault(AL.get(u.split("|")[0], u.split("|")[0]), []).append(k)
 SA = []

@@ -11,7 +11,8 @@ F = np.load(f"{B}/out/features.npz", allow_pickle=True); NT, NG = F["OK"].shape
 OK = F["OK"]; Zf = np.nan_to_num(F["Z"]); FA = F["FA"]
 if LABEL == "z2": POS = OK & (np.abs(Zf) >= 2)
 elif LABEL == "fc50i": POS = OK & ((F["LFC"] >= np.log2(1.5)) | (F["LFC"] <= -1.0))
-else: POS = OK & (np.abs(F["LFC"]) >= np.log2(1.5)); LINK = FA[:, :, 0] > 0
+else: POS = OK & (np.abs(F["LFC"]) >= np.log2(1.5))
+LINK = FA[:, :, 0] > 0
 ROW = OK & LINK if frame == "links" else OK; ti, gj = np.nonzero(ROW); y = POS[ti, gj].astype(int)
 blocks = []
 if "ABC" in rung: blocks.append(FA[ti, gj, :])
