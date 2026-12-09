@@ -46,10 +46,8 @@ for mode in ("slide", "paper"):
     P, sl = setup(mode)
     f, a = plt.subplots(figsize=(12.9, 5.9) if sl else (4.8, 2.6)); f.subplots_adjust(left=0.09, right=0.99, bottom=0.14 if sl else 0.17, top=0.95)
     bb = np.linspace(-2, 2, 161)
-    a.hist(np.clip(la, -2, 2), bins=bb, weights=np.full(len(la), 100 / len(la)), color=GR, alpha=0.55, label=f"all pairs
-{NP:,}")
-    a.hist(np.clip(ll, -2, 2), bins=bb, weights=np.full(len(ll), 100 / len(ll)), histtype="step", color=LK, lw=1.8 if sl else 0.8, label=f"Stage 1 linked
-{NL:,}")
+    a.hist(np.clip(la, -2, 2), bins=bb, weights=np.full(len(la), 100 / len(la)), color=GR, alpha=0.55, label=f"all pairs\n{NP:,}")
+    a.hist(np.clip(ll, -2, 2), bins=bb, weights=np.full(len(ll), 100 / len(ll)), histtype="step", color=LK, lw=1.8 if sl else 0.8, label=f"Stage 1 linked\n{NL:,}")
     a.set_yscale("log"); lw = 1.0 if sl else 0.5
     for c in (1.1, 1.2, 1.3, 1.5, 2.0):
         a.axvline(np.log2(c), color=UP, lw=lw, ls="--", alpha=0.8); a.axvline(-np.log2(c), color=DN, lw=lw, ls="--", alpha=0.8)
