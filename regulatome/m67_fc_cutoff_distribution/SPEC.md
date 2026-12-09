@@ -10,3 +10,10 @@ Fold change: the m50 / m57 / m65b measure. log2FC = mean over the TF's knockdown
 4. (add-on, separate script) Noise reference: per TF, 10 draws of control cells with the same number and GEM composition as its knockdown cells; fold change of the drawn cells against the remaining controls of those GEMs; median genes per TF passing each cutoff by chance. Grey bars in a second version of figure 2; columns in the workbook.
 
 Style: Arial, palette C (up #C8553D, down #3B6FB6, linked #D98C1F, all pairs grey), slide and paper versions, no explanatory text on panels. Descriptive only; no rule is adopted here.
+
+## Amendment 1 (2026-12-09, written before any number): global shift check
+Concern: the knockdown fold changes are shifted down as a whole (median 0.96x); a global shift alone lowers up counts and raises down counts against a chance reference centred near 1.
+A. Centred recount: per TF divide all fold changes by that TF's median fold change over its OK genes; same for every chance draw with that draw's own median. Median targets per TF, real vs chance (median of 10 draws), up / down / either at the 9 cutoffs. Per-TF median fold change: median and min-max over 63 TFs, real and chance draws.
+B. Source of the shift: per knockdown unit, mean total UMI per cell and median genes detected per cell of its top-25 % cells vs the lane-matched control cells (lanes weighted by the unit's cells per lane, as the fold-change reference); ratio per TF (mean over the TF's units); median, range, Spearman with the per-TF median log2 fold change.
+C. At 1.25x, 1.3x, 1.4x, four versions (raw either, raw down, centred either, centred down): total targets, median per TF, TFs with >= 50, split-half reproducibility from m66 out/halves.npz (share of half-A targets also called in half B, pooled, 10 splits; halves centred by their own per-TF median in the centred versions), Stage 1 in both / precision / recall (183,470 links).
+Outputs: extra sheets in out/fc_cutoff_distribution.xlsx; plots/median_targets_per_TF_by_fc_cutoff_centred_with_noise_{slide,paper}. Scripts m67_shift_stream.py (snapatac2 env, B cell stats) and m67_shift.py.
