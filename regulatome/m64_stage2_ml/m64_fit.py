@@ -6,11 +6,13 @@ from sklearn.preprocessing import StandardScaler
 B = "/work/users/d/y/dyy12/XuLab/regulatome/m64_stage2_ml"
 assert hashlib.sha256(open(f"{B}/tf_folds.tsv", "rb").read()).hexdigest() == open(f"{B}/tf_folds.tsv.sha256").read().split()[0]
 TASKS = [(f, r, m) for f, rs in (("links", ["ABC", "ABC+R", "ABC+R+X", "R+X", "ABC+Rntc+X"]), ("allpairs", ["ABC", "ABC+R+X", "R+X"])) for r in rs for m in ("lgb", "enet")]
-frame, rung, model = TASKS[int(sys.argv[1])]; LABEL = sys.argv[2] if len(sys.argv) > 2 else "z2"; assert LABEL in ("z2", "fc50i", "fc50ii"); print("task", frame, rung, model, "label", LABEL, flush=True)
+frame, rung, model = TASKS[int(sys.argv[1])]; LABEL = sys.argv[2] if len(sys.argv) > 2 else "z2"; assert LABEL in ("z2", "fc50i", "fc50ii", "fc125_centred"); print("task", frame, rung, model, "label", LABEL, flush=True)
 F = np.load(f"{B}/out/features.npz", allow_pickle=True); NT, NG = F["OK"].shape
 OK = F["OK"]; Zf = np.nan_to_num(F["Z"]); FA = F["FA"]
 if LABEL == "z2": POS = OK & (np.abs(Zf) >= 2)
 elif LABEL == "fc50i": POS = OK & ((F["LFC"] >= np.log2(1.5)) | (F["LFC"] <= -1.0))
+elif LABEL == "fc125_centred":
+    _m = np.array([np.median(F["LFC"][i, OK[i]]) for i in range(NT)]); POS = OK & (np.abs(F["LFC"] - _m[:, None]) >= np.log2(1.25)); assert int(POS.sum()) == 98222, int(POS.sum())
 else: POS = OK & (np.abs(F["LFC"]) >= np.log2(1.5))
 LINK = FA[:, :, 0] > 0
 ROW = OK & LINK if frame == "links" else OK; ti, gj = np.nonzero(ROW); y = POS[ti, gj].astype(int)

@@ -4,9 +4,11 @@ import numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 sys.path.insert(0, "/work/users/d/y/dyy12/XuLab/figures_paletteC"); import regulome_palette as rp
 B = "/work/users/d/y/dyy12/XuLab/regulatome/m64_stage2_ml"; O = f"{B}/out"; PL = f"{B}/plots"
-LABEL = sys.argv[1] if len(sys.argv) > 1 else "z2"; SUF = "" if LABEL == "z2" else f"_{LABEL}"; LBL = {"z2": "|z| >= 2", "fc50i": "fold change 50 % (i): up >= 1.5x or down <= 0.5x", "fc50ii": "fold change 50 % (ii): up >= 1.5x or down <= 1/1.5x"}[LABEL]
+LABEL = sys.argv[1] if len(sys.argv) > 1 else "z2"; SUF = "" if LABEL == "z2" else f"_{LABEL}"; LBL = {"z2": "|z| >= 2", "fc50i": "fold change 50 % (i): up >= 1.5x or down <= 0.5x", "fc50ii": "fold change 50 % (ii): up >= 1.5x or down <= 1/1.5x", "fc125_centred": "centred fold change: up >= 1.25x or down <= 1/1.25x after dividing by the TF median"}[LABEL]
 F = np.load(f"{O}/features.npz", allow_pickle=True); TFS = F["tfs"].astype(str); OK = F["OK"]; Zf = np.nan_to_num(F["Z"]); FA = F["FA"]; LINK = (FA[:, :, 0] > 0) & OK
 if LABEL == "z2": POS = OK & (np.abs(Zf) >= 2); UP = OK & (Zf >= 2); DN = OK & (Zf <= -2)
+elif LABEL == "fc125_centred":
+    _m = np.array([np.median(F["LFC"][i, OK[i]]) for i in range(OK.shape[0])]); LF = F["LFC"] - _m[:, None]; UP = OK & (LF >= np.log2(1.25)); DN = OK & (LF <= -np.log2(1.25)); POS = UP | DN; assert int(POS.sum()) == 98222
 else:
     LF = F["LFC"]; UP = OK & (LF >= np.log2(1.5)); DN = OK & ((LF <= -1.0) if LABEL == "fc50i" else (LF <= -np.log2(1.5))); POS = UP | DN
 SET = F["tf_set"].astype(str); NT, NG = OK.shape
