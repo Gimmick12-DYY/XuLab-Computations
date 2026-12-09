@@ -29,7 +29,8 @@ bins = np.log2([0.25, 0.5, 1/1.75, 1/1.5, 1/1.3, 1/1.2, 1/1.1, 1.1, 1.2, 1.3, 1.
 lab = ["< 0.25x", "0.25-0.5x", "0.5-0.57x", "0.57-0.67x", "0.67-0.77x", "0.77-0.83x", "0.83-0.91x", "0.91-1.1x", "1.1-1.2x", "1.2-1.3x", "1.3-1.5x", "1.5-1.75x", "1.75-2x", "2-4x", ">= 4x"]
 HB = pd.DataFrame({"fold bin": lab, "all pairs": np.histogram(la, bins)[0], "linked pairs": np.histogram(ll, bins)[0]})
 HB["all pairs %"] = 100 * HB["all pairs"] / NP; HB["linked pairs %"] = 100 * HB["linked pairs"] / NL
-with pd.ExcelWriter(f"{O}/fc_cutoff_distribution.xlsx") as w:
+HO = "hist" in sys.argv
+with pd.ExcelWriter(f"{O}/fc_cutoff_distribution.xlsx" if not HO else f"{O}/_scratch.xlsx") as w:
     pd.DataFrame({"README": [f"{len(TFS)} TFs x 11,228 genes; {NP:,} TF x gene pairs tested (Stage 1 OK mask, own gene removed); {NL:,} Stage 1 links (q <= 0.05, promoter + ABC + 10 kb).",
                   "log2FC = mean over knockdown units of log2((top-25% sgRNA cells mean CP10k + 0.1) / (GEM-weighted control mean CP10k + 0.1)).",
                   "Cutoff c: up = fold >= c; down = fold <= 1/c; literal 50 % rule: up >= 1.5x or down <= 0.5x.", "precision = in both / Stage 1 links; recall = in both / targets."]}).to_excel(w, "README", index=False)
@@ -45,8 +46,10 @@ for mode in ("slide", "paper"):
     P, sl = setup(mode)
     f, a = plt.subplots(figsize=(12.9, 5.9) if sl else (4.8, 2.6)); f.subplots_adjust(left=0.09, right=0.99, bottom=0.14 if sl else 0.17, top=0.95)
     bb = np.linspace(-2, 2, 161)
-    a.hist(np.clip(la, -2, 2), bins=bb, weights=np.full(len(la), 100 / len(la)), color=GR, alpha=0.55, label=f"all pairs ({NP:,})")
-    a.hist(np.clip(ll, -2, 2), bins=bb, weights=np.full(len(ll), 100 / len(ll)), histtype="step", color=LK, lw=1.8 if sl else 0.8, label=f"Stage 1 linked ({NL:,})")
+    a.hist(np.clip(la, -2, 2), bins=bb, weights=np.full(len(la), 100 / len(la)), color=GR, alpha=0.55, label=f"all pairs
+{NP:,}")
+    a.hist(np.clip(ll, -2, 2), bins=bb, weights=np.full(len(ll), 100 / len(ll)), histtype="step", color=LK, lw=1.8 if sl else 0.8, label=f"Stage 1 linked
+{NL:,}")
     a.set_yscale("log"); lw = 1.0 if sl else 0.5
     for c in (1.1, 1.2, 1.3, 1.5, 2.0):
         a.axvline(np.log2(c), color=UP, lw=lw, ls="--", alpha=0.8); a.axvline(-np.log2(c), color=DN, lw=lw, ls="--", alpha=0.8)
@@ -54,7 +57,7 @@ for mode in ("slide", "paper"):
     for c in (1.1, 1.2, 1.3, 1.5, 2.0):
         a.text(np.log2(c), yl[1], f"{c:g}x", color=UP, ha="center", va="bottom", fontsize=11 if sl else 5); a.text(-np.log2(c), yl[1], f"1/{c:g}", color=DN, ha="center", va="bottom", fontsize=11 if sl else 5)
     a.set_xticks(np.log2(TK)); a.set_xticklabels(TL); a.set_xlim(-1.6, 1.6)
-    a.set_xlabel("fold change (knockdown / control)"); a.set_ylabel("% of pairs"); a.legend(frameon=False, loc="upper left")
+    a.set_xlabel("fold change (knockdown / control)"); a.set_ylabel("% of pairs"); a.legend(frameon=False, loc="center left", bbox_to_anchor=(0, 0.6))
     f.subplots_adjust(top=0.9)
     for e in ("png", "pdf", "svg"): f.savefig(f"{PL}/fc_distribution_{mode}.{e}", dpi=300 if sl else 600)
     plt.close(f)
@@ -74,5 +77,6 @@ def bars(mode, noise=None):
     tag = "" if noise is None else "_with_noise"
     for e in ("png", "pdf", "svg"): f.savefig(f"{PL}/median_targets_per_TF_by_fc_cutoff{tag}_{mode}.{e}", dpi=300 if sl else 600)
     plt.close(f)
-for mode in ("slide", "paper"): bars(mode)
+if not HO:
+    for mode in ("slide", "paper"): bars(mode)
 print("done", flush=True)
