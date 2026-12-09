@@ -72,11 +72,11 @@ for mode in ("slide", "paper"):
     P = rp.use(); sl = mode == "slide"
     if sl: plt.rcParams.update({"font.size": 14, "axes.labelsize": 14, "xtick.labelsize": 13, "ytick.labelsize": 13, "legend.fontsize": 13, "axes.linewidth": 0.9})
     f, a = plt.subplots(figsize=(12.9, 5.9) if sl else (7.2, 2.6)); f.subplots_adjust(left=0.08, right=0.99, bottom=0.14 if sl else 0.18, top=0.93)
-    x = np.arange(len(CUTS)); w = 0.2; fs = 11 if sl else 5; top = max(m.max(), ch.max())
+    x = np.arange(len(CUTS)); w = 0.2; fs = 12 if sl else 5; top = max(m.max(), ch.max())
     for v, col, off, nm in ((m[:, 0], "#C8553D", -1.5 * w, "up"), (ch[:, 0], "#BDBDBD", -0.5 * w, "control cells (chance)"), (m[:, 1], "#3B6FB6", 0.5 * w, "down"), (ch[:, 1], "#BDBDBD", 1.5 * w, None)):
         a.bar(x + off, v, width=w, color=col, label=nm)
-        for xi, vi in zip(x + off, v): a.text(xi, vi + top * 0.012, f"{int(round(vi)):,}", ha="center", va="bottom", fontsize=fs, color=P.neutral.ink)
-    a.set_xticks(x); a.set_xticklabels([f"{c:g}x" for c in CUTS]); a.set_xlim(-0.6, len(CUTS) - 0.4); a.set_ylim(0, top * 1.1)
+        for xi, vi in zip(x + off, v): a.text(xi, vi + top * 0.012, f"{int(round(vi)):,}", ha="center", va="bottom", rotation=90, fontsize=fs, color=P.neutral.ink)
+    a.set_xticks(x); a.set_xticklabels([f"{c:g}x" for c in CUTS]); a.set_xlim(-0.6, len(CUTS) - 0.4); a.set_ylim(0, top * 1.15)
     a.set_xlabel("fold-change cutoff (up ≥ cutoff, down ≤ 1/cutoff)"); a.set_ylabel("median number of target genes per TF"); a.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{int(v):,}")); a.legend(frameon=False)
     for e in ("png", "pdf", "svg"): f.savefig(f"{B}/plots/median_targets_per_TF_by_fc_cutoff_with_noise_{mode}.{e}", dpi=300 if sl else 600)
     plt.close(f)
