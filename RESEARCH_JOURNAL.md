@@ -25,6 +25,11 @@ cluster is the usual cause of "unchanged output."
 
 ## Log (newest first)
 
+### 2026-12-09 — Perturb-seq benchmark set to centred fold change 1.25x (m68; m64 Amendment 2)
+- **Context:** Yuyang chose on the decision card: "Centred, 1.25x up or down" (after m67: global downward shift of all knockdowns, chance reference, split-half reproducibility).
+- **Change:** target = fold change divided by the TF's median over its 11,228 genes is >= 1.25 or <= 1/1.25. Replaces the literal and symmetric 1.5x rules; Stage 2 (m64) main label is fc125_centred. Stage 1 on it: 98,222 targets (median 1,368 per TF), 24,988 in both, precision 13.62 % (base rate 13.89 %), recall 25.44 % (share linked 25.94 %); test TFs 16.83 % / 27.90 %.
+- **Files:** regulatome/m68_stage1_fc125_centred/, regulatome/m64_stage2_ml/SPEC.md (Amendment 2).
+
 ### 2026-12-09 — Fold-change cutoff distribution (m67); literal 50 % rule too strict
 - **Context:** Yuyang on the literal rule (1,859 targets, median 10 per TF): "That's too little right? Can you get me a distribution so that I can judge on the cutoff".
 - **Result:** log2 fold change over 707,239 TF x gene pairs: 1-99 % = 0.635x-1.349x, median 0.959x (whole distribution shifted down, so down calls outnumber up ~3:1); linked pairs follow the same curve. Median targets per TF (up / down): 1.2x 545 / 2,024; 1.25x 277 / 1,299; 1.3x 136 / 848; 1.4x 37 / 299; 1.5x 10 / 97. Recall stays 23-29 % at every cutoff. m66: literal targets replicate in only 5.5 % between random cell halves (|z| >= 2: 16 %). m64 |z| >= 2 summary fixed (TF set undefined for that label). Chance reference (control cells drawn with each knockdown unit's cells per lane, 10 draws): up calls never exceed chance (1.3x: 136 real vs 213 chance per TF); down calls exceed chance 2-2.7x from 1.2x on (1.3x: 848 vs 346); literal rule 10 vs 15 by chance. Amendment 1 (global shift): all 63 TFs have median fold change 0.93-0.99x (chance draws 0.995x); knockdown top-25% cells carry ~15% more UMI and ~5% more genes than lane-matched controls (genes ratio vs shift rho 0.35). After centring each TF on its median, up and down both exceed chance ~1.2-1.4x (1.25x either: 1,368 vs 1,003 per TF; split-half reproducibility 31 %); the raw down-only excess was mostly the shift. No cutoff adopted yet.
