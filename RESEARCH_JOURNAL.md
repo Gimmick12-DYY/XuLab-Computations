@@ -25,6 +25,11 @@ cluster is the usual cause of "unchanged output."
 
 ## Log (newest first)
 
+### 2026-12-09 — Fold-change cutoff distribution (m67); literal 50 % rule too strict
+- **Context:** Yuyang on the literal rule (1,859 targets, median 10 per TF): "That's too little right? Can you get me a distribution so that I can judge on the cutoff".
+- **Result:** log2 fold change over 707,239 TF x gene pairs: 1-99 % = 0.635x-1.349x, median 0.959x (whole distribution shifted down, so down calls outnumber up ~3:1); linked pairs follow the same curve. Median targets per TF (up / down): 1.2x 545 / 2,024; 1.25x 277 / 1,299; 1.3x 136 / 848; 1.4x 37 / 299; 1.5x 10 / 97. Recall stays 23-29 % at every cutoff. m66: literal targets replicate in only 5.5 % between random cell halves (|z| >= 2: 16 %). m64 |z| >= 2 summary fixed (TF set undefined for that label). No cutoff adopted yet; chance reference from control cells (10 draws) added as m67_noise.py.
+- **Files:** regulatome/m67_fc_cutoff_distribution/ (SPEC.md, m67.py, m67_noise.py).
+
 ### 2026-12-07 — Perturb-seq benchmark changed to fold change 50 % (replaces |z| >= 2)
 - **Context:** Yuyang (PI suggestion): "let's instead use 50% up-regulation and 50% down-regulation"; then "No we want this, I think that is very reasonable, the original one is not good, the main problem will be the fact that why our ABC modeling being so bad".
 - **Change:** Perturb-seq targets = fold change >= 1.5x up or <= 0.5x down (mean CP10k in the top-25 % sgRNA cells vs GEM-weighted NTC, pseudocount 0.1, m50); symmetric (down <= 1/1.5x) and |z| >= 2 reported beside it. Stage 2 (m64) main label switched to it (Amendment 1); m65b adds the fold-change table and a per-gene CV to m65_fc15_cv; m66 diagnoses the low precision (reproducibility, expression, promiscuous genes, list overlap, link type and distance, per-TF covariates, bulk ChIP).
