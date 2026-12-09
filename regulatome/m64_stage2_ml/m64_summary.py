@@ -8,7 +8,8 @@ LABEL = sys.argv[1] if len(sys.argv) > 1 else "z2"; SUF = "" if LABEL == "z2" el
 F = np.load(f"{O}/features.npz", allow_pickle=True); TFS = F["tfs"].astype(str); OK = F["OK"]; Zf = np.nan_to_num(F["Z"]); FA = F["FA"]; LINK = (FA[:, :, 0] > 0) & OK
 if LABEL == "z2": POS = OK & (np.abs(Zf) >= 2); UP = OK & (Zf >= 2); DN = OK & (Zf <= -2)
 else:
-    LF = F["LFC"]; UP = OK & (LF >= np.log2(1.5)); DN = OK & ((LF <= -1.0) if LABEL == "fc50i" else (LF <= -np.log2(1.5))); POS = UP | DN; SET = F["tf_set"].astype(str); NT, NG = OK.shape
+    LF = F["LFC"]; UP = OK & (LF >= np.log2(1.5)); DN = OK & ((LF <= -1.0) if LABEL == "fc50i" else (LF <= -np.log2(1.5))); POS = UP | DN
+SET = F["tf_set"].astype(str); NT, NG = OK.shape
 SETS = {"dev (43 TFs)": SET == "development", "test (20 TFs)": SET == "heldout", "all 63 TFs": np.ones(NT, bool)}
 LR = {"links": ["ABC", "ABC+R", "ABC+R+X", "R+X", "ABC+Rntc+X"], "allpairs": ["ABC", "ABC+R+X", "R+X"]}
 LAB = {"ABC": "ABC features only", "ABC+R": "ABC + RNA-seq", "ABC+R+X": "ABC + RNA-seq + other external", "R+X": "RNA-seq + other external (no ABC)", "ABC+Rntc+X": "side check: ABC + NTC pseudo-bulk + other external"}
