@@ -26,3 +26,8 @@ For the 12 rows of C (1.25 / 1.3 / 1.4x x raw either, raw down, centred either, 
 2. Control halves for |z| >= 2, 2.5, 3: the same 10 half-pair draws as Amendment 2 (seed 20261210, same order); repeat %, expected % if independent, ratio; beside knockdown halves (m66 halves.npz z_a / z_b).
 3. Size-matched comparison: the |z| cutoff giving ~98,222 targets and the centred fold-change cutoff giving ~63,954 targets (quantiles over OK pairs); for each, and for |z| >= 2 and centred 1.25x as reference: targets, chance total, knockdown-halves repeat / expected / ratio, control-halves ratio, Stage 1 in both / precision / recall (183,470 links).
 Sheets Z_chance and Z_vs_FC_matched. Scripts m67_z_stream.py (snapatac2), m67_z.py.
+
+## Amendment 4 (2026-12-09, written before any number): combined rules and noise by expression (comparison only)
+Rules: centred FC >= 1.25x or <= 0.8x AND |z| >= 2; centred FC >= 1.5x or <= 1/1.5 AND |z| >= 2; |z| >= 2 alone; centred 1.25x alone. Direction from the centred FC (agrees with the sign of z where both pass; disagreements counted). Same control-cell draws (Amendments 1-3) and same m66 splits. Per rule: total, share of pairs, median per TF up / down / either, TFs >= 50, chance total (mean, range) and real / chance, knockdown-halves repeat / expected / ratio, control-halves ratio, Stage 1 in both / precision / recall (183,470 links), base rate.
+By control-expression decile (per TF deciles of the lane-matched control mean CP10k, pooled over TFs): share passing centred 1.25x and share passing |z| >= 2, knockdown and control-cell draws (mean of 10).
+Sheets Combined_rules, By_expression_decile. Script m67_comb.py.
