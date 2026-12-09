@@ -27,7 +27,7 @@ cluster is the usual cause of "unchanged output."
 
 ### 2026-12-09 — Perturb-seq benchmark set to centred fold change 1.25x (m68; m64 Amendment 2)
 - **Context:** Yuyang chose on the decision card: "Centred, 1.25x up or down" (after m67: global downward shift of all knockdowns, chance reference, split-half reproducibility).
-- **Change:** target = fold change divided by the TF's median over its 11,228 genes is >= 1.25 or <= 1/1.25. Replaces the literal and symmetric 1.5x rules; Stage 2 (m64) main label is fc125_centred. Stage 1 on it: 98,222 targets (median 1,368 per TF), 24,988 in both, precision 13.62 % (base rate 13.89 %), recall 25.44 % (share linked 25.94 %); test TFs 16.83 % / 27.90 %.
+- **Change:** target = fold change divided by the TF's median over its 11,228 genes is >= 1.25 or <= 1/1.25. Replaces the literal and symmetric 1.5x rules; Stage 2 (m64) main label is fc125_centred. Stage 1 on it: 98,222 targets (median 1,368 per TF), 24,988 in both, precision 13.62 % (base rate 13.89 %), recall 25.44 % (share linked 25.94 %); test TFs 16.83 % / 27.90 %. Stage 2 test (scored once), top 10 % of links per TF: ABC only 17.98 %, ABC + RNA + external 25.72 %, RNA + external 26.13 % (base 16.51 %); ABC adds nothing. Split-half repeat share for this label is 1.12x its independence level, below control-cell noise pairs (1.22x): gene-level calls are noise-dominated (m67 Amendment 2).
 - **Files:** regulatome/m68_stage1_fc125_centred/, regulatome/m64_stage2_ml/SPEC.md (Amendment 2).
 
 ### 2026-12-09 — Fold-change cutoff distribution (m67); literal 50 % rule too strict
