@@ -68,6 +68,7 @@ for i, t in enumerate(TFS):
         tp, ix = TB[ch]; m = np.flatnonzero(c5 == ch); a = np.searchsorted(tp, p5[m] - 10000); b = np.searchsorted(tp, p5[m] + 10000, side="right")
         for k, aa, bb in zip(m, a, b):
             if bb > aa: pk.append(np.full(bb - aa, k)); gg.append(ix[aa:bb])
+    if not pk: assert not LINK[i].any(), t; print(t, len(P), 0, flush=True); continue
     D = pd.DataFrame({"k": np.concatenate(pk), "g": np.concatenate(gg)}).drop_duplicates(); D = D[OK[i, D.g.values]]
     D["sig"] = sg[D.k]; D["cl"] = pc[D.k]; D["cl1"] = pc1[D.k]; D["atac"] = ah[D.k]; D["asg"] = asg[D.k]
     assert set(D.g.unique()) == set(np.flatnonzero(LINK[i])), t
