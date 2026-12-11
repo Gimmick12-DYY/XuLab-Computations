@@ -6,6 +6,7 @@ from sklearn.preprocessing import StandardScaler
 B = "/work/users/d/y/dyy12/XuLab/regulatome/m64_stage2_ml"
 assert hashlib.sha256(open(f"{B}/tf_folds.tsv", "rb").read()).hexdigest() == open(f"{B}/tf_folds.tsv.sha256").read().split()[0]
 TASKS = [(f, r, m) for f, rs in (("links", ["ABC", "ABC+R", "ABC+R+X", "R+X", "ABC+Rntc+X"]), ("allpairs", ["ABC", "ABC+R+X", "R+X"])) for r in rs for m in ("lgb", "enet")]
+TASKS.append(("allpairs", "ABC+R", "lgb"))  # task 16, amendment 3
 frame, rung, model = TASKS[int(sys.argv[1])]; LABEL = sys.argv[2] if len(sys.argv) > 2 else "z2"; assert LABEL in ("z2", "fc50i", "fc50ii", "fc125_centred"); print("task", frame, rung, model, "label", LABEL, flush=True)
 F = np.load(f"{B}/out/features.npz", allow_pickle=True); NT, NG = F["OK"].shape
 OK = F["OK"]; Zf = np.nan_to_num(F["Z"]); FA = F["FA"]
