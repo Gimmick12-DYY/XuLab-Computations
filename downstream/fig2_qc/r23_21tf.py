@@ -135,7 +135,8 @@ def occupancy(c, a, b):
 
 
 rows, nrep = [], []
-for b, t in enumerate(TF21):
+REUSE = (O13 / "r23_rows.tsv").exists() and (O13 / "r23_n.tsv").exists()
+for b, t in enumerate([] if REUSE else TF21):
     P = PK[t].sort_values("sig", ascending=False).drop_duplicates(["chrom", "summit"]).reset_index(drop=True)
     of = bed(pd.concat([PK[u][["chrom", "start", "end"]] for u in TF21 if u != t]), "r23_oth.bed")
     uniq = ~near(P.chrom.values, P.start.values, P.end.values, of, 250)
@@ -148,16 +149,21 @@ for b, t in enumerate(TF21):
                      nonHOT=int((~hot).sum()), used=len(k), domain=t in DOM))
 z = np.load(SD / "tornado17_A.npz", allow_pickle=True)
 ctl = pd.DataFrame({"block": len(TF21), "chrom": z["chrom"][z["block"] == 6], "summit": z["summit"][z["block"] == 6].astype(np.int64)})
-R = pd.concat(rows + [ctl], ignore_index=True); R.to_csv(O13 / "r23_rows.tsv", sep="\t", index=False)
-NR = pd.DataFrame(nrep); NR.to_csv(O13 / "r23_n.tsv", sep="\t", index=False); say(NR.to_string(index=False))
+if REUSE:
+    R = pd.read_csv(O13 / "r23_rows.tsv", sep="\t"); NR = pd.read_csv(O13 / "r23_n.tsv", sep="\t"); say("reusing r23_rows.tsv from the first run")
+else:
+    R = pd.concat(rows + [ctl], ignore_index=True); R.to_csv(O13 / "r23_rows.tsv", sep="\t", index=False)
+    NR = pd.DataFrame(nrep); NR.to_csv(O13 / "r23_n.tsv", sep="\t", index=False)
+say(NR.to_string(index=False))
 
 # ---------------- 3. scoring ----------------
 FIVE = {t: dict(np.load(INP / "five" / f"{t}.npz")) for t in TF79}
 TOT = {t: sum(len(v) for v in FIVE[t].values()) for t in TF79}
 c, s, blk = R.chrom.values, R.summit.values.astype(np.int64), R.block.values.astype(int); K = len(TF21)
 C = {t: hist(FIVE[t], c, s) for t in TF79}; tot, tt = sum(C.values()), sum(TOT.values())
-dmin = min(TOT[t] for t in TF21); say(f"depth-matched to {dmin:,} reads ({min(TF21, key=lambda t: TOT[t])})")
-idx = [np.flatnonzero(blk == b) for b in range(K)]
+say("reads per TF " + str({t: TOT[t] for t in TF21}))
+dmin = min(TOT[t] for t in SHARP); say(f"depth-matched to {dmin:,} reads ({min(SHARP, key=lambda t: TOT[t])}, shallowest sharp TF; domain marks thinned to the same or kept if shallower)")
+idx = [np.flatnonzero(blk == b) for b in range(K + 1)]
 ok_blocks = [b for b in range(K) if len(idx[b]) >= 20]
 say("blocks with < 20 sites (left out of p and own-first): " + str([TF21[b] for b in range(K) if b not in ok_blocks]))
 
@@ -191,7 +197,7 @@ def run(Num, Pool, seed):
         return np.log2((A + .5) / (B + .5)) - np.log2((Cc + .5) / (D + .5))
     S0 = score(idx); first = np.zeros(K); r_ = np.random.default_rng(2323 + seed)
     for _ in range(1000):
-        S = score([r_.choice(ix, len(ix), replace=True) if len(ix) else ix for ix in idx]); Sb = S[np.ix_(ok_blocks, ok_blocks)]
+        S = score([r_.choice(ix, len(ix), replace=True) if len(ix) else ix for ix in idx[:K]]); Sb = S[np.ix_(ok_blocks, ok_blocks)]
         first[ok_blocks] += (np.argmax(Sb, 1) == np.arange(len(ok_blocks)))
     return S0, first / 1000
 
@@ -208,7 +214,7 @@ for nm, seeds in (("unmatched", [None]), ("depth", [1, 2, 3])):
     p_all, p_noc, p_sh, p_shn = perm_p(M), perm_p(M[np.ix_(nc_, nc_)]), perm_p(M[np.ix_(sh_, sh_)]), perm_p(M[np.ix_(shn, shn)])
     rk = {TF21[b]: int(1 + (S0[b, :K] > S0[b, b]).sum()) for b in ok_blocks}
     col = {TF21[b]: int(1 + (S0[:, b] > S0[b, b]).sum()) for b in ok_blocks}
-    T = pd.DataFrame({"TF": TF21, "cell": [CH_.loc[t, "cell"] for t in TF21], "n_sites": [len(i) for i in idx], "domain": [t in DOM for t in TF21],
+    T = pd.DataFrame({"TF": TF21, "cell": [CH_.loc[t, "cell"] for t in TF21], "n_sites": [len(idx[b]) for b in range(K)], "domain": [t in DOM for t in TF21],
                       "own_score": [S0[b, b] for b in range(K)], "own_rank_across_blocks": [rk.get(t) for t in TF21],
                       "own_rank_among_21_at_own_block": [col.get(t) for t in TF21], "own_first": f, "reads": [TOT[t] for t in TF21]})
     T.to_csv(O13 / f"r23_per_tf_{nm}.tsv", sep="\t", index=False, float_format="%.4f")
@@ -224,7 +230,7 @@ for j, u in enumerate(TF21):
 pd.DataFrame(PRES, [f"{t} sites" for t in TF21] + ["ATAC control"], [f"ChIP {t}" for t in TF21]).to_csv(O13 / "r23_chip_presence.tsv", sep="\t", float_format="%.3f")
 
 # ---------------- 4. renders ----------------
-S0 = res["depth"][0]; lab = [f"{t}{' *' if t in DOM else ''} ({CH_.loc[t, 'cell']}, n={len(idx[b])})" for b, t in enumerate(TF21)] + ["ATAC control"]
+S0 = res["depth"][0]; lab = [f"{t}{' *' if t in DOM else ''} ({CH_.loc[t, 'cell']}, n={len(idx[b])})" for b, t in enumerate(TF21)] + [f"ATAC control (n={len(idx[K])})"]
 fig, ax = plt.subplots(1, 2, figsize=(22, 10))
 im = ax[0].imshow(PRES, cmap="Greys", vmin=0, vmax=1, aspect="auto"); ax[0].set_title("bulk ChIP peak presence (fraction of sites within +-250 bp)", fontsize=9)
 ax[0].set_xticks(range(K)); ax[0].set_xticklabels(TF21, rotation=90, fontsize=7); ax[0].set_yticks(range(K + 1)); ax[0].set_yticklabels(lab, fontsize=7); plt.colorbar(im, ax=ax[0], shrink=.5)

@@ -39,3 +39,8 @@ One set per TF:
 - Renders: `fig2_tornado_r23_21tf(_agg)`, `fig2_r23_motifdev`.
 - Tables: `r23_*.tsv`, `r23_log.txt`.
 - Script: `r23_21tf.py`.
+
+## Change after first run (job 12814324 failed at the score table, a block-indexing bug)
+- The ATAC control column is now scored alongside the 21 blocks.
+- Depth matching uses the shallowest *sharp* TF. SETDB1 (a domain mark) has only 63,664 reads, and thinning everyone to that depth would discard most of the data.
+- The unique-site rows from the first run are reused (`r23_rows.tsv`).
