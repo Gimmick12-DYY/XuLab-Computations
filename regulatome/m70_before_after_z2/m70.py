@@ -45,7 +45,7 @@ for i in WL:
                 "linked up (z >= 2)": int(UP[i, lks].sum()), "linked down (z <= -2)": int(DN[i, lks].sum()), "linked share |z| >= 2 %": sl,
                 "random draw 0 up": int(UP[i, d0].sum()), "random draw 0 down": int(DN[i, d0].sum()), "random draw 0 share %": 100 * (UP[i, d0] | DN[i, d0]).mean(),
                 "random share median %": np.median(sh), "random 2.5 %": np.percentile(sh, 2.5), "random 97.5 %": np.percentile(sh, 97.5), "random min %": sh.min(), "random max %": sh.max(),
-                "linked / random median": sl / np.median(sh) if np.median(sh) else np.nan, "empirical p (random >= linked)": (1 + (sh >= sl).sum()) / (1 + ND), "Stage 1 precision at |z| >= 2 % (all links)": prec[i]})
+                "linked / random median": sl / np.median(sh) if np.median(sh) else np.nan, "empirical p (random >= linked)": np.nan if sub else (1 + (sh >= sl).sum()) / (1 + ND), "Stage 1 precision at |z| >= 2 % (all links)": prec[i]})
 RES = pd.DataFrame(RES)
 def style(mode):
     rp.use(); sl = mode == "slide"
@@ -71,13 +71,13 @@ def fig_tf(t, mode):
     vals = [(100 * UP[i, lks].mean(), 100 * DN[i, lks].mean()), (100 * UP[i, d0].mean(), 100 * DN[i, d0].mean())]
     for x, (u, d) in enumerate(vals):
         a2.bar(x, d, 0.6, color=DNC, zorder=2); a2.bar(x, u, 0.6, bottom=d, color=UPC, zorder=2)
-    a2.errorbar(1, sum(vals[1]), yerr=[[max(0, sum(vals[1]) - sh.min())], [max(0, sh.max() - sum(vals[1]))]], color=INK, lw=0.9 if sl else 0.5, capsize=5 if sl else 2.5, zorder=3)
+    if not sub: a2.errorbar(1, sum(vals[1]), yerr=[[max(0, sum(vals[1]) - sh.min())], [max(0, sh.max() - sum(vals[1]))]], color=INK, lw=0.9 if sl else 0.5, capsize=5 if sl else 2.5, zorder=3)
     top = max(sum(vals[0]), sh.max()) * 1.22 + 0.5
     for x, v in enumerate(vals): a2.text(x, (sh.max() if x == 1 else sum(v)) + top * 0.03, f"{sum(v):.1f}%", ha="center", va="bottom", fontsize=12 if sl else 6)
     a2.set_xticks([0, 1]); a2.set_xticklabels(["Linked", "Random"]); a2.set_xlim(-0.6, 1.6); a2.set_ylim(0, top); a2.set_ylabel("Genes with |z| ≥ 2 (%)")
     a2.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=UPC), plt.Rectangle((0, 0), 1, 1, color=DNC)], labels=["up", "down"], loc="upper right", bbox_to_anchor=(1.05, 1.02), handlelength=0.9, borderaxespad=0)
     note = f"{t} knockdown. Red: z ≥ 2; blue: z ≤ −2; grey: |z| < 2. Random genes matched by control-expression decile (draw 0 of 1,000); error bar: range of the 1,000 draws."
-    if sub: note += f" {t} has {nlk:,} linked genes, more than its {len(lks):,} unlinked genes; the linked list was subsampled to {len(lks):,}."
+    if sub: note += f" {t} has {nlk:,} linked genes, more than its {len(lks):,} unlinked genes; the linked list was subsampled to {len(lks):,} and the random set is every unlinked gene (no error bar)."
     fig.text(0.07, 0.025, note, fontsize=11 if sl else 5.5, color="#4D4D4D", wrap=True, va="bottom")
     return fig
 for t in EX:
@@ -89,7 +89,7 @@ with PdfPages(f"{PL}/before_after_z2_all_TFs.pdf") as pp:
     for t in sorted(SETS): f = fig_tf(t, "slide"); pp.savefig(f); plt.close(f)
 # pooled paired dot plot
 nab = int((RES["linked share |z| >= 2 %"] > RES["random share median %"]).sum()); nbe = int((RES["linked share |z| >= 2 %"] < RES["random share median %"]).sum()); mdd = float(np.median(RES["linked share |z| >= 2 %"] - RES["random share median %"]))
-nsig = int((RES["empirical p (random >= linked)"] < 0.05).sum())
+nsig = int((RES["empirical p (random >= linked)"] < 0.05).sum()); nsub = int(RES["linked list subsampled"].sum())
 for mode in ("slide", "paper"):
     sl = style(mode); fig, ax = plt.subplots(figsize=(7.5, 6.6) if sl else (3.0, 3.2)); fig.subplots_adjust(left=0.16, right=0.96, top=0.95, bottom=0.2 if sl else 0.22)
     for _, r in RES.iterrows():
@@ -104,7 +104,7 @@ for mode in ("slide", "paper"):
 NOTES = ["Benchmark |z| >= 2 (m23 z, top-25 % cells). Up: z >= 2; down: z <= -2. Expression: m50 unit means, log2(CP10k + 1); knockdown = TF's top-25 % sgRNA cells, control = lane-matched non-targeting cells.",
          "Random: genes not linked to the TF, matched per control-expression decile, without replacement, borrowing from the nearest deciles when one runs short; 1,000 draws, numpy default_rng(20261211 + TF index); draw 0 plotted.",
          "Linked list subsampled to the number of unlinked genes when the TF has more links than unlinked genes (column 'linked list subsampled').",
-         f"Empirical p = (1 + draws with share >= linked) / 1,001. Pooled: linked higher {nab}, lower {nbe}, median difference {mdd:+.3f} points; TFs with p < 0.05: {nsig} of 56. Median-precision TF: {MEDTF}."]
+         f"Empirical p = (1 + draws with share >= linked) / 1,001. Pooled: linked higher {nab}, lower {nbe}, median difference {mdd:+.3f} points; TFs with p < 0.05: {nsig} of {56 - nsub} testable ({nsub} subsampled TFs use every unlinked gene as the random set, so draws do not vary and p is not given). Median-precision TF: {MEDTF}."]
 with pd.ExcelWriter(f"{O}/before_after_z2_counts.xlsx") as w:
     RES.to_excel(w, sheet_name="per_TF", index=False); pd.DataFrame({"note": NOTES}).to_excel(w, sheet_name="notes", index=False)
 pd.set_option("display.width", 320); pd.set_option("display.max_columns", 30); print(RES.round(3).to_string(index=False)); print("\n".join(NOTES)); print("done", flush=True)
