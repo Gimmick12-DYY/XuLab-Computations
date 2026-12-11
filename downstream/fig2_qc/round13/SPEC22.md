@@ -47,3 +47,15 @@ Jobs 12808635/12808636 were cancelled. `r22a_callpeaks.py` stays in git as unuse
 - Sparsity table: reads per site within +-250 bp (mean, median, zero fraction, block total) per our TF x block, unmatched and depth-matched.
 - Render: `fig2_tornado_r22_matched_{idr6,both5}_agg`, depth+sites matched (seed 1) next to ChIP/input.
 - Script: `r22c_matched.py`, run after 22b.
+
+## 22d: MAZ distal vs promoter motif sites (user, 2026-12-11 16:23: "MAZ ... has too many binding on the promoters")
+- MAZ FIMO (1e-5) sites in HEK293T ATAC union peaks, split into three classes:
+  - `distal_nonCGI`: > 2 kb from a TSS and not CpG-island-like (GC > 0.5 and CpG o/e > 0.6 within +-250 bp);
+  - `promoter`: <= 2 kb from a TSS;
+  - `all`.
+- Motif deviation, using the round 21 method with dedup reads:
+  - backgrounds `gc_atac` and `gc_cpg_atac`, drawn from the same location class;
+  - outputs: MAZ pseudobulk z and rank among 79 TFs, top 5, and per-cell mean z with 95% CI for our 6 TFs.
+- Motif-anchored tornado: the round 21 rows with the MAZ block replaced by the top 1,000 unique-motif sites of each class.
+  - Report MAZ own-block rank, own-first rate (1,000 resamples), 5x5 p, and MAZ reads per site.
+- Script `r22d_maz.py`, runs after round 21.
