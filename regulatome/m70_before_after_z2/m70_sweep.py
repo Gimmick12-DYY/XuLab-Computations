@@ -55,7 +55,7 @@ def repeat(pairs, f):
 F = np.load(f"{R}/m64_stage2_ml/out/features.npz", allow_pickle=True); assert list(F["tfs"].astype(str)) == TFS
 TS_ = F["tf_set"].astype(str); DV = np.flatnonzero(TS_ == "development"); HO = np.flatnonzero(TS_ == "heldout"); assert len(DV) == 43 and len(HO) == 20
 def s1(Lm, T, rows):
-    O_ = OK[rows]; Lm = Lm & O_; T = T[rows] & O_; nl, nt, ib, npair = int(Lm.sum()), int(T.sum()), int((Lm & T).sum()), int(O_.sum())
+    O_ = OK[rows]; Lm = Lm[rows] & O_; T = T[rows] & O_; nl, nt, ib, npair = int(Lm.sum()), int(T.sum()), int((Lm & T).sum()), int(O_.sum())
     pr = 100 * ib / max(nl, 1); br = 100 * nt / npair
     return {"in both": ib, "precision %": pr, "recall %": 100 * ib / max(nt, 1), "base rate %": br, "share linked %": 100 * nl / npair, "precision / base rate": pr / br if br else np.nan}
 SUM = []
