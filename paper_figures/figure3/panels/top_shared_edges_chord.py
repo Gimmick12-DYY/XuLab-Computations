@@ -1,10 +1,13 @@
-"""Figure 3f: chord diagram of the 10 most widely shared module edges (> 25 kb, one per locus: edges whose first region lies
-within 200 kb of an already picked edge are skipped) and the TFs that have each exact edge in one of their higher-order
-coordinated binding modules. Left: TFs (shade = how many of the 10 edges the TF has); right: the edges (label = ends,
-promoter gene if a TSS lies within +-1 kb, length, number of TFs, and whether the edge is on a Peakachu 0.7 loop).
+"""Figure 3f: chord diagram of the 10 most widely shared promoter-enhancer MCC edges and the TFs that have each exact edge in one of
+their Multi-region Coordinated Clusters. Edges (> 25 kb) are ranked by number of TFs, then length; one per locus (an edge whose
+promoter lies within 200 kb of an already picked edge is skipped). Since 2026-12-11 only promoter-distal edges whose distal end overlaps
+an ENCODE SCREEN V4 enhancer-like cCRE (pELS or dELS, distal region +-1 kb) are drawn (user request: keep gene promoters, keep distal
+ends only if ENCODE calls them enhancers); promoter-promoter and distal-distal edges are left out. Left: TFs (shade = how many of the
+edges the TF has); right: the edges (label = promoter gene, the cCRE accession and class, length, number of TFs, and whether the edge
+is on a Peakachu 0.7 loop).
 
-Inputs (source_data/): f_top_shared_module_edges.tsv (all module edges shared by >= 2 TFs, from edge_overlap.py),
-  f_gene_symbols.tsv (GENCODE gene id -> symbol)
+Inputs (source_data/): f_promoter_edges_ccre.tsv (prepare_source_data.derive_promoter_edges_ccre: every promoter edge with its
+  cCRE / ChromHMM annotation and kept yes/no), f_top_shared_module_edges.tsv (all MCC edges shared by >= 2 TFs, from edge_overlap.py)
 Output: top_shared_edges_chord.{pdf,svg,png}; drawn on a 16 x 13 in canvas (large original; scale it down when placing).
 """
 import math
@@ -29,28 +32,25 @@ def main(src, out):
     import matplotlib.pyplot as plt
     from matplotlib.patches import PathPatch, Wedge
     from matplotlib.path import Path as MP
-    sym = pd.read_csv(src / "f_gene_symbols.tsv", sep="\t").set_index("gene_id").symbol.to_dict()
-    d = pd.read_csv(src / "f_top_shared_module_edges.tsv", sep="\t")
+    d = pd.read_csv(src / "f_promoter_edges_ccre.tsv", sep="\t")
+    d = d[d.kept == "yes"].copy()
     d["tfl"] = d.tfs.str.split(",")
     d["n"] = d.tfl.str.len()
-    d = d[d.distance_kb > 25].sort_values(["n", "distance_kb"], ascending=[False, False])
+    d = d.sort_values(["n", "distance_kb"], ascending=[False, False])
     pick, seen = [], []
     for r in d.itertuples():
-        c, p = r.region1.split(":")[0], int(r.region1.split(":")[1].split("-")[0])
+        c, p = r.promoter_region.split(":")[0], int(r.promoter_region.split(":")[1].split("-")[0])
         if any(c == c2 and abs(p - p2) < 200_000 for c2, p2 in seen):
             continue
         seen.append((c, p))
         pick.append(r)
         if len(pick) == 10:
             break
-    pd.DataFrame([dict(region1=r.region1, region2=r.region2, distance_kb=r.distance_kb, n_tfs=r.n, tfs=r.tfs,
-                       on_loop_0_7=getattr(r, "_6")) for r in pick]).to_csv(Path(out) / "top_shared_edges_chord_edges.tsv", sep="\t", index=False)
-
-    def lab(reg, g):
-        if isinstance(g, str) and g:
-            return "/".join(sym.get(x, x) for x in g.split(",")) + " prom."
-        c, se = reg.split(":")
-        return f"distal {c}:{int(se.split('-')[0]) / 1e6:.2f} Mb"
+    if len(pick) < 10:
+        print(f"chord: only {len(pick)} promoter-ELS edges pass (one per locus); drawing {len(pick)}")
+    pd.DataFrame([dict(promoter_region=r.promoter_region, promoter_genes=r.promoter_genes, distal_region=r.distal_region, ccre=r.label_ccre,
+                       chromhmm_enh_1kb=r.chromhmm_enh_1kb, distance_kb=r.distance_kb, n_tfs=r.n, tfs=r.tfs, on_loop_0_7=r.on_loop_0_7)
+                  for r in pick]).to_csv(Path(out) / "top_shared_edges_chord_edges.tsv", sep="\t", index=False)
 
     def ribbon(ax, a1, a2, b1, b2, col, alpha, r=0.94):
         v = [pol(a1, r), pol((a1 + a2) / 2, r), pol(a2, r), (0, 0), pol(b2, r), pol((b1 + b2) / 2, r), pol(b1, r), (0, 0), pol(a1, r)]
@@ -86,8 +86,8 @@ def main(src, out):
         x, y = pol((s + e) / 2, 1.06)
         y = min(y, ylast - 0.15)
         ylast = y
-        ax.text(x, y, f"{lab(r.region1, r.region1_promoter_gene_ids)} ↔ {lab(r.region2, r.region2_promoter_gene_ids)}\n"
-                      f"{r.distance_kb:g} kb · {r.n} TFs" + (" · on a 0.7 loop" if getattr(r, "_6") else ""), ha="left", va="center", fontsize=11)
+        ax.text(x, y, f"{r.promoter_genes} prom. ↔ {r.label_ccre}\n"
+                      f"{r.distance_kb:g} kb · {r.n} TFs" + (" · on a 0.7 loop" if r.on_loop_0_7 else ""), ha="left", va="center", fontsize=11)
     for t in tfb:
         s, e, _ = tp[t]
         ax.add_patch(Wedge((0, 0), 1.0, math.degrees(s), math.degrees(e), width=0.05, color=plt.get_cmap("Greys")(0.25 + 0.75 * cnt[t] / len(pick))))

@@ -244,8 +244,59 @@ def derive_null_percentiles(dst):
     return f"$XULAB/{PERM}/*.npz", "perm_tf_long.py (same-chromosome shuffles keeping spacing); percentiles here"
 
 
+
+CCRE = "data/encode_ccre/GRCh38-cCREs.V4.bed"   # ENCODE SCREEN registry V4 (downloads.wenglab.org/Registry-V4/GRCh38-cCREs.bed, 2026-12-11)
+
+
+def derive_promoter_edges_ccre(dst):
+    """Promoter edges of f_top_shared_module_edges.tsv (> 25 kb; one end a gene promoter, i.e. promoter gene ids present) with the
+    distal end annotated: ENCODE SCREEN V4 cCREs overlapping the distal region +-1 kb (IDs and classes; enhancer-like = pELS or dELS)
+    and the HEK293T 18-state ChromHMM state at its midpoint plus any Enh* state within +-1 kb (cross-check). Promoter-promoter edges are
+    listed with kept = no (no distal end); distal-distal edges are not listed. kept = yes when the distal end overlaps an ELS cCRE;
+    label cCRE = the ELS cCRE nearest the distal midpoint."""
+    d = pd.read_csv(OUT / "f_top_shared_module_edges.tsv", sep="\t")
+    d = d[d.distance_kb > 25].copy()
+    d["n_tfs"] = d.tfs.str.split(",").str.len()
+    sym = pd.read_csv(OUT / "f_gene_symbols.tsv", sep="\t").set_index("gene_id").symbol.to_dict()
+    iv = lambda r: (r.split(":")[0], *map(int, r.split(":")[1].split("-")))
+    C = pd.read_csv(X / CCRE, sep="\t", header=None, usecols=[0, 1, 2, 4, 5], names=["c", "s", "e", "id", "cls"])
+    CC = {c: g.sort_values("s").reset_index(drop=True) for c, g in C.groupby("c")}
+    H = pd.read_csv(OUT / "hek293t_chromhmm18.bed.gz", sep="\t", header=None, usecols=[0, 1, 2, 3], names=["c", "s", "e", "st"])
+    HH = {c: g.sort_values("s").reset_index(drop=True) for c, g in H.groupby("c")}
+    rows = []
+    for r in d.itertuples():
+        g1 = r.region1_promoter_gene_ids if isinstance(r.region1_promoter_gene_ids, str) and r.region1_promoter_gene_ids else ""
+        g2 = r.region2_promoter_gene_ids if isinstance(r.region2_promoter_gene_ids, str) and r.region2_promoter_gene_ids else ""
+        if not g1 and not g2:
+            continue
+        genes = lambda g: "/".join(sym.get(x, x) for x in g.split(","))
+        base = dict(region1=r.region1, region2=r.region2, distance_kb=r.distance_kb, n_tfs=r.n_tfs, tfs=r.tfs, on_loop_0_7=getattr(r, "_6"))
+        if g1 and g2:
+            rows.append(dict(base, type="promoter-promoter", promoter_region=r.region1, promoter_genes=f"{genes(g1)} | {genes(g2)}", distal_region="",
+                             ccre_ids="", ccre_classes="", els="", label_ccre="", chromhmm_mid="", chromhmm_enh_1kb="", kept="no"))
+            continue
+        pr, pg, dr = (r.region1, g1, r.region2) if g1 else (r.region2, g2, r.region1)
+        c, s, e = iv(dr); m = (s + e) // 2
+        Q = CC.get(c, C.iloc[:0]); q = Q[(Q.s < e + 1000) & (Q.e > s - 1000)]
+        els = q[q.cls.isin(["pELS", "dELS"])]
+        lab = ""
+        if len(els):
+            k = ((els.s + els.e) // 2 - m).abs().idxmin(); lab = f"{els.id[k]} ({els.cls[k]})"
+        Z = HH.get(c, H.iloc[:0]); z = Z[(Z.s < e + 1000) & (Z.e > s - 1000)]; zm = Z[(Z.s <= m) & (Z.e > m)]
+        rows.append(dict(base, type="promoter-distal", promoter_region=pr, promoter_genes=genes(pg), distal_region=dr,
+                         ccre_ids=";".join(q.id), ccre_classes=";".join(q.cls), els="yes" if len(els) else "no", label_ccre=lab,
+                         chromhmm_mid=zm.st.iloc[0] if len(zm) else "none", chromhmm_enh_1kb="yes" if z.st.str.startswith("Enh").any() else "no",
+                         kept="yes" if len(els) else "no"))
+    T = pd.DataFrame(rows).sort_values(["n_tfs", "distance_kb"], ascending=[False, False])
+    T.to_csv(dst, sep="\t", index=False)
+    pdist = T[T.type == "promoter-distal"]
+    print(f"promoter edges: {len(T)} ({len(pdist)} promoter-distal, {int((T.type == 'promoter-promoter').sum())} promoter-promoter); "
+          f"ELS distal ends {int((pdist.els == 'yes').sum())}; ChromHMM Enh within 1 kb {int((pdist.chromhmm_enh_1kb == 'yes').sum())}; "
+          f"both {int(((pdist.els == 'yes') & (pdist.chromhmm_enh_1kb == 'yes')).sum())}")
+    return f"$XULAB/{CCRE}; f_top_shared_module_edges.tsv; hek293t_chromhmm18.bed.gz", "derive_promoter_edges_ccre() in this script"
+
 DERIVED = {"rbbp4_shuffle_null.npz": derive_rbbp4_null, "s_shuffle_null_percentiles.tsv": derive_null_percentiles, "d_module_edge_null.npz": derive_module_edge_null, "f_gene_symbols.tsv": derive_gene_symbols, "tf_panel.tsv": derive_tf_panel,
-           "go_term_themes.tsv": derive_go_themes, "hic_loci.json": derive_hic_loci}
+           "go_term_themes.tsv": derive_go_themes, "hic_loci.json": derive_hic_loci, "f_promoter_edges_ccre.tsv": derive_promoter_edges_ccre}
 
 
 def sha256(p):
