@@ -181,6 +181,17 @@ def evaluate(name, R, blocks, own_rows):
     Num = np.stack([C[t] for t in TFS]); Pool = np.stack([(tot - C[t]) * TOT[t] / (tt - TOT[t]) for t in TFS])
     nc, nf, pc, pf = Num[:, :, CTR].sum(2), Num[:, :, FL].sum(2), Pool[:, :, CTR].sum(2), Pool[:, :, FL].sum(2)
     idx = [np.flatnonzero(blk == b) for b in range(k)]
+    R.to_csv(O13 / f"r22_rows_{name}.tsv", sep="\t", index=False)
+    W = slice(35, 45)  # +-250 bp in 50 bp bins
+    sp_ = []
+    for i, t in enumerate(TFS):
+        for b in range(k + 1):
+            x = Num[i][blk == b][:, W].sum(1)
+            sp_.append(dict(rows=name, our_TF=t, block=(blocks + ["ATAC control"])[b], n=len(x), mean=x.mean() if len(x) else np.nan,
+                            median=np.median(x) if len(x) else np.nan, zero_frac=(x == 0).mean() if len(x) else np.nan, block_total=int(x.sum())))
+    SP = pd.DataFrame(sp_); SP.to_csv(O13 / f"r22_sparsity_{name}.tsv", sep="\t", index=False, float_format="%.3f")
+    say(f"[{name}] reads per site within +-250 bp (mean; rows = our TF, cols = block)\n" + SP.pivot(index="our_TF", columns="block", values="mean").loc[TFS, blocks + ["ATAC control"]].round(3).to_string()
+        + "\nfraction of sites with 0 reads\n" + SP.pivot(index="our_TF", columns="block", values="zero_frac").loc[TFS, blocks + ["ATAC control"]].round(3).to_string())
 
     def score(sel):
         return np.array([[np.log2((nc[i, x].sum() + .5) / (nf[i, x].sum() + .5)) - np.log2((pc[i, x].sum() + .5) / (pf[i, x].sum() + .5)) for x in sel] for i in own_rows])
