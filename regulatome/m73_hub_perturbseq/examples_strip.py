@@ -21,7 +21,7 @@ for ax, h in zip(axs, hubs):
         ax.scatter(l[ok & ~on & sig], y + jy[ok & ~on & sig], s=9, facecolor="none", edgecolor="#666666", lw=.6, zorder=1)
         ax.scatter(l[on], y + jy[on], s=26, color=OBS, edgecolor=INK, lw=np.where(sig[on], 1.2, 0.2), zorder=3)
         lab = np.flatnonzero(on & (sig | (np.abs(l) >= .3)))
-        if len(lab) > 4: lab = []; ax.annotate("all hub TFs *", (np.nanmax(l[on]), y), xytext=(6, 0), textcoords="offset points", fontsize=6.5, va="center")
+        if on.sum() > 4 and (on & sig).sum() == on.sum(): lab = []; ax.annotate("all hub TFs *", (np.nanmax(l[on]), y), xytext=(6, 0), textcoords="offset points", fontsize=6.5, va="center")
         for i in lab: ax.annotate(TFS[i] + ("*" if sig[i] else ""), (l[i], y + jy[i]), xytext=(3, 3), textcoords="offset points", fontsize=6.5, color=INK)
         ax.text(1.005, y, f"{int((on & sig).sum())}/{int(on.sum())} hub TFs", transform=ax.get_yaxis_transform(), fontsize=6.5, va="center", color="#555555")
     ax.set_yticks(range(len(L))); ax.set_yticklabels([g for g, _ in L], fontsize=8); ax.set_ylim(len(L) - .5, -.5); ax.axvline(0, color=INK, lw=.5)
