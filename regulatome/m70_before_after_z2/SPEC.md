@@ -14,3 +14,18 @@ Figures (palette option C: up #C8553D, down #3B6FB6, grey #9A9A9A; Arial / Liber
 - Pooled: paired dot plot, share |z| >= 2 linked vs matched random (median of 1,000), one line per TF; note with TFs above / below and the median difference.
 
 Outputs: plots/before_after_z2_<TF>_{slide,paper}.{png,pdf,svg}, plots/before_after_z2_all_TFs.pdf, plots/linked_vs_random_share_z2_{slide,paper}.{png,pdf,svg}, out/before_after_z2_counts.xlsx.
+
+## Amendment 1 (2026-12-11): target-rule cutoff sweep
+
+Question (user, 12-11): does a harsher definition of a target gene make linked genes beat matched random genes? Report only; nothing is chosen, the benchmark stays |z| >= 2, nothing earlier is replaced.
+
+Target rules: |z| >= 2, 2.5, 3, 4, 5; top 100 and top 300 genes per TF by |z| (testable genes, ties by gene order).
+
+Per rule:
+1. Total targets, median per TF, TFs with >= 50 targets; real / chance (same rule on the 10 control-cell z draws, m67 noise_z z_full; for top-N rules the count is fixed, so real / chance is 1 by construction and not informative); split-half repeat ratio (repeat / expected if independent; knockdown halves from m66 halves.npz, control halves from noise_z z_halves; m67_z.py method).
+2. Stage 1 (183,470 links): in both, precision, recall, base rate, share linked, precision / base rate; all 63 TFs, development 43, held-out 20 (m64 tf_set).
+3. Linked vs random genes, m70 design (equal n, 1,000 draws). Scheme a: control-expression decile, the m70 draws exactly (same seed and order, so |z| >= 2 reproduces m70). Scheme b: control-expression decile x the gene's number of other panel TFs that link it (bins 0, 1-2, 3-5, 6-10, 11-20, > 20), borrowing from the nearest stratum (|decile step| + |bin step|), default_rng(20262211 + TF index). Per TF: linked share, random median, min, max, p (NA for subsampled TFs). Per rule: TFs linked higher / lower than the random median, testable TFs with p < 0.05, pooled ratio = sum of linked targets / sum of random-median targets.
+4. m69 B2 margin-kept swap (curveball): observed in-both / null mean and one-sided p, 1,000 samples; all Stage 1 links (burn 20,000, thin 300) and own-promoter links (burn 10,000, thin 200). One chain per link set; every rule read from the same samples. Seed 20261211.
+5. Points 2 and 4 for bulk ChIP links of the 7 TFs (m69 E: rule_abc + 10 kb window on the held peak files; chain burn 5,000, thin 100), with our links for the same 7 TFs alongside.
+
+Outputs: out/cutoff_sweep.xlsx; sheets Cutoff_sweep and Cutoff_sweep_per_TF added to out/before_after_z2_counts.xlsx (per_TF and notes kept); plots/linked_vs_random_by_z_cutoff_{slide,paper}.{png,pdf,svg}.
