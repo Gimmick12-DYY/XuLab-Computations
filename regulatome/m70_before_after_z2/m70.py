@@ -71,7 +71,7 @@ def fig_tf(t, mode):
     vals = [(100 * UP[i, lks].mean(), 100 * DN[i, lks].mean()), (100 * UP[i, d0].mean(), 100 * DN[i, d0].mean())]
     for x, (u, d) in enumerate(vals):
         a2.bar(x, d, 0.6, color=DNC, zorder=2); a2.bar(x, u, 0.6, bottom=d, color=UPC, zorder=2)
-    a2.errorbar(1, sum(vals[1]), yerr=[[sum(vals[1]) - sh.min()], [sh.max() - sum(vals[1])]], color=INK, lw=0.9 if sl else 0.5, capsize=5 if sl else 2.5, zorder=3)
+    a2.errorbar(1, sum(vals[1]), yerr=[[max(0, sum(vals[1]) - sh.min())], [max(0, sh.max() - sum(vals[1]))]], color=INK, lw=0.9 if sl else 0.5, capsize=5 if sl else 2.5, zorder=3)
     top = max(sum(vals[0]), sh.max()) * 1.22 + 0.5
     for x, v in enumerate(vals): a2.text(x, (sh.max() if x == 1 else sum(v)) + top * 0.03, f"{sum(v):.1f}%", ha="center", va="bottom", fontsize=12 if sl else 6)
     a2.set_xticks([0, 1]); a2.set_xticklabels(["Linked", "Random"]); a2.set_xlim(-0.6, 1.6); a2.set_ylim(0, top); a2.set_ylabel("Genes with |z| ≥ 2 (%)")
