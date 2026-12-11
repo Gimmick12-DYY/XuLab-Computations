@@ -1,0 +1,70 @@
+from PIL import Image, ImageDraw, ImageFont
+import sys
+D = sys.argv[1]
+OF = "Own-first = share of 1,000 resamples in which our TF scores highest at its own block."
+P = [
+ ("fig2_tornado_r17A_input", "1. Current ChIP-defined tornado (R17A): sites unique to one ChIP, distal; bulk ChIP/input (grey) and our TF / 78-TF pool (red-blue), per row",
+  "Own-first: CTCF 99.5%, ZNF777 93%, ZNF282 81%, ZIC2 21%, ZBTB7A 2%, MAZ 1%. Diagonal p 0.013; without CTCF 0.067. Only CTCF shows a visible peak."),
+ ("fig2_tornado_r17A_input_agg", "2. Same R17A sites, aggregated (rows averaged into up to 50 groups per block)",
+  "Same rates as page 1. Only the CTCF block shows our signal centred on its own ChIP; other blocks are noisy, with no own-block enrichment."),
+ ("fig2_tornado_chipdeseq2", "3. Earlier try (R11): ChIP-differential peaks from DESeq2 on the bulk replicates (padj < 0.05, LFC > 1); bulk ChIP (grey), our raw (red)",
+  "No own-first computed for this set. Summit-group 6x6 p 0.001 (no CTCF 0.008), driven by CTCF; no block lights up its own TF in our data."),
+ ("fig2_tornado_chipdeseq2_imputed", "4. Same R11 rows, our imputed tracks",
+  "Imputed 6x6 p 0.62: no specificity."),
+ ("fig2_tornado_chipdeseq2_q1e5", "5. Earlier try (R13a): stricter ChIP-differential cutoff (padj < 1e-5); bulk ChIP (grey), our raw (red)",
+  "No own-first computed. Every TF in our data is highest in the MAZ (promoter-rich) block."),
+ ("fig2_tornado_chipdeseq2_q1e5_imputed", "6. Same R13a rows, our imputed tracks",
+  "Imputed tracks follow accessibility; every TF is highest in the MAZ block."),
+ ("fig2_tornado_r14A", "7. Earlier try (R14A): distal ChIP-differential sites, our TF minus pool",
+  "Own-first (R15 bootstrap): CTCF 100%, ZNF777 75%, ZBTB7A 43%, ZIC2 38%, ZNF282 15%, MAZ 0%. Diagonal p 0.011; without CTCF 0.067."),
+ ("fig2_tornado_r16_specific", "8. Earlier try (R16): strictly exclusive ChIP-differential sets",
+  "No own-first computed: exclusive sets are tiny (ZBTB7A 10, ZNF777 4 sites)."),
+ ("fig2_tornado_ourdiff_raw", "9. Opposite direction: sites differential in OUR raw data (one TF vs other 5, equal depth), then bulk ChIP at those sites",
+  "At equal depth our data gives only 0-5 differential sites per TF, too few to test."),
+ ("fig2_tornado_ourdiff_raw_fulldepth", "10. Opposite direction, full depth (summit +-250 bp sites): bulk ChIP (grey) at OUR differential sites (red)",
+  "Our differential sites: CTCF 8, MAZ 12, ZBTB7A 5, ZIC2 11, ZNF282 1,000, ZNF777 1,000. Bulk ChIP lights only the 8 CTCF sites; ZNF282/ZNF777 ChIP are flat at their 1,000 sites."),
+ ("fig2_tornado_ourdiff_raw_fulldepth_2kb", "11. Opposite direction, full depth, 2 kb windows",
+  "Our differential windows: CTCF 45, MAZ 322, ZBTB7A 58, ZIC2 159, ZNF282 1,000, ZNF777 734. All six bulk ChIPs light up only the 45 CTCF windows (a shared hotspot); none lights its own block."),
+ ("fig2_tornado_ourdiff_imputed", "12. Opposite direction: 1 kb bins differential in OUR imputed data, bulk ChIP at those bins",
+  "Imputed differential bins: CTCF 90, MAZ 1,000 (of 293k, broad), ZBTB7A 1,000, ZIC2 62, ZNF777 1,000, ZNF282 0. Bulk ChIP is not specific to its own block (MAZ/ZIC2 ChIP highest across blocks)."),
+ ("fig2_r21_motif_tornado", "13. Motif-anchored tornado (R21): top 1,000 motif hits in HEK293T ATAC peaks, centred on the motif; ChIP/input and our TF / pool, per row",
+  "Own-first: CTCF 94%, MAZ 48%, ZNF282 47%, ZBTB7A 20%, ZIC2 12%. Diagonal p 0.033; without CTCF 0.17. Bulk ChIP peaks cleanly on own motif; ours only for CTCF."),
+ ("fig2_r21_motif_tornado_agg", "14. Same R21 motif sites, aggregated",
+  "Same rates as page 13. MAZ/ZBTB7A/ZIC2/ZNF282 dip at the centre of GC-rich motif blocks (the pool piles up there more than each TF)."),
+]
+try:
+    F1 = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial Bold.ttf", 34); F2 = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial.ttf", 28)
+except Exception:
+    F1 = F2 = ImageFont.load_default()
+W = 2600; pages = []; thumbs = []
+
+
+def wrap(dr, text, font, width):
+    out, line = [], ""
+    for w in text.split():
+        t = (line + " " + w).strip()
+        if dr.textlength(t, font=font) > width:
+            out.append(line); line = w
+        else:
+            line = t
+    return out + [line]
+
+
+for f, title, cap in P:
+    im = Image.open(f"{D}/{f}.png").convert("RGB"); sc = (W - 80) / im.width; im = im.resize((W - 80, int(im.height * sc)))
+    tmp = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    tl = wrap(tmp, title, F1, W - 80); cl = wrap(tmp, cap + " " + OF if "Own-first:" in cap else cap, F2, W - 80)
+    H = 40 + 44 * len(tl) + 20 + im.height + 20 + 36 * len(cl) + 40
+    pg = Image.new("RGB", (W, H), "white"); dr = ImageDraw.Draw(pg); y = 40
+    for l in tl:
+        dr.text((40, y), l, fill="black", font=F1); y += 44
+    y += 20; pg.paste(im, (40, y)); y += im.height + 20
+    for l in cl:
+        dr.text((40, y), l, fill="#333333", font=F2); y += 36
+    pages.append(pg); th = pg.copy(); th.thumbnail((640, 900)); thumbs.append(th)
+pages[0].save(f"{D}/fig2_tornado_overview.pdf", save_all=True, append_images=pages[1:], resolution=200)
+cols = 4; rows = (len(thumbs) + cols - 1) // cols; tw, thh = 650, 910
+sheet = Image.new("RGB", (cols * tw, rows * thh), "white")
+for i, t in enumerate(thumbs):
+    sheet.paste(t, ((i % cols) * tw + 5, (i // cols) * thh + 5))
+sheet.save(f"{D}/fig2_tornado_overview_contact.png"); print(len(pages), "pages")
