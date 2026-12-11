@@ -47,8 +47,8 @@ for mode in ("slide", "paper"):
     a.scatter(1 + rng.uniform(-0.15, 0.15, NT), fn, s=34 if sl else 6, color="#8C8C8C", lw=0, zorder=3, alpha=0.9)
     a.axhline(1, ls="--", color=INK, lw=0.9 if sl else 0.5, zorder=0)
     xs = 0 + rng.uniform(-0.15, 0.15, NT)  # unused jitter kept for seed stability
-    for j, i in enumerate(o[:3]): a.annotate(TFS[i], (0, fr[i]), xytext=(-0.42, fr[i] + (j - 1) * 0.004), fontsize=11 if sl else 5, ha="right", va="center", arrowprops=dict(arrowstyle="-", lw=0.6 if sl else 0.3, color="#4D4D4D"))
-    a.set_xticks([0, 1]); a.set_xticklabels(["Knockdown", "Control\ncells"]); a.set_xlim(-0.95, 1.5); a.set_ylabel("Median fold change of all genes, per TF"); a.set_title("Overall shift", loc="left")
+    for j, i in enumerate(o[:3]): a.annotate(TFS[i], (0, fr[i]), xytext=(-0.38, fr[i] + (j - 1) * 0.005), fontsize=11 if sl else 5, ha="right", va="center", arrowprops=dict(arrowstyle="-", lw=0.6 if sl else 0.3, color="#4D4D4D"))
+    a.set_xticks([0, 1]); a.set_xticklabels(["Knockdown", "Control\ncells"]); a.set_xlim(-1.45, 1.5); a.set_ylabel("Median fold change of all genes, per TF"); a.set_title("Overall shift", loc="left")
     lo = min(fr.min(), fall.min()); a.set_ylim(lo - 0.01, max(1.01, fall.max() + 0.005))
     for e in ("png", "pdf", "svg"): f.savefig(f"{PL}/fc_cutoff_raw_vs_centred_with_shift_{mode}.{e}", dpi=200 if sl else 600)
     plt.close(f)
