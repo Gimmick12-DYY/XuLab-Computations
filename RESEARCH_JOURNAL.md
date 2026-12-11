@@ -43,7 +43,7 @@ cluster is the usual cause of "unchanged output."
 
 ### 2026-12-11 — m67 Amendments 6 and 7: per-TF shift and large effects
 - **Amendment 6:** per-TF median fold change of the knockdowns 0.956x (TF range 0.929-0.986) vs control draws 0.995x (0.945-1.036); the neutral line for fold change is the TF's own median, |z| is unaffected. Figure fc_cutoff_raw_vs_centred_with_shift.
-- **Amendment 7:** why no fold change > 2: large effects are confined to low-expression genes; on-target knockdown median 0.51x (all units) / 0.38x (strongest units). Figure fc_large_effects_expressed_genes.
+- **Amendment 7:** why no fold change > 2: large-effect pairs among expressed genes under definitions (a)-(d), by control-expression decile; on-target knockdown median 0.51x (a) / 0.38x (d). Figure fc_large_effects_expressed_genes; numbers in fc_cutoff_distribution.xlsx.
 - **Files:** regulatome/m67_fc_cutoff_distribution/; Figure5/stage1_fc50/.
 
 ### 2026-12-11 — m69 TF-specific response side check (null)
