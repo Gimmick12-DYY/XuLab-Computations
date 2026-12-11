@@ -39,3 +39,9 @@ User, 2026-12-11: "keep working on to retrieve the specific signals".
 Wording: "matched background"; no bias wording in labels.
 Outputs: tables `round13/r20_*`; renders `fig2_r20_{classifier,motifdev,motifdev_percell,dedup}`.
 Script: `downstream/fig2_qc/r20_angles.py`.
+
+## C2 addendum (2026-12-11, user asked for duplicate removal first)
+Part C removes duplicates within a cell only. C2 measures how many additional reads share chr, 5' position and strand with a read from another cell of the same TF.
+It then reruns the C scoring with one read per position across cells, for all 79 TFs, reported separately.
+Same-position reads in different cells can be genuine, especially at strong sites. So this variant is a conservative upper bound on duplicate removal, not a replacement for C.
+Script: `downstream/fig2_qc/r20c_crosscell.py`.
