@@ -22,7 +22,7 @@ def tornado(z, cols, name, title, out):
     style.use()
     blk = z["block"]; names = [str(b) for b in z["block_names"]]; n = len(cols)
     edges = np.r_[0, np.cumsum(z["block_n"])]
-    fig = style.figure_mm(183, 200); L = 0.12; w = (0.99 - L) / n
+    fig = style.figure_mm(183, 200); L = 0.155; w = (0.99 - L) / n
     for j, (X, ttl, cm, xt) in enumerate(cols):
         nz = X[np.isfinite(X) & (X > 0)]; vmax = float(np.percentile(nz, 98)) if len(nz) else 1.0
         axp = fig.add_axes([L + j * w + 0.004, 0.80, w - 0.008, 0.09]); x = np.arange(X.shape[1])
@@ -66,7 +66,7 @@ def main(src, out):
         z = np.load(f); tfs = [str(t) for t in z["tfs"]]; x2 = ["-2 kb", "0", "+2 kb"]
         cols = [(sm(z["chip"][i]), f"{t}\nChIP", CHIPC, x2) for i, t in enumerate(tfs)] + [(sm(z["raw"][i]), f"{t}\nours (raw)", OURC, x2) for i, t in enumerate(tfs)]
         tornado(z, cols, "fig2_tornado_chipdeseq2_q1e5", "ChIP-differential peaks, stricter cutoff (DESeq2 padj < 1e-5, LFC > 1), summit ±2 kb: bulk ChIP (grey), our raw (red), CPM", out)
-        cols = [(z["imp"][i].astype(float), f"{t}\nours (imputed)", IMPC, ["-10 kb", "0", "+10 kb"]) for i, t in enumerate(tfs)]
+        cols = [(z["imp"][i].astype(float), f"{t}\nimputed", IMPC, ["-10 kb", "0", "+10 kb"]) for i, t in enumerate(tfs)]
         tornado(z, cols, "fig2_tornado_chipdeseq2_q1e5_imputed", "Same rows (padj < 1e-5): our imputed (Mdrop5, native 1 kb bins, ±10 kb; grey = outside mask)", out)
     f = Path(src) / "tornado13_ourdiff_raw.npz"
     if f.exists():
@@ -83,5 +83,5 @@ def main(src, out):
     if f.exists():
         z = np.load(f); tfs = [str(t) for t in z["tfs"]]
         cols = [(gaussian_filter1d(z["chip"][i].astype(float), 1, axis=1), f"{t}\nChIP", CHIPC, ["-5 kb", "0", "+5 kb"]) for i, t in enumerate(tfs)] + \
-               [(z["imp"][i].astype(float), f"{t}\nours (imputed)", IMPC, ["-10 kb", "0", "+10 kb"]) for i, t in enumerate(tfs)]
+               [(z["imp"][i].astype(float), f"{t}\nimputed", IMPC, ["-10 kb", "0", "+10 kb"]) for i, t in enumerate(tfs)]
         tornado(z, cols, "fig2_tornado_ourdiff_imputed", "1 kb bins differential in OUR imputed data (Mdrop5; one TF vs the other 5, BH q < 0.05, FC > 2): bulk ChIP ±5 kb (grey), our imputed ±10 kb (blue)", out)
