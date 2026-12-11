@@ -25,6 +25,27 @@ cluster is the usual cause of "unchanged output."
 
 ## Log (newest first)
 
+### 2026-12-11 — m64 Amendment 3: all-pairs precision-recall curves per model
+- **Question:** Yuyang: "we should be comparing precision/recall for different models right?" (the main-frame curve only re-ranks Stage 1 links, so every rung ends at the Stage 1 list). Spec before numbers; ABC + RNA-seq fitted on all pairs as m64_fit task 16 (job 12853853, frozen settings); curves job 12853899.
+- **Result (20 test TFs, 224,520 pairs, 18,467 |z| >= 2 targets, base 8.23 %):** at the Stage 1 list size (61,441 pairs) ABC only 8.43 % / 28.0 %, ABC + RNA-seq 11.46 / 38.1, ABC + RNA-seq + external 14.91 / 49.6, RNA-seq + external 14.88 / 49.5; Stage 1 list 9.17 / 30.5. Top of the ranking: RNA-seq + external ~72 % precision at 1 % recall, ABC only 16 %. ABC adds nothing on top of RNA-seq + external.
+- **Files:** regulatome/m64_stage2_ml/out/all_pairs_pr_curve.xlsx; Mac stage2_ml_precision_recall.xlsx sheet All_pairs_PR_curve; Figure5/stage2_ml/stage2_all_pairs_precision_recall_curve_*.
+
+### 2026-12-11 — m70 linked vs random genes at |z| >= 2; Amendment 1 target-rule sweep; Amendment 2 links per TF
+- **m70:** per TF, share of linked genes that are |z| >= 2 targets vs expression-decile-matched unlinked genes (1,000 draws). 56 TFs: 30 higher, 23 lower, median +0.18 points; 8 of 43 testable TFs p < 0.05; 13 TFs subsampled (no p). NRF1 21.0 % vs 19.2 % random median.
+- **Amendment 1 (job 12813990):** rules |z| >= 2, 2.5, 3, 4, 5, top 100 / 300 per TF. Expression-matched pooled ratio 1.007, 1.034, 1.070, 1.149, 1.237, 1.182, 1.081; margin-kept swap stays ~1 (0.97-1.02, p >= 0.30); own-promoter swap 1.034 at |z| >= 3 (p 0.036), otherwise ns. Bulk ChIP links of 7 TFs: swap 1.01-1.04 (p ~0.02-0.04); ours for the same 7 TFs 0.81-0.99.
+- **Amendment 2 (job 12814113; user: too many links called?):** top 100 links per TF by peak strength raise precision / base rate to 1.46 (|z| >= 2) up to 5.3 (|z| >= 5) and linked / random to 1.15-4.2, but the swap ratio stays ~1 except |z| >= 5 (1.25, p 0.015-0.045; 558 targets). Reading: strong peaks sit at genes that respond to many knockdowns; little TF-specific signal.
+- **Files:** regulatome/m70_before_after_z2/out/ (before_after_z2_counts.xlsx with Cutoff_sweep, Cutoff_sweep_per_TF, Links_per_TF; cutoff_sweep.xlsx; links_per_tf_sweep.xlsx); Figure5/stage1_z2/.
+
+### 2026-12-11 — m71 benchmark alternatives gathered
+- **Question:** Yuyang: is Perturb-seq a good benchmark, substitutions? "Can you gather some for me?"
+- **Result:** processed files only, 305 files / 275 MB in XuLab/data/benchmark_alternatives/ (ENCODE HEK293 IDR peaks 7 TFs; ChIP-Atlas 293/293T peaks 18 TFs; GEO processed tables; curated CollecTRI / DoRothEA / TRRUST and KnockTF panel subsets). HEK293/T binding in hand for 21 of 79 TFs (16 of 63); HEK293/T perturbation expression tables only for EZH2 and ZNF507. Codebook PBM / GHT-SELEX is in vitro and not counted. Large files (832 GB, mostly ENCODE BAM / bigWig) listed, not downloaded; KnockTF site unreachable (502).
+- **Files:** regulatome/m71_benchmark_alternatives/ (fetch.py, gathered.py, manifest.tsv, what_we_gathered.tsv; f6224c3); Mac perturbseq_matrix/benchmark_alternatives_inventory.xlsx.
+
+### 2026-12-11 — m67 Amendments 6 and 7: per-TF shift and large effects
+- **Amendment 6:** per-TF median fold change of the knockdowns 0.956x (TF range 0.929-0.986) vs control draws 0.995x (0.945-1.036); the neutral line for fold change is the TF's own median, |z| is unaffected. Figure fc_cutoff_raw_vs_centred_with_shift.
+- **Amendment 7:** why no fold change > 2: large effects are confined to low-expression genes; on-target knockdown median 0.51x (all units) / 0.38x (strongest units). Figure fc_large_effects_expressed_genes.
+- **Files:** regulatome/m67_fc_cutoff_distribution/; Figure5/stage1_fc50/.
+
 ### 2026-12-11 — m69 TF-specific response side check (null)
 - **Question:** do Stage 1 links say which TF regulates a gene once gene responsiveness is removed? Benchmark unchanged (|z| >= 2). Spec with declared readings 00b36a2, script 024480f, job 12806237.
 - **Result (declared reading: no TF-specific signal):** the margin-kept swap (TF list sizes and gene link counts kept) gives in-both 17,820 observed vs 17,968 null (0.992x, p = 0.98); the within-gene CMH OR 1.067 (1.046-1.087) sits below its own swap null 1.084. Linked minus unlinked |z| percentile within TF -0.0001 (-0.0016 to 0.0015). Null in every link type, peak-strength top N, and without the broad TFs. Bulk ChIP for 7 TFs: 1.009x, p = 0.038 (weak, inconclusive); our links for the same TFs 0.993x, p = 0.78. Gene-level Stage 2 scores correlate 0.91-1.00 between TFs (benchmark |z| itself 0.09). Residual label: Stage 1 1.066 vs control draws <= 1.033, but the RNA + external model also scores 1.086 on it (dev), so it still carries non-TF-specific structure.
