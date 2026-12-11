@@ -29,3 +29,13 @@ Per rule:
 5. Points 2 and 4 for bulk ChIP links of the 7 TFs (m69 E: rule_abc + 10 kb window on the held peak files; chain burn 5,000, thin 100), with our links for the same 7 TFs alongside.
 
 Outputs: out/cutoff_sweep.xlsx; sheets Cutoff_sweep and Cutoff_sweep_per_TF added to out/before_after_z2_counts.xlsx (per_TF and notes kept); plots/linked_vs_random_by_z_cutoff_{slide,paper}.{png,pdf,svg}.
+
+## Amendment 2 (2026-12-11): links per TF x target rule
+
+Question (user, 12-11 16:22Z): is precision poor because too many links were called? Report only; nothing is chosen.
+
+Link sets: top 100, 300, 1,000 and 3,000 Stage 1 links per TF ranked by peak strength (S_cur, the m69 topn rule; TFs with fewer links keep all), and all links. Target rules: the 7 rules of Amendment 1.
+
+Per link set x rule: precision, base rate, precision / base rate and number of TFs with links, for all 63, development 43 and held-out 20; linked vs random genes pooled over TFs (expression-decile matched as m70, random from genes outside the TF's full Stage 1 list, 200 draws per TF, linked list subsampled if longer than the pool); B2 swap ratio and one-sided p (curveball within the link set, 200 samples, burn 10,000, thin 200, seed 20261211).
+
+Outputs: out/links_per_tf_sweep.xlsx; sheet Links_per_TF added to out/before_after_z2_counts.xlsx; plots/precision_by_links_per_TF_and_cutoff_{slide,paper}.{png,pdf,svg}. Submitted after the Amendment 1 full run.
