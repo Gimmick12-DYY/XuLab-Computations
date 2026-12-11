@@ -34,3 +34,10 @@ Sheets Combined_rules, By_expression_decile. Script m67_comb.py.
 
 ## Amendment 5 (2026-12-09, written before any number): Stage 1 by control-expression decile (comparison only)
 Per-TF control-expression deciles as Amendment 4 (By_expression_decile). For each decile, deciles 8-10 and 9-10 pooled, and all: under |z| >= 2 (main), |z| >= 3, centred FC 1.25x; real targets and the control-cell chance calls (mean of the same 10 draws): pairs, targets, base rate, linked pairs, share linked, in both, precision, recall, precision / base rate, recall / share linked. Share of the 183,470 Stage 1 links per decile. Deciles 9-10, |z| >= 2: per-TF recall / share linked (median, TFs above 1, TFs with links and >= 10 targets). Sheet Stage1_by_expression_decile. Script m67_s1dec.py.
+
+## Amendment 6 (2026-12-11): one figure, raw vs centred cutoff counts with the overall shift
+Display only, no new numbers beyond those of Amendment 1. Script m67_shiftfig.py (cobinding env), sbatch run_shiftfig.sbatch.
+- Top left "Fold change as measured": median target genes per TF by cutoff (1.1-2x; up >= cutoff red #C8553D, down <= 1/cutoff blue #3B6FB6), control-cell chance (median over the 10 draws of the per-TF median) grey beside each, values above bars.
+- Bottom left "Each TF centred on its own median fold change": same, after centring each TF (and each control draw) on its median log2 fold change over its testable genes; same y limits as the top panel.
+- Right "Overall shift": per-TF median fold change over all testable genes, knockdown (63 dots) beside control-cell draws (per TF median of its 10 draws; all 630 draws in light grey), box plots behind, dashed line at 1; the most shifted TFs labelled.
+- Arial / Liberation Sans, palette C, slide (labels >= 12 pt) and paper versions, live text in PDF / SVG. New files plots/fc_cutoff_raw_vs_centred_with_shift_{slide,paper}.{png,pdf,svg}; nothing overwritten.
