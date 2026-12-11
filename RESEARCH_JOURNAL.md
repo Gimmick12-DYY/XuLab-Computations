@@ -25,6 +25,12 @@ cluster is the usual cause of "unchanged output."
 
 ## Log (newest first)
 
+### 2026-12-11 — m69 TF-specific response side check (null)
+- **Question:** do Stage 1 links say which TF regulates a gene once gene responsiveness is removed? Benchmark unchanged (|z| >= 2). Spec with declared readings 00b36a2, script 024480f, job 12806237.
+- **Result (declared reading: no TF-specific signal):** the margin-kept swap (TF list sizes and gene link counts kept) gives in-both 17,820 observed vs 17,968 null (0.992x, p = 0.98); the within-gene CMH OR 1.067 (1.046-1.087) sits below its own swap null 1.084. Linked minus unlinked |z| percentile within TF -0.0001 (-0.0016 to 0.0015). Null in every link type, peak-strength top N, and without the broad TFs. Bulk ChIP for 7 TFs: 1.009x, p = 0.038 (weak, inconclusive); our links for the same TFs 0.993x, p = 0.78. Gene-level Stage 2 scores correlate 0.91-1.00 between TFs (benchmark |z| itself 0.09). Residual label: Stage 1 1.066 vs control draws <= 1.033, but the RNA + external model also scores 1.086 on it (dev), so it still carries non-TF-specific structure.
+- **Reading:** the 1.07x Stage 1 enrichment is explained by which genes and which TFs have many links, not by pairing. Consistent with m14 (Mantel rho -0.04) and m18 (real minus swapped TF +0.0002).
+- **Files:** regulatome/m69_tf_specific_response/out/tf_specific_response.xlsx.
+
 ### 2026-12-11 — Perturb-seq benchmark back to |z| >= 2
 - **Context:** after m67 Amendments 3-5 (|z| is 2.1x chance and reproduces between cell halves; fold-change rules are inflated by low-expression genes), Yuyang: "do |z| >= 2 then, what are the precision/recall for the stage 1 and stage 2?"
 - **Change:** benchmark = |z| >= 2 (m23 z, top-25 % cells; 63,954 targets, median 873 per TF). Replaces the centred 1.25x choice of 2026-12-09. Stage 1: precision 9.71 % / recall 27.86 % (test 9.17 / 30.51, base 8.23 / 27.37). Stage 2 (m64, label z2) test top 10 % of links: ABC only 12.19 %, ABC + RNA + external 27.52 %, RNA + external 27.75 %; all pairs at Stage 1 size 14.91 % / 49.60 %.
