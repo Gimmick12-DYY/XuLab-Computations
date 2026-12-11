@@ -25,6 +25,11 @@ cluster is the usual cause of "unchanged output."
 
 ## Log (newest first)
 
+### 2026-12-11 — m72 ChromHMM class of linked peaks and direction of regulation; Stage 2 without RNA-seq
+- **Question:** Yuyang dropped RNA-seq features from Stage 2 ("that's cheating") and asked whether the ChromHMM class of our bound elements, with HEK293T ATAC and H3K27ac, tells enhancer vs repressor binding and the direction of regulation. Spec `f05e8f8` before numbers; build 12860242, fit array 12860243 (24 tasks), summary 12861390.
+- **Result:** strongest linked peak P 54.8 %, E 5.6 %, R 2.0 %, O 37.7 % of 183,470 links. Up share of linked responders at |z| >= 2: E 68 %, P 51 %, R 43 % (unlinked 51 %); a within-class swap of links between TFs gives the same (E 70, P 51, R 44), so the class marks which genes go up after any knockdown, not the TF's own direction; R links go up less, against de-repression. Stage 2 rungs ABC / +ChromHMM / +ATAC / +H3K27ac: test top 10 % precision 12.2 to 12.8 %; all-pairs at Stage 1 size 8.4 to 8.5 % (Stage 1 list 9.2 %); direction 56.7 to 58.3 % correct vs 58.1 % for the TF's unlinked-responder majority.
+- **Files:** regulatome/m72_chromhmm_direction/out/stage2_chromhmm_direction.xlsx; Mac perturbseq_matrix/stage2_ml/stage2_chromhmm_direction.xlsx; Figure5/stage2_chromhmm/.
+
 ### 2026-12-11 — m64 Amendment 3: all-pairs precision-recall curves per model
 - **Question:** Yuyang: "we should be comparing precision/recall for different models right?" (the main-frame curve only re-ranks Stage 1 links, so every rung ends at the Stage 1 list). Spec before numbers; ABC + RNA-seq fitted on all pairs as m64_fit task 16 (job 12853853, frozen settings); curves job 12853899.
 - **Result (20 test TFs, 224,520 pairs, 18,467 |z| >= 2 targets, base 8.23 %):** at the Stage 1 list size (61,441 pairs) ABC only 8.43 % / 28.0 %, ABC + RNA-seq 11.46 / 38.1, ABC + RNA-seq + external 14.91 / 49.6, RNA-seq + external 14.88 / 49.5; Stage 1 list 9.17 / 30.5. Top of the ranking: RNA-seq + external ~72 % precision at 1 % recall, ABC only 16 %. ABC adds nothing on top of RNA-seq + external.
