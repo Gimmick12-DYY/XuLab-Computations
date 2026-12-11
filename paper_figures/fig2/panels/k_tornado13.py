@@ -39,11 +39,20 @@ def tornado(z, cols, name, title, out):
             ax.axhline(e - .5, color="#1A1A1A", lw=0.4)
         ax.set_yticks([]); ax.set_xticks([0, (X.shape[1] - 1) / 2, X.shape[1] - 1], xt if j == 0 or xt[0] != cols[j - 1][3][0] else ["", "0", ""], fontsize=4.5)
         ax.tick_params(axis="x", length=1, pad=1)
-        if j == 0:
-            for b in range(6):
-                if edges[b + 1] > edges[b]:
-                    ax.text(-0.08, 1 - (edges[b] + edges[b + 1]) / 2 / edges[-1], f"{names[b]}\n(n = {edges[b + 1] - edges[b]:,})",
-                            transform=ax.transAxes, ha="right", va="center", fontsize=5.5, color=BLK[b])
+        if j == 0:  # labels pushed apart (min gap 0.045 axes units) with leader lines, so small blocks do not overlap
+            bs = [b for b in range(6) if edges[b + 1] > edges[b]]
+            ys = [1 - (edges[b] + edges[b + 1]) / 2 / edges[-1] for b in bs]; lab_y = list(ys)
+            for k in range(1, len(lab_y)):
+                lab_y[k] = min(lab_y[k], lab_y[k - 1] - 0.045)
+            shift = max(0.0, 0.02 - lab_y[-1]) if lab_y else 0.0
+            lab_y = [y + shift for y in lab_y]
+            for k in range(len(lab_y) - 2, -1, -1):
+                lab_y[k] = max(lab_y[k], lab_y[k + 1] + 0.045)
+            for b, y0, y1 in zip(bs, ys, lab_y):
+                ax.text(-0.16, y1, f"{names[b]}\n(n = {edges[b + 1] - edges[b]:,})", transform=ax.transAxes, ha="right", va="center", fontsize=5.5, color=BLK[b])
+                if abs(y1 - y0) > 1e-3:
+                    ax.annotate("", xy=(-0.01, y0), xytext=(-0.15, y1), xycoords="axes fraction", textcoords="axes fraction",
+                                arrowprops=dict(arrowstyle="-", lw=0.3, color=BLK[b]), annotation_clip=False)
         cax = ax.inset_axes([0.1, -0.07, 0.8, 0.012]); cb = fig.colorbar(im, cax=cax, orientation="horizontal")
         cb.outline.set_linewidth(0.3); cb.set_ticks([0, vmax]); cb.set_ticklabels(["0", f"{vmax:.2g}"]); cb.ax.tick_params(labelsize=4.5, length=1, pad=1)
     fig.text(0.55, 0.955, title, ha="center", va="top", fontsize=7)
