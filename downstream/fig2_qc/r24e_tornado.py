@@ -190,10 +190,18 @@ def agg(name, title, blk, cols):
     [fig.savefig(FIG / f"fig2_tornado_r24_{name}_agg.{e}", dpi=200) for e in ("png", "pdf")]; plt.close(fig)
 
 
-summ, NN = [], []
-for arm, name in (("chip", "chipdiff"), ("raw", "rawdiff")):
-    Rw, n = select(arm); NN += n; Rw.to_csv(O24 / f"r24_rows_{name}.tsv", sep="\t", index=False)
-    say(f"== {name}\n" + pd.DataFrame(n).to_string(index=False))
+def chip_p(CM, pres):
+    """diagonal permutation p of the bulk ChIP centre-flank matrix (rows = ChIP of block, cols = blocks), present blocks only."""
+    if len(pres) < 2:
+        return np.nan
+    M = CM[np.ix_(pres, pres)]
+    def stt(A):
+        n = len(A); return np.trace(A) / n - (A.sum() - np.trace(A)) / (n * n - n)
+    o = stt(M); return float(np.mean([stt(M[:, list(q)]) >= o - 1e-12 for q in permutations(range(len(M)))]))
+
+
+def run(name, Rw, ttl, with_imp, summ):
+    Rw.to_csv(O24 / f"r24_rows_{name}.tsv", sep="\t", index=False)
     c, s, blk = Rw.chrom.values, Rw.summit.values.astype(np.int64), Rw.block.values.astype(int)
     idx = [np.flatnonzero(blk == b) for b in range(6)]
     C = {t: hist(FIVE[t], c, s) for t in TF79}; tot, tt = sum(C.values()), sum(TOT.values())
@@ -201,12 +209,14 @@ for arm, name in (("chip", "chipdiff"), ("raw", "rawdiff")):
     st_raw = stats(Num[:, :, CTR].sum(2), Num[:, :, FL].sum(2), Pool[:, :, CTR].sum(2), Pool[:, :, FL].sum(2), idx, .5)
     CI, lab = chip_input(c, s)
     CM = np.array([[np.nanmean(CI[i][blk == b][:, CTR]) - np.nanmean(CI[i][blk == b][:, FL]) if (blk == b).any() else np.nan for b in range(7)] for i in range(6)])
-    say(f"[{name}] bulk ChIP centre - flank per block (rows = ChIP track)\n" + pd.DataFrame(CM, lab, [f"{t} diff" for t in TFS] + ["control"]).round(2).to_string())
+    pres = [b for b in range(6) if len(idx[b]) >= 5]; cp = chip_p(CM, pres); cpn = chip_p(CM, [b for b in pres if b != 0])
+    say(f"[{name}] bulk ChIP centre - flank per block (rows = ChIP track)\n" + pd.DataFrame(CM, lab, [f"{t} diff" for t in TFS] + ["control"]).round(2).to_string()
+        + f"\nbulk ChIP own-block diagonal p {cp:.4f}, no CTCF {cpn:.4f}")
     OURS = np.log2((g(Num) + 1) / (g(Pool) + 1))
     cols = [(lab[i], CI[i], "RdBu_r", (-np.nanpercentile(np.abs(CI[i]), 99), np.nanpercentile(np.abs(CI[i]), 99)), "2 kb", i) for i in range(6)]
     cols += [(f"{t} ours/pool", OURS[i], "RdBu_r", (-np.nanpercentile(np.abs(OURS[i]), 99.5), np.nanpercentile(np.abs(OURS[i]), 99.5)), "2 kb", i) for i, t in enumerate(TFS)]
     st_imp = None
-    if arm == "chip":
+    if with_imp:
         IM, t79 = imp79(c, s); ki = [t79.index(t) for t in TFS]; K = 10; fl = np.r_[0:4, 17:21]
         PoolI = np.stack([np.nanmean(np.delete(IM, k, 0), 0) for k in ki]); OwnI = IM[ki]
         st_imp = stats(np.nan_to_num(OwnI[:, :, K]), np.nan_to_num(np.nanmean(OwnI[:, :, fl], 2)), np.nan_to_num(PoolI[:, :, K]),
@@ -226,12 +236,20 @@ for arm, name in (("chip", "chipdiff"), ("raw", "rawdiff")):
             b = TFS.index(t)
             summ.append(dict(rows=name, tracks=nm, TF=t, n=len(idx[b]), own_first=stt_["first"].get(t, np.nan), own_rank=stt_["rank"].get(t, np.nan),
                              chip_own_rank=int(1 + (CM[b, :6][~np.isnan(CM[b, :6])] > CM[b, b]).sum()) if len(idx[b]) else np.nan,
-                             p=stt_["p"], p_noCTCF=stt_["p_noCTCF"]))
+                             p=stt_["p"], p_noCTCF=stt_["p_noCTCF"], chip_diag_p=cp, chip_diag_p_noCTCF=cpn))
     fr = st_raw["first"]; cap = ", ".join(f"{t} {fr[t]:.2f}" for t in fr) if fr else "n/a"
-    ttl = {"chip": "Round 24 forward: ChIP-differential shared regions (ChIP union x our raw union; DESeq2 padj<0.05, LFC>1)",
-           "raw": "Round 24 opposite: our-raw-differential shared regions (3 random cell groups per TF; DESeq2 padj<0.05, LFC>1)"}[arm]
-    heat(name, f"{ttl}\nbulk ChIP/input (left), our TF / 78-TF pool{', our imputed Mdrop5' if arm == 'chip' else ''}; own-first {cap}; p {st_raw['p']:.3f}, no CTCF {st_raw['p_noCTCF']:.3f}", blk, cols, order)
+    heat(name, f"{ttl}\nbulk ChIP/input (left), our TF / 78-TF pool{', our imputed Mdrop5' if with_imp else ''}; own-first {cap}; p {st_raw['p']:.3f}, no CTCF {st_raw['p_noCTCF']:.3f}", blk, cols, order)
     agg(name, ttl, blk, cols)
-pd.DataFrame(NN).to_csv(O24 / "r24_hits.tsv", sep="\t", index=False)
-S = pd.DataFrame(summ); S.to_csv(O24 / "r24_summary.tsv", sep="\t", index=False, float_format="%.4f"); say(S.to_string(index=False))
-(O24 / "r24e_log.txt").write_text("\n".join(LOG)); say("done")
+
+
+TTL = {"chip": "Round 24 forward: ChIP-differential shared regions (ChIP union x our raw union; DESeq2 padj<0.05, LFC>1)",
+       "raw": "Round 24 opposite: our-raw-differential shared regions (3 random cell groups per TF; DESeq2 padj<0.05, LFC>1)"}
+if __name__ == "__main__":
+    summ, NN = [], []
+    for arm, name in (("chip", "chipdiff"), ("raw", "rawdiff")):
+        Rw, n = select(arm); NN += n
+        say(f"== {name}\n" + pd.DataFrame(n).to_string(index=False))
+        run(name, Rw, TTL[arm], arm == "chip", summ)
+    pd.DataFrame(NN).to_csv(O24 / "r24_hits.tsv", sep="\t", index=False)
+    S = pd.DataFrame(summ); S.to_csv(O24 / "r24_summary.tsv", sep="\t", index=False, float_format="%.4f"); say(S.to_string(index=False))
+    (O24 / "r24e_log.txt").write_text("\n".join(LOG)); say("done")

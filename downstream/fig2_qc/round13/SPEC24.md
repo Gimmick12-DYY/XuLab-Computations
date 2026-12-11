@@ -20,3 +20,9 @@ Request (2026-12-11): union the 6 ChIP peak sets, union our 6 raw peak sets, kee
    Forward (chipdiff): bulk ChIP/input + our raw + imputed Mdrop5 (79-TF pool, ±10 kb 1 kb bins).
    Opposite (rawdiff): bulk ChIP/input + our raw.
    Outputs: round13/r24/*, paper_figures/fig2/output/fig2_tornado_r24_{chipdiff,rawdiff}(_agg), r24_summary.tsv.
+6. (user 2026-12-11 20:33Z) Opposite direction with our IMPUTED data, since our raw DESeq2 gave CTCF 103 and 0 for the
+   others: r24f_imputed_opposite.py. No DESeq2 (imputed values are not counts). Per region and TF the imputed Mdrop5 value
+   (max over covered 1 kb bins), each TF scaled to mean 1 over the shared regions; score = log2((TF+0.05)/(mean other 5+0.05));
+   candidates score > 0, exclusive by highest score, top 500 per TF (main) and top 1,000 (variant);
+   counts at score > 0 / 0.5 / 1 / 2 reported. Readouts: bulk ChIP own-block diagonal p (main), our raw
+   and imputed own-first. Output fig2_tornado_r24_imputeddiff(_top1000)(_agg), r24f_hits.tsv, r24f_summary.tsv.
