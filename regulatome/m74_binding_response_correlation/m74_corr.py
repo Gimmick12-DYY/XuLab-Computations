@@ -1,5 +1,5 @@
 # m74 (SPEC.md): Spearman correlation of binding strength with Perturb-seq z, per TF, with bootstrap and TF-swap references. Report only.
-import sys, os; sys.path.insert(0, "/work/users/d/y/dyy12/envs/pptx_pydeps")
+import sys, os, warnings; warnings.filterwarnings("ignore"); sys.path.insert(0, "/work/users/d/y/dyy12/envs/pptx_pydeps")
 import numpy as np, pandas as pd
 from scipy.stats import rankdata, wilcoxon, binomtest, spearmanr
 from multiprocessing import Pool
@@ -16,6 +16,7 @@ for k in SC: SC[k] = np.where(LINK, SC[k], 0.0).astype(float)
 YS = {"signed z": Z, "|z|": np.abs(Z)}
 BROAD = ["RBBP4", "XPA", "RBBP7", "NFYA", "E2F3", "ZNF507", "DDIT3", "SOX4", "NME2", "ZNF703"]
 EV = pd.read_csv(f"{R}/m21_tf_tiers/out/tf_evidence_table.tsv", sep="\t").set_index("tf")
+def pc(a, q): return np.percentile(a, q) if len(a) else np.nan
 def sp(x, y):
     if len(x) < 3 or np.ptp(x) == 0 or np.ptp(y) == 0: return np.nan
     return np.corrcoef(rankdata(x), rankdata(y))[0, 1]
@@ -36,16 +37,16 @@ def task(i):
                 sw = []
                 for j in draws:
                     k = OK[j, g]; sw.append(sp(x[k], Y[j, g[k]]) if k.sum() >= 20 else np.nan)
-                out.append(dict(i=i, score=s, gene_set=gs, y=yn, n=n, rho=r, lo=np.nanpercentile(bs, 2.5), hi=np.nanpercentile(bs, 97.5), swap=np.array(sw)))
+                out.append(dict(i=i, score=s, gene_set=gs, y=yn, n=n, rho=r, lo=pc(np.array(bs)[np.isfinite(bs)], 2.5), hi=pc(np.array(bs)[np.isfinite(bs)], 97.5), swap=np.array(sw)))
     return out
 if __name__ == "__main__":
     with Pool(int(os.environ.get("SLURM_CPUS_PER_TASK", 4))) as p: RES = [r for rr in p.map(task, range(NT)) for r in rr]
     rows = []; SW = {}
     for r in RES:
-        sw = r["swap"]; swv = sw[np.isfinite(sw)]; mu = swv.mean(); t = TFS[r["i"]]
-        pp = (1 + np.sum(np.abs(swv - mu) >= abs(r["rho"] - mu))) / (1 + len(swv)) if np.isfinite(r["rho"]) else np.nan
+        sw = r["swap"]; swv = sw[np.isfinite(sw)]; mu = swv.mean() if len(swv) else np.nan; t = TFS[r["i"]]
+        pp = (1 + np.sum(np.abs(swv - mu) >= abs(r["rho"] - mu))) / (1 + len(swv)) if np.isfinite(r["rho"]) and len(swv) else np.nan
         rows.append(dict(TF=t, set=SET[r["i"]], broad=t in BROAD, links=int(LINK[r["i"]].sum()), fragments=EV.fragments.get(t, np.nan), cells=EV.cells.get(t, np.nan), score=r["score"], gene_set=r["gene_set"], y=r["y"], n_genes=r["n"],
-                         rho=r["rho"], boot_lo=r["lo"], boot_hi=r["hi"], swap_mean=mu, swap_lo=np.percentile(swv, 2.5), swap_hi=np.percentile(swv, 97.5), swap_p=pp))
+                         rho=r["rho"], boot_lo=r["lo"], boot_hi=r["hi"], swap_mean=mu, swap_lo=pc(swv, 2.5), swap_hi=pc(swv, 97.5), swap_p=pp))
         SW[(t, r["score"], r["gene_set"], r["y"])] = sw
     P = pd.DataFrame(rows)
     # pooled
@@ -54,23 +55,23 @@ if __name__ == "__main__":
         for grp, dd in {"all TFs": d, "broad TFs": d[d.broad]}.items():
             rr = dd.rho.dropna().values
             if len(rr) < 3: continue
-            S = np.array([SW[(t, s, gs, yn)] for t in dd.dropna(subset=["rho"]).TF]); md = np.nanmedian(S, 0); mu = np.nanmean(md)
+            S = np.array([SW[(t, s, gs, yn)] for t in dd.dropna(subset=["rho"]).TF]); md = np.nanmedian(S, 0); md = md[np.isfinite(md)]; mu = np.nanmean(md)
             pmed = (1 + np.sum(np.abs(md - mu) >= abs(np.median(rr) - mu))) / (1 + len(md))
             npos = int((rr > 0).sum()); nz = int((rr != 0).sum())
             # pooled within-TF ranks
             xs, ys = [], []
-            for t in dd.TF:
+            for t in dd.dropna(subset=["rho"]).TF:
                 i = list(TFS).index(t); g = np.flatnonzero(genes(i, s, gs)); xs.append(rankdata(SC[s][i, g]) / len(g)); ys.append(rankdata(YS[yn][i, g]) / len(g))
             pr = np.corrcoef(np.concatenate(xs), np.concatenate(ys))[0, 1]
             dl = dd.dropna(subset=["rho"])
             PO.append(dict(score=s, gene_set=gs, y=yn, group=grp, TFs=len(rr), median_rho=np.median(rr), TFs_rho_pos=npos, sign_p=binomtest(npos, nz).pvalue if nz else np.nan, wilcoxon_p=wilcoxon(rr)[1],
-                           swap_median_mean=mu, swap_median_lo=np.percentile(md, 2.5), swap_median_hi=np.percentile(md, 97.5), swap_median_p=pmed, pooled_within_TF_rank_r=pr,
+                           swap_median_mean=mu, swap_median_lo=pc(md, 2.5), swap_median_hi=pc(md, 97.5), swap_median_p=pmed, pooled_within_TF_rank_r=pr,
                            rho_vs_links_spearman=spearmanr(dl.rho, dl.links)[0], rho_vs_fragments_spearman=spearmanr(dl.rho, dl.fragments, nan_policy="omit")[0]))
     PO = pd.DataFrame(PO)
     # binned scatter: largest |real - swap mean| among scores 1-3, linked genes
     c = P[P.score.str[0].isin(list("123")) & (P.gene_set == "linked genes")].copy(); c["gap"] = (c.rho - c.swap_mean).abs(); top = c.sort_values("gap", ascending=False).iloc[0]
     i = list(TFS).index(top.TF); g = np.flatnonzero(genes(i, top.score, "linked genes")); x = SC[top.score][i, g]; y = YS[top.y][i, g]
-    b = pd.qcut(rankdata(x, method="first"), 20, labels=False); BN = []
+    b = pd.qcut(rankdata(x, method="ordinal"), 20, labels=False); BN = []
     for k in range(20):
         yy = y[b == k]; xx = x[b == k]; se = yy.std(ddof=1) / np.sqrt(len(yy))
         BN.append(dict(TF=top.TF, score=top.score, y=top.y, bin=k + 1, n=len(yy), score_min=xx.min(), score_max=xx.max(), score_median=np.median(xx), mean_y=yy.mean(), lo=yy.mean() - 1.96 * se, hi=yy.mean() + 1.96 * se))
