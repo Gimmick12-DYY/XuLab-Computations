@@ -8,6 +8,7 @@ import pandas as pd
 
 sys.path.insert(0, "/work/users/d/y/dyy12/XuLab/downstream/fig2_qc")
 from fig2_common import BLACKLIST, OUT, TFS  # noqa: E402
+from r13_common import PEAKS  # noqa: E402  (original files, as round 11 regions.bed; CTCF = ENCFF314ZAL)
 
 O13 = OUT / "round13"; O24 = O13 / "r24"; O24.mkdir(exist_ok=True)
 CH = [f"chr{i}" for i in range(1, 23)] + ["chrX"]
@@ -36,7 +37,7 @@ def merge(df):
     return comp
 
 
-SRC = {"chip": {t: load(O13 / "r22_idr" / f"{t}_filtered.narrowPeak") for t in TFS},
+SRC = {"chip": {t: load(PEAKS[t]) for t in TFS},
        "raw": {t: load(LAB.format(t=t), 1.30103) for t in TFS}}
 rows = []
 for src, D in SRC.items():

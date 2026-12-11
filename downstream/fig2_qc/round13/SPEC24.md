@@ -2,8 +2,8 @@
 
 Request (2026-12-11): union the 6 ChIP peak sets, union our 6 raw peak sets, keep only regions present in both, then DESeq2.
 
-1. ChIP union: the 6 bulk ChIP peak sets after the user's filter (round 22a, r22_idr/{TF}_filtered.narrowPeak):
-   ENCODE IDR<0.01 (col5>=831) for CTCF/MAZ/ZBTB7A/ZIC2/ZNF777; ZNF282 MACS2 p<1e-5 & q<0.01. chr1-22,X.
+1. ChIP union: the 6 ORIGINAL unfiltered bulk ChIP peak files, the same ones round 11 regions.bed used (r13_common PEAKS;
+   CTCF = ENCODE ENCFF314ZAL). No IDR filter (user change 2026-12-11 20:20Z). chr1-22,X.
 2. Raw union: our 6 raw MACS2 peak sets (TF.{TF}_peaks.narrowPeak, Stage 1 setting q<=0.05, col9>=1.30103).
 3. Shared regions: pool all intervals of both unions, merge overlapping intervals; keep merged regions that contain
    at least one ChIP peak and at least one raw peak (of any of the 6 TFs); drop blacklist. Report counts at each step,
