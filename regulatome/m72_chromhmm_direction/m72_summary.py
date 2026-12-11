@@ -2,7 +2,9 @@
 import sys, os; sys.path.insert(0, "/work/users/d/y/dyy12/envs/pptx_pydeps")
 import numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-from sklearn.metrics import roc_auc_score
+from scipy.stats import rankdata
+def roc_auc_score(y, s):
+    y = np.asarray(y); r = rankdata(s); n1 = y.sum(); n0 = len(y) - n1; return (r[y == 1].sum() - n1 * (n1 + 1) / 2) / (n1 * n0)
 sys.path.insert(0, "/work/users/d/y/dyy12/XuLab/figures_paletteC"); import regulome_palette as rp
 R = "/work/users/d/y/dyy12/XuLab/regulatome"; B = f"{R}/m72_chromhmm_direction"; O = f"{B}/out"; PL = f"{B}/plots"; os.makedirs(PL, exist_ok=True)
 F = np.load(f"{R}/m64_stage2_ml/out/features.npz", allow_pickle=True); OK = F["OK"]; Zf = np.nan_to_num(F["Z"]); AZ = np.abs(Zf); LINK = (F["FA"][:, :, 0] > 0) & OK; SET = F["tf_set"].astype(str); NT, NG = OK.shape; TFS = F["tfs"].astype(str)
