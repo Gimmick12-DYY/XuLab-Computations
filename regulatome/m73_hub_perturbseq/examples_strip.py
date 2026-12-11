@@ -23,14 +23,14 @@ for ax, h in zip(axs, hubs):
         lab = np.flatnonzero(on & (sig | (np.abs(l) >= .3)))
         if len(lab) > 4: lab = []; ax.annotate("all hub TFs *", (np.nanmax(l[on]), y), xytext=(6, 0), textcoords="offset points", fontsize=6.5, va="center")
         for i in lab: ax.annotate(TFS[i] + ("*" if sig[i] else ""), (l[i], y + jy[i]), xytext=(3, 3), textcoords="offset points", fontsize=6.5, color=INK)
-        ax.text(1.005, y, f"{int((on & sig).sum())}/{int(on.sum())} hub TFs  |  {int((~on & ok & sig).sum())}/{int((~on & ok).sum())} others", transform=ax.get_yaxis_transform(), fontsize=6.5, va="center", color="#555555")
+        ax.text(1.005, y, f"{int((on & sig).sum())}/{int(on.sum())} hub TFs", transform=ax.get_yaxis_transform(), fontsize=6.5, va="center", color="#555555")
     ax.set_yticks(range(len(L))); ax.set_yticklabels([g for g, _ in L], fontsize=8); ax.set_ylim(len(L) - .5, -.5); ax.axvline(0, color=INK, lw=.5)
     ax.set_title(h, fontsize=9, loc="left"); ax.spines[["top", "right"]].set_visible(False)
-axs[-1].set_xlabel("log2 fold change of the gene (knockdown / control)", fontsize=8)
+axs[-1].set_xlabel("log2 fold change of the gene: log2[(knockdown CP10k + 0.1) / (control CP10k + 0.1)]", fontsize=8)
 from matplotlib.lines import Line2D
 axs[0].legend(handles=[Line2D([], [], marker="o", ls="", color=OBS, mec=INK, label="TF that binds this gene in the hub"), Line2D([], [], marker="o", ls="", color=GRY, label="other knockdowns"),
                        Line2D([], [], marker="o", ls="", mfc="none", mec="#666666", label="black ring / * = |z| >= 2")], fontsize=6.5, frameon=False, loc="lower left", bbox_to_anchor=(0, 1.08), ncol=3)
 axs[0].set_xlim(-1.2, 1.2)
-fig.text(.99, .995, "counts at right: knockdowns with |z| >= 2", ha="right", va="top", fontsize=6.5, color="#555555")
-fig.subplots_adjust(left=.12, right=.78, top=.92, bottom=.07, hspace=.25)
+fig.text(.99, .995, "right: hub TFs whose knockdown changes the gene (|z| >= 2)", ha="right", va="top", fontsize=6.5, color="#555555")
+fig.subplots_adjust(left=.12, right=.86, top=.92, bottom=.07, hspace=.25)
 for ext in ("png", "pdf", "svg"): fig.savefig(f"{B}/plots/hub_genes_all_knockdowns.{ext}", dpi=250)
