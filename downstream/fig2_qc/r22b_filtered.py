@@ -1,6 +1,6 @@
 #!/usr/bin/env python
-"""Round 22b (round13/SPEC22.md): R17A unique sites rebuilt from the p<1e-5 & q<1e-2 ChIP peaks (main: unique vs the other
-5 filtered sets; strict: unique vs the other 5 filtered + unfiltered MACS3 + original files), tornado + own-first vs the
+"""Round 22b (round13/SPEC22.md): R17A unique sites rebuilt from the IDR<0.01 ChIP peaks (main: unique vs the other
+5 filtered sets; strict: unique vs the other 5 unfiltered files), tornado + own-first vs the
 current R17A; and the round 21 motif-anchored rows restricted to the TF's filtered ChIP peaks."""
 import subprocess
 from itertools import permutations
@@ -21,7 +21,7 @@ from fig2_common import FASTA, MEME_DB, ROOT  # noqa: E402
 pd.set_option("display.width", 250)
 CH = [f"chr{i}" for i in range(1, 23)] + ["chrX"]
 TF79 = sorted(p.stem for p in (INP / "five").glob("*.npz"))
-OD = O13 / "r22_macs"; FIG = ROOT / "paper_figures/fig2/output"
+OD = O13 / "r22_idr"; FIG = ROOT / "paper_figures/fig2/output"
 P6, P5, P4 = (np.array(list(permutations(range(k)))) for k in (6, 5, 4))
 LOG = []
 

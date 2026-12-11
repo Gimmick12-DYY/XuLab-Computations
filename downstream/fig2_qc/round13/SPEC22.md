@@ -2,7 +2,16 @@
 
 User: "For the ChIP-seq sorry, we should use p < 1*10^5 and q < 1*10^-2". Read as -log10 p >= 5 and -log10 q >= 2.
 
-## Peak files
+## Peak files: MACS3 re-call CANCELLED (user 2026-12-11 15:47: "no need to recall ... we use their IDR score")
+Jobs 12808635/12808636 were cancelled. `r22a_callpeaks.py` stays in git as unused. What follows under this heading is the cancelled plan.
+
+## Peak filter used: IDR < 0.01 (`r22a_idr.py`)
+- ENCODE IDR-thresholded files: column 5 = min(int(-125 * log2(IDR)), 1000). IDR < 0.01 is the same as score >= 831; the files already pass IDR < 0.05.
+- The cap at 1000 (IDR <= 0.0039) means stricter IDR cutoffs cannot be resolved.
+- ZNF282 is our own MACS2 call with no IDR. It keeps -log10 p >= 5 and -log10 q >= 2 (all 8,514 pass).
+- `strict` uniqueness = against the other 5 unfiltered files.
+
+### Cancelled MACS3 plan
 - The five ENCODE HEK293 IDR files (CTCF, MAZ, ZBTB7A, ZIC2, ZNF777) have no p-value: column 8 = -1.
 - ZNF282 (our MACS2 call on GSE SRR5197098/9) has p and q, and every peak already passes.
 - So all 6 are re-called with MACS3 3.x (cistopic env), giving one consistent set.
