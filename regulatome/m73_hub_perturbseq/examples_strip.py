@@ -16,9 +16,7 @@ for ax, h in zip(axs, hubs):
     for y, (g, ts) in enumerate(L):
         l = np.array([fc(t, g)[0] for t in TFS]); z = Z[:, gi[g]]; ok = np.isfinite(z) & np.isfinite(l); on = np.isin(TFS, list(ts)) & ok
         jy = rng.uniform(-.12, .12, len(TFS))
-        ax.scatter(l[ok & ~on], y + jy[ok & ~on], s=9, color=GRY, lw=0, zorder=1)
         sig = np.abs(np.nan_to_num(z)) >= 2
-        ax.scatter(l[ok & ~on & sig], y + jy[ok & ~on & sig], s=9, facecolor="none", edgecolor="#666666", lw=.6, zorder=1)
         ax.scatter(l[on], y + jy[on], s=26, color=OBS, edgecolor=INK, lw=np.where(sig[on], 1.2, 0.2), zorder=3)
         lab = np.flatnonzero(on & (sig | (np.abs(l) >= .3)))
         if on.sum() > 4 and (on & sig).sum() == on.sum(): lab = []; ax.annotate("all hub TFs *", (np.nanmax(l[on]), y), xytext=(6, 0), textcoords="offset points", fontsize=6.5, va="center")
@@ -28,8 +26,7 @@ for ax, h in zip(axs, hubs):
     ax.set_title(h, fontsize=9, loc="left"); ax.spines[["top", "right"]].set_visible(False)
 axs[-1].set_xlabel("log2 fold change of the gene: log2[(knockdown CP10k + 0.1) / (control CP10k + 0.1)]", fontsize=8)
 from matplotlib.lines import Line2D
-axs[0].legend(handles=[Line2D([], [], marker="o", ls="", color=OBS, mec=INK, label="TF that binds this gene in the hub"), Line2D([], [], marker="o", ls="", color=GRY, label="other knockdowns"),
-                       Line2D([], [], marker="o", ls="", mfc="none", mec="#666666", label="black ring / * = |z| >= 2")], fontsize=6.5, frameon=False, loc="lower left", bbox_to_anchor=(0, 1.08), ncol=3)
+axs[0].legend(handles=[Line2D([], [], marker="o", ls="", color=OBS, mec=INK, label="knockdown of a TF that binds this gene in the hub"),                        Line2D([], [], marker="o", ls="", mfc=OBS, mec=INK, mew=1.5, label="thick ring / * = |z| >= 2")], fontsize=6.5, frameon=False, loc="lower left", bbox_to_anchor=(0, 1.08), ncol=3)
 axs[0].set_xlim(-1.2, 1.2)
 fig.text(.99, .995, "right: hub TFs whose knockdown changes the gene (|z| >= 2)", ha="right", va="top", fontsize=6.5, color="#555555")
 fig.subplots_adjust(left=.12, right=.86, top=.92, bottom=.07, hspace=.25)
