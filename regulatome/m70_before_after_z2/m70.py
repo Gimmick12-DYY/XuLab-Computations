@@ -1,6 +1,6 @@
 # m70 (SPEC.md): before / after knockdown plot at |z| >= 2, linked vs expression-matched random genes.
 import sys, os; sys.path.insert(0, "/work/users/d/y/dyy12/envs/pptx_pydeps")
-import numpy as np, pandas as pd
+import numpy as np, pandas as pd, textwrap
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
 R = "/work/users/d/y/dyy12/XuLab/regulatome"; s = open(f"{R}/m57_stage1_q_cutoff/m57_report_q05.py").read(); exec(s[:s.index("RULES = {")])
@@ -49,7 +49,7 @@ for i in WL:
 RES = pd.DataFrame(RES)
 def style(mode):
     rp.use(); sl = mode == "slide"
-    if sl: plt.rcParams.update({"font.size": 13, "axes.labelsize": 14, "axes.titlesize": 14, "xtick.labelsize": 13, "ytick.labelsize": 13, "axes.linewidth": 0.9, "xtick.major.width": 0.9, "ytick.major.width": 0.9, "xtick.major.size": 4, "ytick.major.size": 4})
+    if sl: plt.rcParams.update({"font.size": 13, "axes.labelsize": 14, "axes.titlesize": 14, "xtick.labelsize": 13, "ytick.labelsize": 13, "axes.linewidth": 0.9, "xtick.major.width": 0.9, "ytick.major.width": 0.9, "xtick.major.size": 4, "ytick.major.size": 4, "legend.fontsize": 12})
     return sl
 def lines(ax, i, g, sl):
     a = np.log2(NC[i, g] + 1); b = np.log2(KD[i, g] + 1); u = UP[i, g]; d = DN[i, g]; gr = ~(u | d)
@@ -97,8 +97,8 @@ for mode in ("slide", "paper"):
         ax.plot([0, 1], [a, b], color=c, lw=1.0 if sl else 0.5, alpha=0.75, zorder=2); ax.scatter([0, 1], [a, b], s=22 if sl else 5, color=c, zorder=3, lw=0)
     ax.plot([0, 1], [RES["linked share |z| >= 2 %"].median(), RES["random share median %"].median()], color=INK, lw=2.4 if sl else 1.2, zorder=4)
     ax.set_xticks([0, 1]); ax.set_xticklabels(["ABC-linked", "Random,\nsame expression"]); ax.set_xlim(-0.35, 1.35); ax.set_ylabel("Genes with |z| ≥ 2 (%)"); ax.set_ylim(0, None)
-    fig.text(0.16, 0.02, f"56 TFs with links; one line per TF (random = median of 1,000 matched draws). Linked higher: {nab} TFs (red), lower: {nbe} (blue); median difference {mdd:+.2f} points; black: medians.",
-             fontsize=11 if sl else 5.5, color="#4D4D4D", wrap=True, va="bottom")
+    fig.text(0.06, 0.02, textwrap.fill(f"56 TFs with links; one line per TF (random = median of 1,000 matched draws). Linked higher: {nab} TFs (red), lower: {nbe} (blue); median difference {mdd:+.2f} points; black: medians.", 80 if sl else 70),
+             fontsize=11 if sl else 5.5, color="#4D4D4D", va="bottom")
     for ext in ("png", "pdf", "svg"): fig.savefig(f"{PL}/linked_vs_random_share_z2_{mode}.{ext}", dpi=200 if sl else 600)
     plt.close(fig)
 NOTES = ["Benchmark |z| >= 2 (m23 z, top-25 % cells). Up: z >= 2; down: z <= -2. Expression: m50 unit means, log2(CP10k + 1); knockdown = TF's top-25 % sgRNA cells, control = lane-matched non-targeting cells.",
