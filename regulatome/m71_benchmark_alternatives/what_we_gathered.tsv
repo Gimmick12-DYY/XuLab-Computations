@@ -1,0 +1,80 @@
+TF	expression after perturbation, HEK293/T, downloaded	KnockTF datasets (cell line not given)	binding, HEK293/T, downloaded	binding already held	curated targets	large items available (not downloaded)	large total GB
+ADNP					collectri 1; dorothea_ABC 4		0.0
+AKAP8L							0.0
+HP1			chipatlas SRX170376, SRX170377 (2 files)				0.0
+CHAMP1							0.0
+CTCF		DataSet_02_185, DataSet_03_056, DataSet_03_057, DataSet_04_005, DataSet_04_029	chipatlas DRX013190, SRX080331, SRX080350, SRX1353402, SRX1353403, SRX15710538, SRX15939570, SRX15939571, SRX17765257, SRX17765258, SRX17765259, SRX20611797, SRX20611798, SRX20611799, SRX20611844, SRX20611853, SRX20611854, SRX20611855, SRX20611860, SRX2424204, SRX2424205, SRX25254546, SRX25254554, SRX25254555, SRX25254557, SRX25254558, SRX25254559, SRX31087888, SRX31087889, SRX31087892, SRX31087893, SRX3172940, SRX3172941, SRX32768910, SRX32768911, SRX4221464, SRX4958391, SRX4958392, SRX4958393, SRX4958394, SRX4958395, SRX4958396, SRX4958403, SRX4958404, SRX4958405, SRX4958406, SRX4958407, SRX4958408, SRX5376146, SRX7959853 (50 files); encode ENCSR000DTW, ENCSR617IFZ (11 files); geo GSE129548, GSE215323, GSE215326, GSE246314, GSE253694, GSE253697, GSE278192, GSE76496 (81 files)	CTCF_HEK293_peaks (ENCFF314ZAL), GSE103651 ChIP-nexus, majority set	collectri 145; dorothea_ABC 975; trrust 30	ENCSR000DTW bam: 13.9 GB; ENCSR000DTW bigWig: 3.9 GB; ENCSR000DTW fastq: 3.8 GB; ENCSR617IFZ bam: 86.8 GB; ENCSR617IFZ bigWig: 41.5 GB; ENCSR617IFZ fastq: 14.2 GB; GSE129548 raw: 0.0 GB; GSE155541 track: 0.5 GB; GSE246314 raw: 0.0 GB; GSE278192 track: 5.8 GB; GSE76496 raw: 0.1 GB	170.5
+DDIT3					collectri 100; dorothea_ABC 4; trrust 18		0.0
+DNMT1					collectri 185; dorothea_ABC 4; trrust 31		0.0
+DR1					collectri 4; trrust 4		0.0
+E2F3					collectri 68; dorothea_ABC 14; trrust 13		0.0
+E4F1		DataSet_04_007, DataSet_04_030			collectri 9; dorothea_ABC 1; trrust 1		0.0
+EPAS1					collectri 92; dorothea_ABC 81; trrust 10		0.0
+ETS2		DataSet_01_149			collectri 111; dorothea_ABC 31; trrust 32		0.0
+EZH2	geo GSE214777 (3 files)		chipatlas SRX339949, SRX396276, SRX396278, SRX4599904, SRX4599905, SRX4599906, SRX4599907, SRX4599908, SRX4599909, SRX4599910, SRX4599911, SRX4599912, SRX4599913 (13 files); geo GSE190172, GSE214774, GSE214775, GSE235010, GSE235011 (52 files)		collectri 156; trrust 40	GSE190172 raw: 0.8 GB; GSE190172 track: 0.8 GB; GSE214774 raw: 0.8 GB; GSE214774 track: 0.8 GB; GSE214775 raw: 0.7 GB; GSE214775 track: 0.7 GB; GSE235010 raw: 1.5 GB; GSE235010 track: 1.5 GB; GSE235011 raw: 2.2 GB; GSE235011 track: 2.2 GB	12.1
+FLYWCH1					collectri 1		0.0
+FOXC1		DataSet_03_084			collectri 19; trrust 2		0.0
+FOXJ3					collectri 2		0.0
+FOXK1		DataSet_03_089	chipatlas SRX367492 (1 files)		collectri 3; dorothea_ABC 8		0.0
+GLYR1			chipatlas SRX13134696, SRX13134697 (2 files)				0.0
+HES1		DataSet_01_266			collectri 92; dorothea_ABC 7; trrust 8		0.0
+HOXA10		DataSet_01_358			collectri 49; dorothea_ABC 4; trrust 15		0.0
+HOXA5		DataSet_01_305			collectri 16; dorothea_ABC 4; trrust 4		0.0
+HOXB6					collectri 4		0.0
+HOXB8					collectri 3		0.0
+HOXB9		DataSet_02_15			collectri 7		0.0
+HOXC4		DataSet_03_128			collectri 3		0.0
+HOXC9					collectri 4; trrust 1		0.0
+HOXD10					collectri 5		0.0
+MAZ		DataSet_02_199	chipatlas SRX2423724, SRX2423725 (2 files); encode ENCSR290SSQ (4 files); geo GSE76496 (1 files)	ENCFF529XTF	collectri 47; dorothea_ABC 72; trrust 8	ENCSR290SSQ bam: 53.5 GB; ENCSR290SSQ bigWig: 32.7 GB; ENCSR290SSQ fastq: 8.7 GB	95.0
+MBD3		DataSet_03_160	chipatlas SRX19843161, SRX19843162, SRX19843163, SRX3114572 (4 files); geo GSE102945 (2 files)		collectri 1; dorothea_ABC 1	GSE102945 raw: 0.1 GB; GSE102945 track: 0.1 GB	0.2
+MEF2A		DataSet_01_265			collectri 118; dorothea_ABC 102; trrust 11		0.0
+MEF2D		DataSet_03_162, DataSet_03_163			collectri 28; dorothea_ABC 4; trrust 6		0.0
+MLX			chipatlas SRX20729528, SRX20729529, SRX20729530, SRX20729531 (4 files)		collectri 5; trrust 1		0.0
+MSX2					collectri 47; trrust 7		0.0
+MTF2					collectri 6		0.0
+NEUROD4					collectri 4		0.0
+NFYA		DataSet_01_131, DataSet_01_287, DataSet_01_288, DataSet_01_355, DataSet_02_76			collectri 93; dorothea_ABC 70; trrust 20		0.0
+NME2					collectri 1; dorothea_ABC 1		0.0
+NR1D2					collectri 7		0.0
+NRF1		DataSet_02_62			collectri 90; dorothea_ABC 78; trrust 15		0.0
+PA2G4					collectri 5; trrust 4		0.0
+PCGF6			chipatlas SRX113585 (1 files)				0.0
+POGK							0.0
+RBBP4							0.0
+RBBP7		DataSet_02_74			trrust 1		0.0
+RBPJ			chipatlas SRX15903462, SRX15903463, SRX15903465, SRX15903466 (4 files)		collectri 155; dorothea_ABC 61; trrust 4		0.0
+RELA		DataSet_01_30, DataSet_01_80, DataSet_02_39, DataSet_03_222, DataSet_03_223, DataSet_03_224	chipatlas SRX1457745, SRX1457746, SRX1457747, SRX1457748, SRX2255898, SRX2255899, SRX2255900, SRX2255901, SRX4894934, SRX4894935, SRX8512550, SRX8512551 (12 files)		collectri 962; dorothea_ABC 243; trrust 301		0.0
+SAFB		DataSet_02_11					0.0
+SETDB1		DataSet_02_52	chipatlas SRX10977220, SRX10977221 (2 files); encode ENCSR348AGV (1 files); geo GSE275351 (6 files)	ENCFF000ZTR (reads-based peaks)		ENCSR348AGV bam: 3.9 GB; ENCSR348AGV bigWig: 1.4 GB; ENCSR348AGV fastq: 0.9 GB; GSE275351 raw: 0.0 GB; GSE290414 raw: 3.2 GB; GSE290414 track: 1.4 GB	10.8
+SMARCA1					collectri 54; trrust 2		0.0
+SOX12							0.0
+SOX4		DataSet_01_140, DataSet_01_260, DataSet_03_246, DataSet_03_247			collectri 23; dorothea_ABC 3; trrust 8		0.0
+SRCAP					collectri 2; trrust 2		0.0
+SREBF2					collectri 70; dorothea_ABC 90; trrust 20		0.0
+STAG2							0.0
+TBX3		DataSet_03_265			collectri 23; trrust 2		0.0
+THAP6							0.0
+TRAFD1							0.0
+WIZ			chipatlas SRX738356 (1 files)			GSE70914 raw: 0.2 GB	0.2
+XPA							0.0
+ZBTB40							0.0
+ZBTB43							0.0
+ZBTB7A			chipatlas SRX2424443, SRX2424444 (2 files); encode ENCSR773REP (5 files)	ENCFF114DGV	collectri 36; dorothea_ABC 90; trrust 6	ENCSR773REP bam: 64.5 GB; ENCSR773REP bigWig: 36.2 GB; ENCSR773REP fastq: 10.4 GB	111.2
+ZIC2		DataSet_01_121	chipatlas SRX3322796, SRX3322797 (2 files); encode ENCSR728MWW (5 files)	ENCFF359GIY	collectri 7; dorothea_ABC 2; trrust 2	ENCSR728MWW bam: 65.5 GB; ENCSR728MWW bigWig: 36.8 GB; ENCSR728MWW fastq: 11.5 GB	113.8
+ZNF143		DataSet_02_59	chipatlas SRX159130, SRX25254547, SRX25254548, SRX25254549, SRX25254550, SRX25254551, SRX25254552, SRX25254553, SRX25254556 (9 files)		collectri 30; dorothea_ABC 51; trrust 4	GSE126919 raw: 0.8 GB; GSE126919 track: 0.8 GB	1.6
+ZNF282			geo GSE78099 (1 files)	GSM2466515 ChIP-exo		GSE78099 raw: 0.0 GB	0.0
+ZNF367							0.0
+ZNF503					collectri 2		0.0
+ZNF507	geo GSE172285 (1 files)						0.0
+ZNF512							0.0
+ZNF512B							0.0
+ZNF581							0.0
+ZNF606							0.0
+ZNF644			chipatlas SRX738355 (1 files)		dorothea_ABC 7		0.0
+ZNF703							0.0
+ZNF746		DataSet_03_293			collectri 3		0.0
+ZNF768			chipatlas SRX5457206, SRX5457207 (2 files); encode ENCSR070HWF (6 files); geo GSE76496 (3 files)			ENCSR070HWF bam: 102.9 GB; ENCSR070HWF bigWig: 51.4 GB; ENCSR070HWF fastq: 18.9 GB	173.2
+ZNF777			chipatlas SRX3322180, SRX3322181 (2 files); encode ENCSR295BIP (5 files); geo GSE78099 (1 files)	ENCFF735CAY		ENCSR295BIP bam: 85.9 GB; ENCSR295BIP bigWig: 41.9 GB; ENCSR295BIP fastq: 15.2 GB	143.0
+ZNF79			geo GSE78099 (1 files)		collectri 1		0.0
+ZUFSP							0.0
