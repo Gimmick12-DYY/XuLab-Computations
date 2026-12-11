@@ -197,7 +197,8 @@ pd.set_option("display.width", 500); pd.set_option("display.max_colwidth", 40)
 print(T[cols].head(15).round(2).to_string(index=False))
 
 # contact sheet: raw (top) and log2 O/E (bottom) ---------------------------------------------------------------------------------
-plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial"], "font.size": 9, "axes.spines.top": False, "axes.spines.right": False})
+plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial"], "font.size": 9, "axes.spines.top": False, "axes.spines.right": False,
+                     "pdf.fonttype": 42, "ps.fonttype": 42, "svg.fonttype": "none"})
 top = T.head(5)
 fig, axs = plt.subplots(3, 5, figsize=(24, 11), gridspec_kw=dict(height_ratios=[3, 3, 1.1], hspace=0.12, wspace=0.18))
 for k, (_, t) in enumerate(top.iterrows()):
@@ -230,4 +231,5 @@ for k, (_, t) in enumerate(top.iterrows()):
 fig.suptitle("RBBP4 Hi-C locus candidates v3 (WT HEK293T); labels = dot / donut  /  O/E; circles = best centre within ±1 bin; bottom triangles = log2 O/E",
              x=0.01, ha="left", fontsize=11)
 fig.savefig(SHEET, dpi=120, bbox_inches="tight", facecolor="white")
+fig.savefig(Path(SHEET).with_suffix(".pdf"), dpi=300, bbox_inches="tight", facecolor="white")   # editable PDF (TrueType text; triangles raster)
 print("sheet:", SHEET)

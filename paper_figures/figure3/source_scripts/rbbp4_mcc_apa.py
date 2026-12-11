@@ -114,5 +114,5 @@ for ax, (name, v) in zip(axs, res.items()):
                  f"n = {v['n']:,}; P2LL {v['P2LL']:.2f}; centre O/E {v['centre_OE']:.2f}", fontsize=7)
 cb = fig.colorbar(im, ax=axs, fraction=0.02, pad=0.02); cb.set_label("Mean observed / expected", fontsize=7)
 fig.suptitle("APA, WT HEK293T Hi-C 10 kb; MCC, Multi-region Coordinated Cluster; controls distance-matched", fontsize=7, x=0.01, ha="left")
-for ext in ("png", "svg"): fig.savefig(OUT / f"rbbp4_mcc_apa.{ext}", dpi=300, bbox_inches="tight")
+for ext in ("png", "svg", "pdf"): fig.savefig(OUT / f"rbbp4_mcc_apa.{ext}", dpi=300, bbox_inches="tight")
 print(T.round(3).to_string())

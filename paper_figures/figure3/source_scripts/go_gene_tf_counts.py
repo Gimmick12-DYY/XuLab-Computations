@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 for f in glob.glob("/work/users/d/y/dyy12/fonts/arial/*.ttf"): fm.fontManager.addfont(f)
 plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial"], "font.size": 6, "axes.labelsize": 7, "svg.fonttype": "none",
-                     "axes.spines.top": False, "axes.linewidth": 0.6, "legend.frameon": False})
+                     "axes.spines.top": False, "axes.linewidth": 0.6, "legend.frameon": False, "pdf.fonttype": 42, "ps.fonttype": 42})
 X = Path("/work/users/d/y/dyy12/XuLab"); TG = X / "cobinding/tf_groups"; OUT = Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True)
 ann = set()
 for ln in gzip.open(X / "data/go/goa_human.gaf.gz", "rt"):
@@ -58,5 +58,5 @@ ax.set_xticks(k[(k - 1) % max(1, mx // 15) == 0] if mx > 20 else k)
 a2 = ax.twinx(); a2.plot(k, D.cum_pct_genes, color="#B83A2E", lw=0.8, marker="o", ms=1.8); a2.set_ylim(0, 100); a2.set_ylabel("Cumulative % of genes", color="#B83A2E")
 a2.tick_params(axis="y", colors="#B83A2E"); a2.spines["right"].set_color("#B83A2E"); a2.spines["top"].set_visible(False)
 ax.legend(loc="upper right", bbox_to_anchor=(0.97, 0.75), fontsize=6)
-fig.savefig(OUT / "go_gene_tf_counts.png", dpi=300); fig.savefig(OUT / "go_gene_tf_counts.svg")
+fig.savefig(OUT / "go_gene_tf_counts.png", dpi=300); fig.savefig(OUT / "go_gene_tf_counts.svg"); fig.savefig(OUT / "go_gene_tf_counts.pdf")   # editable PDF (TrueType text)
 print(D.to_string(index=False)); print(S.to_string(index=False)); print(C.to_string(index=False)); print(T.head(8).to_string())

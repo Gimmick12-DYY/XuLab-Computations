@@ -181,7 +181,8 @@ print("settings, RBBP4 MCC distribution:"); print(T.iloc[1:][[c for c in T if c.
 print("with >= 1 promoter, top 5:"); print(T.iloc[1:][T.iloc[1:].n_promoter >= 1][[c for c in cols if c in T]].head(5).round(2).to_string(index=False))
 
 # contact sheet: top 5 at 10 kb, circles at the best +-20 kb centres -----------------------------------------------------------
-plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial"], "font.size": 9, "axes.spines.top": False, "axes.spines.right": False})
+plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial"], "font.size": 9, "axes.spines.top": False, "axes.spines.right": False,
+                     "pdf.fonttype": 42, "ps.fonttype": 42, "svg.fonttype": "none"})
 top = T.iloc[1:6]
 fig, axs = plt.subplots(2, 5, figsize=(22, 7.5), gridspec_kw=dict(height_ratios=[3.2, 1], hspace=0.08, wspace=0.18))
 for k, (_, t) in enumerate(top.iterrows()):
@@ -205,4 +206,5 @@ for k, (_, t) in enumerate(top.iterrows()):
     a2.set_xlabel(f"{c} (Mb)")
 fig.suptitle("RBBP4 MCC Hi-C locus candidates (WT HEK293T, 10 kb); circles = best centre within ±10 kb; numbers = dot / donut", x=0.01, ha="left", fontsize=11)
 fig.savefig(SHEET, dpi=130, bbox_inches="tight", facecolor="white")
+fig.savefig(Path(SHEET).with_suffix(".pdf"), dpi=300, bbox_inches="tight", facecolor="white")   # editable PDF (TrueType text; triangles raster)
 print("sheet:", SHEET)

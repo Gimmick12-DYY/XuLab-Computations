@@ -73,7 +73,7 @@ print("specific terms q<0.05 across leave-outs: max", S.specific_terms_q005.max(
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt, glob as _g
 from matplotlib import font_manager as fm
 for f in _g.glob("/work/users/d/y/dyy12/fonts/arial/*.ttf"): fm.fontManager.addfont(f)
-plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial"], "font.size": 6, "svg.fonttype": "none"})
+plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial"], "font.size": 6, "svg.fonttype": "none", "pdf.fonttype": 42, "ps.fonttype": 42})
 tfs = [d for d in S.left_out if d != "(none)"]; MM = 1 / 25.4
 fig, ax = plt.subplots(figsize=(183 * MM, 46 * MM)); fig.subplots_adjust(left=0.23, right=0.99, bottom=0.36, top=0.9)
 for i, t in enumerate(FOCUS):
@@ -84,4 +84,4 @@ ax.set_yticks(range(len(FOCUS))); ax.set_yticklabels(list(FOCUS.values())); ax.s
 ax.set_xticks(range(len(tfs))); ax.set_xticklabels(tfs, rotation=90, fontsize=4.5); ax.set_xlim(-0.7, len(tfs) - 0.3)
 for sp in ("top", "right"): ax.spines[sp].set_visible(False)
 ax.set_xlabel("TF left out (pooled conserved list rebuilt without it)"); ax.set_title("Filled = term still q < 0.05 after leaving the TF out", fontsize=6, loc="left")
-fig.savefig(OUT / "go_pooled_robustness.png", dpi=300); fig.savefig(OUT / "go_pooled_robustness.svg")
+fig.savefig(OUT / "go_pooled_robustness.png", dpi=300); fig.savefig(OUT / "go_pooled_robustness.svg"); fig.savefig(OUT / "go_pooled_robustness.pdf")   # editable PDF
