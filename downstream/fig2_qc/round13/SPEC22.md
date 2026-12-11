@@ -32,3 +32,18 @@ Jobs 12808635/12808636 were cancelled. `r22a_callpeaks.py` stays in git as unuse
    - Aggregated renders: `fig2_tornado_r22_{current_R17A,filtered_R17A,strict_R17A}_agg`.
 3. Round 21 motif-anchored rows: all rows vs only the motif sites inside that TF's filtered ChIP peaks, scored the same way.
    - Renders: `fig2_tornado_r22_motif_{all,in_own_filtered_peak}_agg`.
+
+## 22c: sparsity matching, and both filters (user, 2026-12-11 15:49)
+- Two analyses:
+  - `idr6`: IDR<0.01 unique sites from 22b, 6 TFs.
+  - `both5`: IDR<0.01 AND column-9 q<0.01 (ZNF282: p/q filter), ZNF777 dropped (225 peaks). Uniqueness is checked against the other 4 both-filtered sets plus ZNF777 IDR<0.01. Same R17A rules otherwise.
+- Variants, each with own-first (1,000 resamples) and diagonal p with and without CTCF:
+  - unmatched;
+  - `depth`: our TFs binomially thinned to the shallowest TF in the analysis, pool scaled to match, 3 seeds averaged;
+  - `sites`: blocks downsampled to the smallest block, 3 seeds;
+  - `depth+sites`;
+  - `groups`: consecutive rank groups within each block, sized so each group holds >= ~20 reads per TF on average (+-250 bp), bootstrap over groups;
+  - `groups+depth`.
+- Sparsity table: reads per site within +-250 bp (mean, median, zero fraction, block total) per our TF x block, unmatched and depth-matched.
+- Render: `fig2_tornado_r22_matched_{idr6,both5}_agg`, depth+sites matched (seed 1) next to ChIP/input.
+- Script: `r22c_matched.py`, run after 22b.
