@@ -178,7 +178,7 @@ def agg(name, title, blk, cols):
     fig, ax = plt.subplots(len(nbk), len(cols), figsize=(1.35 * len(cols) + 1, 1.2 * len(nbk) + 1), squeeze=False)
     for r, b in enumerate(nbk):
         for j, (lab, A, _, _, xl, trk) in enumerate(cols):
-            x = np.linspace(-xl, xl, A.shape[1]); own = b < 6 and trk == b
+            xv = float(xl.split()[0]); x = np.linspace(-xv, xv, A.shape[1]); own = b < 6 and trk == b
             ax[r, j].plot(x, np.nanmean(A[blk == b], 0), color="#b2182b" if own else "#444444", lw=1.1); ax[r, j].tick_params(labelsize=4.5)
             if r == 0:
                 ax[r, j].set_title(lab.replace(" ", "\n", 1), fontsize=6)
