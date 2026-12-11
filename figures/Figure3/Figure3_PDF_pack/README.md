@@ -79,3 +79,24 @@ Not exported:
 Raster parts (embedded images, everything else vector): module_edges_hic_support – heatmap cells; se_browser and the Hi-C locus panels – Hi-C contact triangles; se_3d_structure – 3D render; the locus-screen contact sheets and the APA – Hi-C matrices.
 Large originals (rbbp4_network, ets2_network_genome, rbbp4_hic_circos, top_shared_edges_chord, Hi-C loci) keep their canvas size and must be scaled down when placed.
 Figure legend notes: `Figure3/figure_legend_notes.md`.
+
+## previous_plots/ – earlier Figure 3 plots (added 2026-12-11)
+
+Seven earlier plots, regenerated on Longleaf from their scripts (matplotlib, pdf.fonttype 42, Arial) by `figures/Figure3/scripts/run_fig3_pdf_export_previous.sbatch`, which runs each script through `pdf_export_runner.py`. Content unchanged; small input tables were copied from the Mac folders where the plots were first made. All 11 PDFs pass `check_pdf_text.py` (embedded TrueType Arial, no one-letter text boxes). Old wording kept: the files marked "clique" below still say "clique".
+
+| File | What it is (deck slide) | Source script |
+|---|---|---|
+| 1_loopedge_rosette.pdf | chr16p11.2 hub: the 18 loop-edges form a rosette, conformation 1506 (slide 60, right) | results_3d_model/tf_polymer_hicfirst/scripts/23_flower_kb_only.py --figure --slide |
+| 2a_loopedges_3d_structure.pdf | The 18 loop-edges in one Hi-C-constrained structure, 3D render + labels (slide 60, left) | same script as 1 |
+| 2b_hic_constrained_3d_model.pdf | Hi-C-constrained 3D model of the chr16p11.2 hub, conformation 3338 (slide 134; this PDF keeps the script's title, the slide image had none) | results_3d_model/tf_polymer_hicfirst/scripts/15_simple_figure.py --figure |
+| 3a_se_browser_chr19_slide63.pdf | Earlier SE browser, chr19 0.43–2.25 Mb, edges coloured by type (slide 63) | results_3d_model/se_sedb/scripts/19_final_browser.py |
+| 3b_se_browser_side_panel_slide63.pdf | Its side panel: edge counts and direct Hi-C test (slide 63) | same script as 3a |
+| 4_tf_x_shared_pairs_clustered.pdf | TF × shared-pair heatmap, pairs shared by ≥3 TFs (n = 1,423) (slide 119) | cobinding/hub_figures/shared_pairs/plot_tf_pair_clustered_byntf.py |
+| 5a_pairs_loop_support_own_null.pdf | Pairs with Hi-C loop support + observed vs own 10,000-shuffle null (slide 109) | cobinding/hub_figures/descriptive/plot_s1d_split.py (figD1) |
+| 5b_loop_edge_coverage_bars.pdf | Cliques by loop-edge coverage, stacked bars (slide 110) – says "clique" | same script (figD2) |
+| 6_tf_x_tf_shared_edges.pdf | TF × TF identical clique edges, purple (slide 116) – says "clique" | cobinding/hub_figures/clique_edge_overlap/plot_edges.py |
+| 7a_tf_x_tf_jaccard_B1-B3.pdf | TF × TF Jaccard of clique regions, blocks B1–B3 (slide 115) – says "clique" | cobinding/hub_figures/clique_edge_overlap/plot_jaccard.py |
+| 7b_tf_x_tf_jaccard_B1-B3_paletteC.pdf | Same heatmap in palette C (slide 54) – says "clique" | cobinding/hub_figures/clique_edge_overlap/plot_jaccard_paletteC.py |
+
+The current chr19 SE browser (chr19:430,001–1,950,000) is main/se_browser.pdf (already in the pack, passes the check), not repeated here.
+Raster parts: the 3D renders in 2a and 2b (PyMOL images; labels, leader lines and legends are live text); the Hi-C triangle in 3a; the heatmap cells in 4, 6, 7a, 7b (matplotlib imshow). Everything else is vector.
