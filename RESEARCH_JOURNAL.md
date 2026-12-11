@@ -25,6 +25,11 @@ cluster is the usual cause of "unchanged output."
 
 ## Log (newest first)
 
+### 2026-12-11 — Perturb-seq benchmark back to |z| >= 2
+- **Context:** after m67 Amendments 3-5 (|z| is 2.1x chance and reproduces between cell halves; fold-change rules are inflated by low-expression genes), Yuyang: "do |z| >= 2 then, what are the precision/recall for the stage 1 and stage 2?"
+- **Change:** benchmark = |z| >= 2 (m23 z, top-25 % cells; 63,954 targets, median 873 per TF). Replaces the centred 1.25x choice of 2026-12-09. Stage 1: precision 9.71 % / recall 27.86 % (test 9.17 / 30.51, base 8.23 / 27.37). Stage 2 (m64, label z2) test top 10 % of links: ABC only 12.19 %, ABC + RNA + external 27.52 %, RNA + external 27.75 %; all pairs at Stage 1 size 14.91 % / 49.60 %.
+- **Files:** regulatome/m64_stage2_ml/out/stage2_ml_precision_recall.xlsx, regulatome/m57_stage1_q_cutoff/.
+
 ### 2026-12-09 — Perturb-seq benchmark set to centred fold change 1.25x (m68; m64 Amendment 2)
 - **Context:** Yuyang chose on the decision card: "Centred, 1.25x up or down" (after m67: global downward shift of all knockdowns, chance reference, split-half reproducibility).
 - **Change:** target = fold change divided by the TF's median over its 11,228 genes is >= 1.25 or <= 1/1.25. Replaces the literal and symmetric 1.5x rules; Stage 2 (m64) main label is fc125_centred. Stage 1 on it: 98,222 targets (median 1,368 per TF), 24,988 in both, precision 13.62 % (base rate 13.89 %), recall 25.44 % (share linked 25.94 %); test TFs 16.83 % / 27.90 %. Stage 2 test (scored once), top 10 % of links per TF: ABC only 17.98 %, ABC + RNA + external 25.72 %, RNA + external 26.13 % (base 16.51 %); ABC adds nothing. Split-half repeat share for this label is 1.12x its independence level, below control-cell noise pairs (1.22x): gene-level calls are noise-dominated (m67 Amendment 2).
