@@ -69,7 +69,7 @@ PO = AB["direction_pooled"]
 for mode in ("slide", "paper"):
     sl = style(mode)
     # A: class of the strongest linked peak per TF
-    fig, ax = plt.subplots(figsize=(13.33, 5.2) if sl else (7.1, 2.4)); fig.subplots_adjust(left=0.06, right=0.88, bottom=0.25, top=0.95); x = np.arange(len(A)); bot = np.zeros(len(A))
+    fig, ax = plt.subplots(figsize=(13.33, 5.2) if sl else (7.1, 2.4)); fig.subplots_adjust(left=0.06, right=0.8, bottom=0.25, top=0.95); x = np.arange(len(A)); bot = np.zeros(len(A))
     for c, lab in zip("PERO", ("Promoter", "Enhancer", "Repressive", "Other")): ax.bar(x, 100 * A[f"s{c}"].values, bottom=bot, color=CC[c], width=0.85, label=lab); bot += 100 * A[f"s{c}"].values
     ax.set_xticks(x); ax.set_xticklabels(A.TF, rotation=90, fontsize=9 if sl else 4.5); ax.set_xlim(-0.6, len(A) - 0.4); ax.set_ylim(0, 100); ax.set_ylabel("Stage 1 links (%)"); ax.legend(frameon=False, loc="center left", bbox_to_anchor=(1.0, 0.5), title="Strongest linked peak")
     save(fig, f"link_class_per_TF_{mode}")
@@ -86,7 +86,7 @@ for mode in ("slide", "paper"):
     axs[0].set_ylabel("Responders going up (%)"); axs[1].legend(frameon=False, loc="upper right", fontsize=10 if sl else 4.5)
     save(fig, f"up_share_by_link_class_{mode}")
     # C: rungs
-    fig, axs = plt.subplots(1, 3, figsize=(13.33, 5.0) if sl else (7.1, 2.5)); fig.subplots_adjust(left=0.06, right=0.98, bottom=0.2, top=0.88, wspace=0.35)
+    fig, axs = plt.subplots(1, 3, figsize=(13.33, 5.0) if sl else (7.1, 2.5)); fig.subplots_adjust(left=0.06, right=0.98, bottom=0.34, top=0.9, wspace=0.35)
     for ax, sp in zip(axs[:2], SPL):
         d = RESP[(RESP.split == sp) & (RESP.label == "|z| >= 2")]
         for rung in RL.values():
@@ -94,7 +94,7 @@ for mode in ("slide", "paper"):
         s1 = d[d.rung.str.startswith("Stage 1")].iloc[0]; ax.plot([s1["recall %"]], [s1["precision %"]], "D", color=INK, ms=8 if sl else 3, label="Stage 1 list"); ax.axhline(s1["base rate % (all pairs)"], color=GR, ls="--", lw=1 if sl else 0.5)
         ax.set_title(sp.split(" (")[0].replace("dev", "Development TFs").replace("test", "Test TFs"), loc="left"); ax.set_xlabel("Recall (% of |z| ≥ 2 targets)"); ax.set_ylabel("Precision (%)")
     axs[0].legend(frameon=False, fontsize=9 if sl else 4.2, loc="upper right")
-    d = DIR[DIR.label == "|z| >= 2"]; labs = list(d.model.unique()); short = {m: m.replace("baseline: ", "").replace(" (uses that TF's labels)", "*").replace("TF's own majority direction", "TF majority").replace("TF's unlinked-responder majority", "Unlinked majority").replace("dev-set majority", "Dev majority") for m in labs}
+    d = DIR[DIR.label == "|z| >= 2"]; labs = list(d.model.unique()); short = {m: m.replace("baseline: ", "").replace(" (uses that TF's labels)", "*").replace("TF's own majority direction", "TF majority").replace("TF's unlinked-responder majority", "Unlinked majority").replace("dev-set majority", "Dev majority").replace("ABC + ATAC + ChromHMM + H3K27ac", "+ ATAC + ChromHMM + K27ac").replace("ABC + ATAC + ChromHMM", "+ ATAC + ChromHMM").replace("ABC + ChromHMM", "+ ChromHMM") for m in labs}
     x = np.arange(len(labs)); w_ = 0.38
     for k, (sp, col) in enumerate(zip(SPL, ("#7A7A7A", INK))):
         e = d[d.split == sp].set_index("model").reindex(labs); axs[2].bar(x + (k - 0.5) * w_, e["correct %"], width=w_, color=[RC.get(m, "#BDBDBD") for m in labs], edgecolor=col, lw=1.2 if sl else 0.4, hatch=None if k == 0 else "///", label=sp.split(" (")[0])
