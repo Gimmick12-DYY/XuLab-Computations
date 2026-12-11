@@ -25,6 +25,11 @@ cluster is the usual cause of "unchanged output."
 
 ## Log (newest first)
 
+### 2026-12-11 — m74 binding strength vs Perturb-seq response, correlation (no cutoffs)
+- **Question:** Yuyang: "we could do a correlation instead". Spearman rho per TF between our binding scores (ABC sum, strongest peak signal, linked peaks, ABC sum by ChromHMM class P / E / R / O, P + E - R) and signed z or |z|, on linked genes and on all genes; bootstrap over genes and a TF-swap reference (another TF's z, 200 draws). Spec `8f96d0c` before numbers; full run job 12862710, figures 12865241.
+- **Result:** all pooled medians within +-0.05 and inside the swap range (peak signal vs signed z, linked genes: median 0.049, swap 0.049 [0.040, 0.058]); 6.4 % of TF x score cells beat the swap at p < 0.05 (about chance). Stronger binding goes with slightly positive z, not negative; R-class ABC on linked genes (10 TFs) median -0.116 vs swap 0.003, the wrong sign for de-repression. Any binding-response relation here is a property of the gene, not of the TF.
+- **Files:** regulatome/m74_binding_response_correlation/out/binding_response_correlation.xlsx; Mac perturbseq_matrix/stage2_ml/binding_response_correlation.xlsx; Figure5/stage2_correlation/.
+
 ### 2026-12-11 — m72 ChromHMM class of linked peaks and direction of regulation; Stage 2 without RNA-seq
 - **Question:** Yuyang dropped RNA-seq features from Stage 2 ("that's cheating") and asked whether the ChromHMM class of our bound elements, with HEK293T ATAC and H3K27ac, tells enhancer vs repressor binding and the direction of regulation. Spec `f05e8f8` before numbers; build 12860242, fit array 12860243 (24 tasks), summary 12861390.
 - **Result:** strongest linked peak P 54.8 %, E 5.6 %, R 2.0 %, O 37.7 % of 183,470 links. Up share of linked responders at |z| >= 2: E 68 %, P 51 %, R 43 % (unlinked 51 %); a within-class swap of links between TFs gives the same (E 70, P 51, R 44), so the class marks which genes go up after any knockdown, not the TF's own direction; R links go up less, against de-repression. Stage 2 rungs ABC / +ChromHMM / +ATAC / +H3K27ac: test top 10 % precision 12.2 to 12.8 %; all-pairs at Stage 1 size 8.4 to 8.5 % (Stage 1 list 9.2 %); direction 56.7 to 58.3 % correct vs 58.1 % for the TF's unlinked-responder majority.
