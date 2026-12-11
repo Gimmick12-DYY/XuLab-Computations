@@ -159,6 +159,11 @@ if not QK:
     with pd.ExcelWriter(f"{O}/before_after_z2_counts.xlsx", mode="a", engine="openpyxl", if_sheet_exists="replace") as w:
         SUM.merge(CH, on="rule").to_excel(w, sheet_name="Cutoff_sweep", index=False); PT.to_excel(w, sheet_name="Cutoff_sweep_per_TF", index=False)
 # figure
+def style(mode):
+    rp.use(); sl = mode == "slide"
+    if sl: plt.rcParams.update({"font.size": 13, "axes.labelsize": 14, "axes.titlesize": 14, "xtick.labelsize": 13, "ytick.labelsize": 13, "axes.linewidth": 0.9, "xtick.major.width": 0.9, "ytick.major.width": 0.9, "xtick.major.size": 4, "ytick.major.size": 4, "legend.fontsize": 12})
+    else: plt.rcParams.update({"font.size": 6, "axes.labelsize": 6.5, "axes.titlesize": 6.5, "xtick.labelsize": 6, "ytick.labelsize": 6, "legend.fontsize": 5.5, "axes.linewidth": 0.5})
+    return sl
 RN = [nm for nm, _ in RULES]; XL = ["≥2", "≥2.5", "≥3", "≥4", "≥5", "top\n100", "top\n300"]
 for mode in ("slide", "paper"):
     sl = style(mode); fig, (a0, a1) = plt.subplots(1, 2, figsize=(13.33, 6.0) if sl else (7.1, 3.0), gridspec_kw=dict(wspace=0.3)); fig.subplots_adjust(left=0.07, right=0.98, top=0.9, bottom=0.27 if sl else 0.3)
