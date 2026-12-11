@@ -1,10 +1,11 @@
 """Figure 3f: chord diagram of the 10 most widely shared promoter-enhancer MCC edges and the TFs that have each exact edge in one of
 their Multi-region Coordinated Clusters. Edges (> 25 kb) are ranked by number of TFs, then length; one per locus (an edge whose
-promoter lies within 200 kb of an already picked edge is skipped). Since 2026-12-11 only promoter-distal edges whose distal end overlaps
-an ENCODE SCREEN V4 enhancer-like cCRE (pELS or dELS, distal region +-1 kb) are drawn (user request: keep gene promoters, keep distal
-ends only if ENCODE calls them enhancers); promoter-promoter and distal-distal edges are left out. Left: TFs (shade = how many of the
-edges the TF has); right: the edges (label = promoter gene, the cCRE accession and class, length, number of TFs, and whether the edge
-is on a Peakachu 0.7 loop).
+promoter lies within 200 kb of an already picked edge is skipped). Since 2026-12-11 only promoter-distal edges whose distal end has a
+HEK293T 18-state ChromHMM enhancer state (EnhA1/EnhA2/EnhG1/EnhG2/EnhWk/EnhBiv) within +-1 kb are drawn (user request: keep gene
+promoters, keep distal ends only if they are enhancers, called with ChromHMM); promoter-promoter and distal-distal edges are left out.
+Left: TFs (shade = how many of the edges the TF has); right: the edges (label = promoter gene, the ENCODE cCRE ID of the
+distal end with its strongest HEK293T ChromHMM enhancer state in brackets, length, number of TFs, and whether the edge is on a
+Peakachu 0.7 loop).
 
 Inputs (source_data/): f_promoter_edges_ccre.tsv (prepare_source_data.derive_promoter_edges_ccre: every promoter edge with its
   cCRE / ChromHMM annotation and kept yes/no), f_top_shared_module_edges.tsv (all MCC edges shared by >= 2 TFs, from edge_overlap.py)
@@ -47,9 +48,9 @@ def main(src, out):
         if len(pick) == 10:
             break
     if len(pick) < 10:
-        print(f"chord: only {len(pick)} promoter-ELS edges pass (one per locus); drawing {len(pick)}")
-    pd.DataFrame([dict(promoter_region=r.promoter_region, promoter_genes=r.promoter_genes, distal_region=r.distal_region, ccre=r.label_ccre,
-                       chromhmm_enh_1kb=r.chromhmm_enh_1kb, distance_kb=r.distance_kb, n_tfs=r.n, tfs=r.tfs, on_loop_0_7=r.on_loop_0_7)
+        print(f"chord: only {len(pick)} promoter-enhancer edges pass (one per locus); drawing {len(pick)}")
+    pd.DataFrame([dict(promoter_region=r.promoter_region, promoter_genes=r.promoter_genes, distal_region=r.distal_region, enhancer=r.label_enh,
+                       chromhmm_enh_states=r.chromhmm_enh_states, ccre=r.label_ccre, distance_kb=r.distance_kb, n_tfs=r.n, tfs=r.tfs, on_loop_0_7=r.on_loop_0_7)
                   for r in pick]).to_csv(Path(out) / "top_shared_edges_chord_edges.tsv", sep="\t", index=False)
 
     def ribbon(ax, a1, a2, b1, b2, col, alpha, r=0.94):
@@ -86,7 +87,7 @@ def main(src, out):
         x, y = pol((s + e) / 2, 1.06)
         y = min(y, ylast - 0.15)
         ylast = y
-        ax.text(x, y, f"{r.promoter_genes} prom. ↔ {r.label_ccre}\n"
+        ax.text(x, y, f"{r.promoter_genes} prom. ↔ {r.label_enh}\n"
                       f"{r.distance_kb:g} kb · {r.n} TFs" + (" · on a 0.7 loop" if r.on_loop_0_7 else ""), ha="left", va="center", fontsize=11)
     for t in tfb:
         s, e, _ = tp[t]

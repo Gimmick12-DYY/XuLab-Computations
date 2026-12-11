@@ -251,9 +251,12 @@ CCRE = "data/encode_ccre/GRCh38-cCREs.V4.bed"   # ENCODE SCREEN registry V4 (dow
 def derive_promoter_edges_ccre(dst):
     """Promoter edges of f_top_shared_module_edges.tsv (> 25 kb; one end a gene promoter, i.e. promoter gene ids present) with the
     distal end annotated: ENCODE SCREEN V4 cCREs overlapping the distal region +-1 kb (IDs and classes; enhancer-like = pELS or dELS)
-    and the HEK293T 18-state ChromHMM state at its midpoint plus any Enh* state within +-1 kb (cross-check). Promoter-promoter edges are
-    listed with kept = no (no distal end); distal-distal edges are not listed. kept = yes when the distal end overlaps an ELS cCRE;
-    label cCRE = the ELS cCRE nearest the distal midpoint."""
+    and the HEK293T 18-state ChromHMM state at its midpoint plus any Enh* state within +-1 kb. Promoter-promoter edges are listed with
+    kept = no (no distal end); distal-distal edges are not listed. Since 2026-12-11 (user request) kept = yes when a HEK293T ChromHMM
+    enhancer state (EnhA1/EnhA2/EnhG1/EnhG2/EnhWk/EnhBiv) lies within the distal region +-1 kb (the pair_classes element rule); label_enh =
+    the ENCODE cCRE ID of the distal end (ELS nearest the midpoint, else any overlapping cCRE) with the strongest enhancer state
+    (EnhA1 > EnhA2 > EnhG1 > EnhG2 > EnhWk > EnhBiv) in brackets. The ENCODE cCRE columns are kept for reference (label_ccre = the ELS cCRE nearest
+    the distal midpoint)."""
     d = pd.read_csv(OUT / "f_top_shared_module_edges.tsv", sep="\t")
     d = d[d.distance_kb > 25].copy()
     d["n_tfs"] = d.tfs.str.split(",").str.len()
@@ -273,7 +276,8 @@ def derive_promoter_edges_ccre(dst):
         base = dict(region1=r.region1, region2=r.region2, distance_kb=r.distance_kb, n_tfs=r.n_tfs, tfs=r.tfs, on_loop_0_7=getattr(r, "_6"))
         if g1 and g2:
             rows.append(dict(base, type="promoter-promoter", promoter_region=r.region1, promoter_genes=f"{genes(g1)} | {genes(g2)}", distal_region="",
-                             ccre_ids="", ccre_classes="", els="", label_ccre="", chromhmm_mid="", chromhmm_enh_1kb="", kept="no"))
+                             ccre_ids="", ccre_classes="", els="", label_ccre="", chromhmm_mid="", chromhmm_enh_1kb="", chromhmm_enh_states="",
+                             label_enh="", kept="no"))
             continue
         pr, pg, dr = (r.region1, g1, r.region2) if g1 else (r.region2, g2, r.region1)
         c, s, e = iv(dr); m = (s + e) // 2
@@ -283,17 +287,23 @@ def derive_promoter_edges_ccre(dst):
         if len(els):
             k = ((els.s + els.e) // 2 - m).abs().idxmin(); lab = f"{els.id[k]} ({els.cls[k]})"
         Z = HH.get(c, H.iloc[:0]); z = Z[(Z.s < e + 1000) & (Z.e > s - 1000)]; zm = Z[(Z.s <= m) & (Z.e > m)]
+        ze = z[z.st.str.startswith("Enh")]; lenh = ""
+        if len(ze):   # strongest enhancer state; element named by its ENCODE cCRE (ELS nearest the midpoint, else any overlapping cCRE)
+            st_ = min(set(ze.st), key=["EnhA1", "EnhA2", "EnhG1", "EnhG2", "EnhWk", "EnhBiv"].index)
+            qq = els if len(els) else q
+            name = qq.id[(((qq.s + qq.e) // 2) - m).abs().idxmin()] if len(qq) else f"enhancer {c}:{m / 1e6:.2f} Mb"
+            lenh = f"{name} ({st_})"
         rows.append(dict(base, type="promoter-distal", promoter_region=pr, promoter_genes=genes(pg), distal_region=dr,
                          ccre_ids=";".join(q.id), ccre_classes=";".join(q.cls), els="yes" if len(els) else "no", label_ccre=lab,
-                         chromhmm_mid=zm.st.iloc[0] if len(zm) else "none", chromhmm_enh_1kb="yes" if z.st.str.startswith("Enh").any() else "no",
-                         kept="yes" if len(els) else "no"))
+                         chromhmm_mid=zm.st.iloc[0] if len(zm) else "none", chromhmm_enh_1kb="yes" if len(ze) else "no",
+                         chromhmm_enh_states=";".join(sorted(set(ze.st))), label_enh=lenh, kept="yes" if len(ze) else "no"))
     T = pd.DataFrame(rows).sort_values(["n_tfs", "distance_kb"], ascending=[False, False])
     T.to_csv(dst, sep="\t", index=False)
     pdist = T[T.type == "promoter-distal"]
     print(f"promoter edges: {len(T)} ({len(pdist)} promoter-distal, {int((T.type == 'promoter-promoter').sum())} promoter-promoter); "
           f"ELS distal ends {int((pdist.els == 'yes').sum())}; ChromHMM Enh within 1 kb {int((pdist.chromhmm_enh_1kb == 'yes').sum())}; "
           f"both {int(((pdist.els == 'yes') & (pdist.chromhmm_enh_1kb == 'yes')).sum())}")
-    return f"$XULAB/{CCRE}; f_top_shared_module_edges.tsv; hek293t_chromhmm18.bed.gz", "derive_promoter_edges_ccre() in this script"
+    return f"$XULAB/{CCRE}; f_top_shared_module_edges.tsv; hek293t_chromhmm18.bed.gz", "derive_promoter_edges_ccre() in this script (kept = HEK293T ChromHMM enhancer)"
 
 DERIVED = {"rbbp4_shuffle_null.npz": derive_rbbp4_null, "s_shuffle_null_percentiles.tsv": derive_null_percentiles, "d_module_edge_null.npz": derive_module_edge_null, "f_gene_symbols.tsv": derive_gene_symbols, "tf_panel.tsv": derive_tf_panel,
            "go_term_themes.tsv": derive_go_themes, "hic_loci.json": derive_hic_loci, "f_promoter_edges_ccre.tsv": derive_promoter_edges_ccre}
