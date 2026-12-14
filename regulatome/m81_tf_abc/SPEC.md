@@ -30,4 +30,7 @@ m78 found that the split-half correlation between DIFFERENT knockdowns is 0.19 w
 ## Amendment 2 (2026-12-14, before any number of this run): all-cell benchmark is the main table
 Decision in the project chat (2026-12-14 20:07Z): the benchmark is the all-cell z (m82; 77 TFs, split_v2). The all-cell tests are now the main comparison, and the best-version rule and the "better than the current ABC" rule are applied there, on all 77 TFs, with the same definitions; test = held-out TFs of split_v2. The 63 earlier TFs are shown as a subset. The top 25 % tests become the side table. Groups: broad 10, and the TFs without Stage 1 links.
 
+## Amendment 3 (2026-12-14, before any test number): other genes' promoters in the share lists
+The first build gave back every m2c link with the same score (largest difference 5e-7), but also kept elements that are the promoter of another gene. The m2c code leaves those out of its link list (they stay in the denominator). The check and the share lists of E-atac and E-peak now do the same; 5 kb bins are not promoter elements and are not filtered. S-sum and the top-N lists are unchanged.
+
 Outputs: out/tf_abc_comparison.xlsx, link tables per TF (not in git); Mac perturbseq_matrix/binary_overlap/stage1_tf_abc/ and Figure5/stage1_tf_abc/.
