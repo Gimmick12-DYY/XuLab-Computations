@@ -61,4 +61,13 @@ Link sets as in amendment 5 (share >= 0.02 and >= 5 own reads; current Stage 1 l
 1 regions with a link (any panel TF; any TF that has an edge there), also without links to the region's own promoter; edges with a link at one end / both ends, by a TF of that edge, and both ends to the same gene by the same TF. 2 elements with a link inside the window (TF-element pairs, panel TFs) on a hub region, beside the same share for all q <= 0.05 peaks in the window. 3 genes linked. 4 per TF. 5 super-enhancer. 6 all-cell |z| >= 2 and 3 of hub-linked genes against the same TF's other linked genes (description only).
 Output: sheets se_hub_chr19 and se_hub_chr19_lists in tf_abc_hub_overlap.xlsx; draft plots/se_hub_chr19_links.
 
+## Amendment 8 (2026-12-14, before any of its numbers): do the ABC links support the hub edges?
+User: "I want to know if our ABC modeling support our hub edges?"
+Edge = two regions of the same TF in one Figure 3 cluster (cliques of amendment 5), more than 25 kb apart, counted once per TF. Classes: all; hub (at least one end in a hub region of that TF, amendment 5); hub, both ends; chr19 super-enhancer example hub (the 135 edges of se_hub_edges.tsv, any distance, through the TFs named for each edge). Region type: promoter (touches TSS +/- 250 of a tested gene), other promoter (TSS of another gene), distal.
+Support by the same TF's own ABC links (sets as in amendment 5; denoised ATAC later): S1, promoter-distal edges only: the distal end is linked to the gene whose promoter is the other end (main). S2: both ends are linked to a common gene. S3: both ends carry a link.
+Reference 1: 10 pairs per edge of the same TF's regions (the region set the clusters were called from), distance within 10 %, same two region types, not in one cluster together. Reference 2, stricter: also the same chromosome and the same read tertile of each end. Edges without any matched pair are left out of both sides of the ratio.
+Hi-C: mean balanced 5 kb contact between the ends, edges against the matched pairs.
+Given: pooled %, matched %, ratio with a 95 % interval from resampling TFs (2,000), pooled without ETS2 and RBBP4, and per TF (at least 20 edges of that kind) min, median, max and the number of TFs above their matched pairs. Reading: ABC supports the edges if the ratio is above 1 against reference 2, with its interval above 1.
+Output: sheets hub_edge_support, hub_edge_support_per_TF, hub_edge_chr19 in tf_abc_hub_overlap.xlsx.
+
 Outputs: out/tf_abc_comparison.xlsx, link tables per TF (not in git); Mac perturbseq_matrix/binary_overlap/stage1_tf_abc/ and Figure5/stage1_tf_abc/.
