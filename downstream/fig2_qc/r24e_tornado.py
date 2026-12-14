@@ -87,14 +87,15 @@ def ends(b, bedf):
 g = lambda A: gaussian_filter1d(np.asarray(A, float), 3, axis=-1)
 
 
-def chip_input(c, s):
-    bf = bed(pd.DataFrame({0: c, 1: np.maximum(s - 2200, 0), 2: s + 2200}).sort_values([0, 1]), "r24_rows.bed")
+def chip_input(c, s, name):
+    bf = bed(pd.DataFrame({0: c, 1: np.maximum(s - 2200, 0), 2: s + 2200}).sort_values([0, 1]), f"r24_reads_{name}.bed")
     out = np.zeros((6, len(s), 80), np.float32); lab = []
     for i, t in enumerate(TFS):
         hc, dc = 0, 0
         for (tt, _, b_) in SAMPLES:
             if tt == t:
                 hc = hc + hist(ends(str(b_), bf), c, s); dc += depth(str(b_))
+        say(f"[{name}] {t} ChIP: rows with 0 reads in +-2 kb {(hc.sum(1) == 0).mean():.4f}")
         if t in INPUT:
             hi_, di = 0, 0
             for b_ in INPUT[t]:
@@ -207,7 +208,7 @@ def run(name, Rw, ttl, with_imp, summ):
     C = {t: hist(FIVE[t], c, s) for t in TF79}; tot, tt = sum(C.values()), sum(TOT.values())
     Num = np.stack([C[t] for t in TFS]); Pool = np.stack([(tot - C[t]) * TOT[t] / (tt - TOT[t]) for t in TFS])
     st_raw = stats(Num[:, :, CTR].sum(2), Num[:, :, FL].sum(2), Pool[:, :, CTR].sum(2), Pool[:, :, FL].sum(2), idx, .5)
-    CI, lab = chip_input(c, s)
+    CI, lab = chip_input(c, s, name)
     CM = np.array([[np.nanmean(CI[i][blk == b][:, CTR]) - np.nanmean(CI[i][blk == b][:, FL]) if (blk == b).any() else np.nan for b in range(7)] for i in range(6)])
     pres = [b for b in range(6) if len(idx[b]) >= 5]; cp = chip_p(CM, pres); cpn = chip_p(CM, [b for b in pres if b != 0])
     say(f"[{name}] bulk ChIP centre - flank per block (rows = ChIP track)\n" + pd.DataFrame(CM, lab, [f"{t} diff" for t in TFS] + ["control"]).round(2).to_string()
