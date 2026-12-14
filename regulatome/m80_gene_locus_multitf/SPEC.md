@@ -75,3 +75,16 @@ Gene body, TSS and, for each shown TF, its 5 largest-share distal elements withi
 - Zoom: overlapping linked elements of the shown TFs merged; the one with the most shown TFs (ties: more own reads), centred on the median summit in it.
 - File names: plots/<gene>.{pdf,svg,png}. They replace setA_* and setB_*.
 Outputs: out/candidates_top30.tsv, candidates_all.tsv, candidate_genes.xlsx (overwritten).
+
+# Amendment 3 (2026-12-14, after looking at the first renders of Amendment 2; layout only, selection and ranking untouched)
+- 2 kb of margin added on both sides of the drawn window. Links, arcs and pairs are those of the window of Amendment 2.
+- Read rows: when the highest bin is more than 3 times the highest bin outside +-2.5 kb of it, the row scale stops at 1.3 times that second value and the taller peak is cut, with a white gap and its own maximum printed at the peak. The zoom keeps the row scale (its own maximum if larger).
+- Scale numbers moved left of the tracks. Neighbour genes with less than 1 kb of their body in the window are not drawn.
+- Shared elements of one pair closer than 2 kb get one mark.
+
+# Amendment 4 (2026-12-14, written and committed before any gene was looked at on this table): final link table
+User decision 22:35Z: Stage 1 = the top 1,000 genes per TF by summed ABC share. This came after the selection and the first renders on the unfiltered table (Amendment 2: NTHL1, RBM33, RBFOX2; not used further). The jobs running on that table were cancelled.
+- Stage 1 links: m84_redo/out/own_top1000/links.tsv.gz (78 TFs, 66,702 TF-gene pairs, 143,080 element-gene links, 10,723 genes). "Linked" = in this table. A TF whose link to a gene fell below rank 1,000 now counts as not linked.
+- Rules 1-7 and the ranking of Amendment 2 are unchanged. If fewer than 3 genes pass with n_linked >= 8, the bar is lowered one TF at a time until 3 pass, and the value used is printed.
+- Window: distal elements of the shown TFs within 145 kb, all of them (no share cut). Arcs: every linked distal element inside the window, at most 8 per TF (most own reads) for readability; line width by own reads, not by share, because a share near 1 can come from an element with 10 reads.
+- A carried-over gene (XRCC6, AP2S1) that has no arc or pair in the window keeps the row, empty.
