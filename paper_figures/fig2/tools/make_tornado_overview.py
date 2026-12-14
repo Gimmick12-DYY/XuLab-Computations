@@ -37,6 +37,8 @@ P = [
   "Bulk ChIP does not fit: diagonal p 0.71; without CTCF 0.61. The rates in the plot title are our own data, which is high here because it picked the sites."),
  ("fig2_tornado_r11_raw_vs_imputed", "17. Round 11 ChIP-differential sites (not filtered by our peaks), our raw and imputed side by side",
   "Own-first: raw CTCF 99%, ZNF777 67%, ZNF282 55%, ZIC2 48%, ZBTB7A 14%, MAZ 0%; diagonal p 0.003, without CTCF 0.017. Imputed p 0.75; without CTCF 0.71."),
+ ("fig2_tornado_r25_imputeddiff_genome_signal", "18. Round 25 opposite, genome-wide: top 500 1 kb bins per TF from our imputed data only (no ChIP, no peak calls; bins in the top 5% of that TF's signal)",
+  "Bulk ChIP does not fit: diagonal p 0.75; without CTCF 0.73. Bulk ChIP is nearly flat at these bins. Our raw and imputed columns are high because our data picked the sites."),
 ]
 try:
     F1 = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial Bold.ttf", 34); F2 = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial.ttf", 28)
