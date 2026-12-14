@@ -16,4 +16,4 @@ for nm, q in (("all", Q), ("figure", K_)): N[f"in_degree_{nm}"] = N.TF.map(q.tar
 K_.to_csv(f"{C}/out/edges_figure.tsv", sep="\t", index=False); N.to_csv(f"{C}/out/nodes.tsv", sep="\t", index=False)
 with pd.ExcelWriter(f"{C}/out/networks.xlsx") as w: [d.to_excel(w, sheet_name=k, index=False) for k, d in (("tf_gene_counts", CT), ("tf_gene_K25", E), ("genes_K25", GT), ("tf_tf_figure", K_), ("tf_tf_all", Q), ("tf_nodes", N))]
 B0 = 'B = "/work/users/d/y/dyy12/XuLab/regulatome/m79_tf_network_overview"'
-run(load("m79_tf_network_overview/m79_genes_plot.py", [(B0, f'B = "{C}"', 1), ('f"{B}/plots/tf_gene', f'f"{P}/network/tf_gene', 1)]), "m79_genes_plot.py"); run(load("m79_tf_network_overview/m79_plot.py", [(B0 + '; PL = f"{B}/plots"', f'B = "{C}"; PL = "{P}/network"', 1)]), "m79_plot.py")
+run(load("m79_tf_network_overview/m79_genes_plot.py", [(B0, f'B = "{C}"', 1), ('f"{B}/plots/tf_gene', f'f"{P}/network/tf_gene', 1), ("for v in (1000, 5000, 10000)]", "for v in (100, 500, 1000)]", 1)]), "m79_genes_plot.py"); run(load("m79_tf_network_overview/m79_plot.py", [(B0 + '; PL = f"{B}/plots"', f'B = "{C}"; PL = "{P}/network"', 1)]), "m79_plot.py")

@@ -1,5 +1,5 @@
 # m84 amendment 3 (SPEC.md), steps 1 and 2: Stage 1 report and sweep on the top-1,000 lists.
-import sys; sys.argv = ["x", "allcells"]; s0 = open("/work/users/d/y/dyy12/XuLab/regulatome/m81_tf_abc/m81_eval.py").read(); exec(s0[:s0.index("def matrix(a):")])
+import sys; PLOT = "plot" in sys.argv; sys.argv = ["x", "allcells"]; s0 = open("/work/users/d/y/dyy12/XuLab/regulatome/m81_tf_abc/m81_eval.py").read(); exec(s0[:s0.index("def matrix(a):")])
 W = f"{R}/m84_redo/out/own_top1000/stage1"; PL = f"{R}/m84_redo/plots/own_top1000/stage1"; os.makedirs(W, exist_ok=True); os.makedirs(PL, exist_ok=True); fo, fc = [np.load(f"{R}/m84_redo/out/{k}_top1000/features.npz", allow_pickle=True) for k in ("own", "current")]; assert (fo["tfs"].astype(str) == TFS).all(); FO = np.load(f"{R}/m84_redo/out/own/features.npz", allow_pickle=True); sg = FO["FA"][:, :, list(FO["abc_names"].astype(str)).index("signal_max")].astype(float); K = np.load(f"{R}/m84_redo/out/list_rules/ranks.npz", allow_pickle=True)
 def top(th, rd, N=1000):
     M = np.zeros((NT, NG), bool); rng = np.random.default_rng(20261214)
@@ -8,7 +8,9 @@ def top(th, rd, N=1000):
 A, B = [(f["FA"][:, :, 0] > 0) & OK for f in (fo, fc)]; assert (top(.02, 5) == A).all(), "the sweep code does not give back the final lists"
 LI = {"Own binding, top 1,000": A, "Current ABC, top 1,000": B} | {f"Own binding, top {N:,}": (K["Own binding"] > 0) & (K["Own binding"] <= N) for N in (250, 500, 2000)} | {f"Own binding, share {th:.2f}, top 1,000": top(th, 5) for th in (.05, .1, .2)} | {f"Own binding, reads {r}, top 1,000": top(.02, r) for r in (2, 10)}
 if __name__ == "__main__":
-    with Pool(int(os.environ.get("SLURM_CPUS_PER_TASK", 4))) as p: S = pd.DataFrame([r for x in p.imap(swaps, list(LI), chunksize=1) for r in x])
+    if PLOT: S = pd.read_excel(f"{W}/stage1_top1000.xlsx", sheet_name="pooled_and_sweep")
+    else:
+        with Pool(int(os.environ.get("SLURM_CPUS_PER_TASK", 4))) as p: S = pd.DataFrame([r for x in p.imap(swaps, list(LI), chunksize=1) for r in x])
     P_ = pd.DataFrame(dict(TF=TFS, set=SET, broad=BROAD, targets=T[2].sum(1), base=100 * T[2].sum(1) / OK.sum(1)))
     for n in list(LI)[:2]:
         M = LI[n]; k, h = M.sum(1), (M & T[2]).sum(1); P_[f"{n} | genes"], P_[f"{n} | found"] = k, h; P_[f"{n} | precision"] = np.where(k > 0, 100 * h / np.maximum(k, 1), np.nan); P_[f"{n} | recall"] = np.where(k > 0, 100 * h / T[2].sum(1), np.nan)
@@ -29,5 +31,5 @@ if __name__ == "__main__":
         for c_, (t, v) in enumerate(V):
             for r_, m in enumerate(("precision", "recall")): x = ax[r_, c_]; x.bar(range(len(v)), [s2.loc[n, m] for _, n in v], .62, color=["#D98C1F" if n == "Own binding, top 1,000" else "#E9C48E" for _, n in v], lw=0); deco(x, fs, z)
             ax[1, c_].set_xticks(range(len(v)), [a for a, _ in v], fontsize=fs * .9); ax[1, c_].set_xlabel(t, fontsize=fs)
-        ax[0, 0].set_ylabel("Precision (%)", fontsize=fs); ax[1, 0].set_ylabel("Recall (%)", fontsize=fs); f.align_ylabels(ax[:, 0]); f.tight_layout(); save(f, "sweep", mode)
+        ax[0, 0].set_ylabel("Precision (%)", fontsize=fs); ax[1, 0].set_ylabel("Recall (%)", fontsize=fs); f.tight_layout(); f.subplots_adjust(left=.1); f.align_ylabels(ax[:, 0]); save(f, "sweep", mode)
     print("done")
