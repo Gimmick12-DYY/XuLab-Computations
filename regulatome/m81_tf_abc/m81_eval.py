@@ -5,13 +5,13 @@ from scipy.stats import rankdata
 from multiprocessing import Pool
 R = "/work/users/d/y/dyy12/XuLab/regulatome"; O = f"{R}/m81_tf_abc/out"; NP = 10000
 D = np.load(f"{O}/tf_abc.npz", allow_pickle=True); P = list(D["tfs"].astype(str)); F = np.load(f"{R}/m64_stage2_ml/out/features.npz", allow_pickle=True); TFS = F["tfs"].astype(str); ix = np.array([P.index(t) for t in TFS]); SET = F["tf_set"].astype(str); OK = F["OK"]; Z = np.nan_to_num(F["Z"]); NT, NG = OK.shape; assert (D["genes"].astype(str) == F["genes"].astype(str)).all()
-SFX = ""
-if len(sys.argv) > 1:  # amendment 1: all-cell z of m78
-    S78 = np.load(f"{R}/m78_cell_selection_check/out/selections.npz", allow_pickle=True); assert list(S78["tfs"].astype(str)) == P; Z = S78["z|all"][ix].astype(float); OK = OK & np.isfinite(Z); Z = np.nan_to_num(Z); SFX = "_all_cells"
-L1 = (F["FA"][:, :, 0] > 0) & OK; n1 = L1.sum(1); NN = np.where(n1 > 0, n1, int(np.median(n1[n1 > 0]))); BROAD = np.isin(TFS, ["RBBP4", "XPA", "RBBP7", "NFYA", "E2F3", "ZNF507", "DDIT3", "SOX4", "NME2", "ZNF703"]); C75 = np.load(f"{R}/m75_simple_binding_correlation/out/binding_counts.npz", allow_pickle=True)["X"].astype(float)
-GR = {"56 with Stage 1 links": n1 > 0, "all 63": np.ones(NT, bool), "dev": (SET == "development"), "test": (SET == "heldout"), "dev, with links": (SET == "development") & (n1 > 0), "test, with links": (SET == "heldout") & (n1 > 0), "broad 8": BROAD, "7 without links": n1 == 0}
+SFX = "_top25_side"; AB = F["FA"][:, :, list(F["abc_names"].astype(str)).index("abc_sum")].astype(float); in63 = np.ones(NT, bool); K10, K50 = [np.load(f"{R}/m75_simple_binding_correlation/out/binding_counts.npz", allow_pickle=True)["X"][:, k].astype(float) for k in (1, 2)]; L1 = (F["FA"][:, :, 0] > 0) & OK
+if len(sys.argv) > 1:  # amendment 2: the all-cell benchmark (m82), main table
+    M8 = np.load(f"{R}/m82_all_cell_benchmark/out/benchmark_all_cells.npz", allow_pickle=True); TFS = M8["tfs"].astype(str); ix = np.array([P.index(t) for t in TFS]); SET = M8["tf_set"].astype(str); OK = M8["OK"]; Z = np.nan_to_num(M8["Z"]).astype(float); NT, NG = OK.shape; AB = M8["abc_sum"].astype(float); in63 = M8["in_63"]; K10, K50 = M8["reads_10kb"].astype(float), M8["reads_50kb"].astype(float); L1 = M8["links"]; SFX = ""
+n1 = L1.sum(1); NN = np.where(n1 > 0, n1, int(np.median(n1[n1 > 0]))); BROAD = np.isin(TFS, ["RBBP4", "XPA", "RBBP7", "NFYA", "E2F3", "ZNF507", "DDIT3", "SOX4", "NME2", "ZNF703"])
+ALL = f"all {NT}"; GR = {"with Stage 1 links": n1 > 0, ALL: np.ones(NT, bool), "the 63": in63, "dev": (SET == "development"), "test": (SET == "heldout"), "dev, with links": (SET == "development") & (n1 > 0), "test, with links": (SET == "heldout") & (n1 > 0), "broad": BROAD, "without links": n1 == 0}
 VERS = [f"{e} {a}" for e in ("E-atac", "E-peak", "E-bin") for a in ("A-own", "A-ownK27")]
-SC = {"ref: summed ABC of linked elements": F["FA"][:, :, list(F["abc_names"].astype(str)).index("abc_sum")].astype(float) * L1, "ref: reads within 10 kb": C75[:, 1], "ref: reads within 50 kb": C75[:, 2]} | {v: D[f"{v}|S"][ix] for v in VERS}
+SC = {"ref: summed ABC of linked elements": AB * L1, "ref: reads within 10 kb": K10, "ref: reads within 50 kb": K50} | {v: D[f"{v}|S"][ix] for v in VERS}
 def top(S):  # N genes with the largest score; ties at random
     M = np.zeros((NT, NG), bool); rng = np.random.default_rng(20261214)
     for i in range(NT): g = np.flatnonzero(OK[i]); M[i, g[np.lexsort((rng.random(len(g)), -S[i, g]))[:NN[i]]]] = True
@@ -45,15 +45,15 @@ def diag(M, I):
 if __name__ == "__main__":
     KY = [(v, y) for v in SC for y in ("signed z", "|z|")]
     with Pool(int(os.environ.get("SLURM_CPUS_PER_TASK", 4))) as p: MM = dict(zip(KY, p.map(matrix, KY, chunksize=1))); T1 = pd.DataFrame([r for x in p.imap(swaps, list(LI), chunksize=1) for r in x])
-    h = np.diag(np.load(f"{R}/m78_cell_selection_check/out/selections.npz")["half_full|all" if SFX else "half_full|top25"])[ix]; ceil = np.sqrt(np.clip(2 * h / (1 + h), 0, None)); rng = np.random.default_rng(20261214); T2, T3, pt = [], [], {}
+    h = np.diag(np.load(f"{R}/m78_cell_selection_check/out/selections.npz")["half_full|top25" if SFX else "half_full|all"])[ix]; ceil = np.sqrt(np.clip(2 * h / (1 + h), 0, None)); rng = np.random.default_rng(20261214); T2, T3, pt = [], [], {}
     for (v, y), M in MM.items():
         ow = np.diag(M); ot = np.array([np.nanmean(np.delete(M[i], i)) for i in range(NT)]); pt[v, y] = (ow, ot)
-        for gn in ("all 63", "56 with Stage 1 links", "dev", "test", "broad 8", "7 without links"):
+        for gn in (ALL, "the 63", "with Stage 1 links", "dev", "test", "broad", "without links"):
             g = np.flatnonzero(GR[gn] & np.isfinite(ow)); 
             if len(g) < 3: continue
             j = rng.integers(0, NT - 1, (NP, len(g))); j = j + (j >= g); u = np.median(M[g, j], 1); m = np.median(ow[g]); T2.append(dict(score=v, z=y, TFs=gn, n_TFs=len(g), median_rho_own=m, median_rho_others=u.mean(), lo=np.percentile(u, 2.5), hi=np.percentile(u, 97.5), own_minus_others=m - u.mean(), p_two_sided=(1 + (np.abs(u - u.mean()) >= abs(m - u.mean())).sum()) / (NP + 1), ceiling_median=np.median(ceil[g]))); T3.append(dict(score=v, z=y, TFs=gn, **diag(M, g)))
     T2, T3 = pd.DataFrame(T2), pd.DataFrame(T3)
-    a = T2[(T2.z == "|z|") & (T2.TFs == "all 63") & T2.score.isin(VERS)].set_index("score").own_minus_others; sw = T1[(T1.TFs == "all 63") & (T1.cutoff == 2)].set_index("list").observed_over_swap; tied = [v for v in VERS if a[v] >= a.max() - .001]; best = max(tied, key=lambda v: sw[f"{v}, top N"]); print("best version by the spec rule:", best, "| within 0.001:", tied)
+    a = T2[(T2.z == "|z|") & (T2.TFs == ALL) & T2.score.isin(VERS)].set_index("score").own_minus_others; sw = T1[(T1.TFs == ALL) & (T1.cutoff == 2)].set_index("list").observed_over_swap; tied = [v for v in VERS if a[v] >= a.max() - .001]; best = max(tied, key=lambda v: sw[f"{v}, top N"]); print("best version by the spec rule:", best, "| within 0.001:", tied)
     A = LI[f"{best}, top N"]; pr = lambda M: 100 * (M & T[2]).sum(1) / np.maximum(M.sum(1), 1)
     T4 = pd.DataFrame(dict(TF=TFS, set=SET, broad=BROAD, list_size=NN, targets=T[2].sum(1), base_rate=100 * T[2].sum(1) / OK.sum(1), precision_stage1=np.where(n1 > 0, pr(L1), np.nan), precision_tf_abc=pr(A), precision_reads_10kb=pr(LI["ref: reads within 10 kb, top N"]), rho_signed_own=pt[best, "signed z"][0], rho_signed_others=pt[best, "signed z"][1], rho_abs_own=pt[best, "|z|"][0], rho_abs_others=pt[best, "|z|"][1], rho_abs_10kb_own=pt["ref: reads within 10 kb", "|z|"][0], jaccard_with_stage1=np.where(n1 > 0, (A & L1).sum(1) / np.maximum((A | L1).sum(1), 1), np.nan)))
     T5, TD = [], []
@@ -66,8 +66,8 @@ if __name__ == "__main__":
     TH = pd.DataFrame(TH); np.savez_compressed(f"{O}/eval{SFX}.npz", tfs=TFS, best=best, **{f"{v}|{y}": M for (v, y), M in MM.items()})
     with pd.ExcelWriter(f"{O}/tf_abc_comparison{SFX}.xlsx") as w:
         for n, d in (("1_lists", T1), ("2_rank_correlation", T2), ("3_matrix_diagonal", T3), ("4_per_TF_best", T4), ("5_lists_vs_stage1", T5), ("5_link_distance", TD), ("share_thresholds", TH)): d.to_excel(w, sheet_name=n, index=False)
-        pd.DataFrame({"note": ["Definitions in SPEC.md. Benchmark: " + ("all knockdown cells (side table)." if SFX else "top 25 % knockdown cells."), f"Best version by the rule fixed before the numbers: {best}.", "Stage 1 links are the current ABC links plus the 10 kb rule.", "Ceiling: square root of the Spearman-Brown split-half correlation of z."]}).to_excel(w, sheet_name="notes", index=False)
+        pd.DataFrame({"note": ["Definitions in SPEC.md. Benchmark: " + ("top 25 % knockdown cells, 63 TFs (side table)." if SFX else "all knockdown cells, 77 TFs (m82)."), f"Best version by the rule fixed before the numbers: {best}.", "Stage 1 links are the current ABC links plus the 10 kb rule.", "Ceiling: square root of the Spearman-Brown split-half correlation of z."]}).to_excel(w, sheet_name="notes", index=False)
     pd.set_option("display.width", 330); pd.set_option("display.max_rows", 900); pd.set_option("display.max_columns", 60); pd.set_option("display.max_colwidth", 60)
-    q = T1[T1.TFs.isin(["56 with Stage 1 links", "all 63", "test, with links", "dev, with links"])]
-    for n, d in (("1 |z|>=2", q[q.cutoff == 2]), ("1 |z|>=3", q[(q.cutoff == 3) & q.TFs.isin(["56 with Stage 1 links", "all 63"])]), ("1 groups", T1[(T1.cutoff == 2) & T1.TFs.isin(["broad 8", "7 without links"]) & T1.list.str.contains("top N|Stage")]), ("2", T2), ("3", T3), ("4", T4), ("5", T5), ("distance, %", TD), ("thresholds", TH)): print("\n##", n); print(d.round(4).to_string(index=False))
+    q = T1[T1.TFs.isin(["with Stage 1 links", ALL, "the 63", "test, with links", "dev, with links"])]
+    for n, d in (("1 |z|>=2", q[q.cutoff == 2]), ("1 |z|>=3", q[(q.cutoff == 3) & q.TFs.isin(["with Stage 1 links", ALL])]), ("1 groups", T1[(T1.cutoff == 2) & T1.TFs.isin(["broad", "without links"]) & T1.list.str.contains("top N|Stage")]), ("2", T2), ("3", T3), ("4", T4), ("5", T5), ("distance, %", TD), ("thresholds", TH)): print("\n##", n); print(d.round(4).to_string(index=False))
     print("done")
