@@ -25,6 +25,15 @@ cluster is the usual cause of "unchanged output."
 
 ## Log (newest first)
 
+### 2026-12-14 — m81 Denoised ATAC as ABC activity, per-TF table, and the Hi-C filtered super-enhancer hub
+- **Question:** Yuyang: use denoised ATAC signal instead of ATAC peaks as ABC activity; precision and recall per TF for the new and old links; hub edges without Hi-C support removed, and the ABC overlap checked again.
+- **Denoised ATAC:** pooled cut sites of three HEK293T datasets, MACS2 pileup against local background, 12 versions. 1,012,998 elements, 94 % outside called peaks, but only 2 to 8 % of the links with share >= 0.02 start there.
+- **Precision, all cells, |z| >= 2, 69 TFs, same list size (base 6.49 %):** current 7.17 %, own binding 7.22 %, denoised 7.07 % (version picked by the rule 7.14 %). Observed / TF-swapped 1.003, 1.005 (p 0.10), 0.999 (picked version 1.005, p 0.12). No setting finds TF-specific targets. Per TF, own binding beside current: 31 up, 29 down, 9 equal; denoised: 30 up, 31 down, 8 equal.
+- **Super-enhancer hub:** 50 of 135 edges are on a Hi-C loop. A same-TF link lands within 5 kb of the other end for 18 of 50 (7 under the old 250 bp rule). The 5 kb rule was chosen after looking.
+- **Reference with the same rule (TF-edge pairs):** 34.8 %; read-matched pairs ratio 1.57 (1.05 to 2.44); read-matched pairs that are also on a loop, the deciding one, 31.4 vs 24.6 %, ratio 1.27 (0.68 to 2.49). All hub edges on loops 1.04 (0.92 to 1.21). So the example fits the data but is no evidence of enrichment.
+- **Redo:** link tables frozen in regulatome/m84_redo/out/{own,current}/links.tsv.gz; nothing else run. Own binding at its cutoff links 34 of 77 TFs to more than half of the genes (current 16).
+- **Files:** regulatome/m81_tf_abc/out/tf_abc_comparison_dn.xlsx, tf_abc_per_tf_precision_recall*.xlsx, tf_abc_hub_overlap.xlsx (se_hub_chr19_audit, hub_edge_support_hic). Jobs 13219970, 13226917, 13227629, 13232559, 13233058, 13233060, 13233751.
+
 ### 2026-12-14 — m81 ATAC split: own binding inside ATAC peaks vs low-accessibility regions
 - **Question:** does our binding in low-accessibility regions add to the TF-specific ABC links? Own reads on own peaks; low-accessibility = no overlap with a union ATAC peak. Reference: the same elements moved to random low-accessibility places at the same TSS distance (10 draws; 8.6 % could not be placed).
 - **Counts (79 TFs):** 92.9 % of reads lie outside ATAC peaks; 590,097 links start in low-accessibility elements, 440,123 inside ATAC; 148,721 of 386,144 linked TF-gene pairs (38.5 %) are found only through low-accessibility elements.
