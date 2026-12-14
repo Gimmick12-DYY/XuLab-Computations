@@ -11,3 +11,6 @@ Broad TFs: the m45 list of 10.
 
 Counts: edges in total, per link type, per mark; in- and out-degree; the same for the filters: promoter links only; A's top 100 and top 300 linked genes by peak signal (ranked over all its linked genes, then the panel genes among them); non-broad source TFs; and combinations. The figure uses the filter leaving about 150-400 edges; if several do, the one closest to a single plain rule, in this order: top 100, promoter only + top 300, promoter only + non-broad, top 300.
 Figure: force-directed layout (networkx, fixed seed), node size = out-degree, circle = TF, triangle = broad TF, one colour (no TF family table in the repo), arrowheads, mid-edge mark: star = B changes after A knockdown, dot = not changed, open circle = not tested; edge colour up #C8553D, down #3B6FB6, else #BDBDBD. Slide and paper, Arial, live text. Draft only; not in the deck.
+
+## Amendment 1 (2026-12-14, before its numbers)
+One more column in the edge tables: the changed / not changed mark from the all-cell z of m78 (|z| >= 2), and the share of changed edges beside the share among all measured ordered TF pairs, for the same 63 source TFs and for all usable ones. No figure change.
