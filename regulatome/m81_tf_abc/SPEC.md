@@ -48,4 +48,10 @@ User, 20:42Z: "And how is the new one overlap with our hubs? give me some percen
 Link sets, one row per element-gene link: own reads + own peaks and own reads + ATAC elements (share >= 0.02, >= 5 own reads); current links (element with a q <= 0.05 peak summit, share >= 0.02; plus peak summit +/- 250 bp for the 10 kb rule). Overlap = at least 1 bp.
 Per TF and pooled: % of links in hub / MCC regions, for promoter and other links; % of hub regions, MCC regions and cliques with a link; % of all q <= 0.05 peaks (summit +/- 250 bp) in hub / MCC regions as the comparison; % of the m73 hub TF-gene pairs that are linked, beside the % of all genes linked for the same TFs. Descriptive, no test.
 
+## Amendment 6 (2026-12-14, before any of its numbers): inside ATAC vs low-accessibility, how it is done
+Version: own reads + own peaks (picked by the rule; elements = the TF's q <= 0.05 peaks and all promoters). An element is inside ATAC if it overlaps a union3 ATAC peak by 1 bp, otherwise low-accessibility. Gene scores: inside only, low-accessibility only, both. Links (share >= 0.02, >= 5 reads): share of the whole sum, and share within the part.
+Lists: each part's top N genes by score (N as before; only genes with a score above 0, so a list can be shorter; its size is given). Tests as before on all cells.
+Random low-accessibility reference, 10 draws: every low-accessibility element that is not a promoter is moved to a random place that keeps its width, its reads and its signed distance to the nearest TSS (a random TSS on any chromosome), outside ATAC peaks and outside the TF's own peaks (up to 50 tries, then left out). Low-accessibility promoters stay. So depth and distance are matched and only the place is random.
+Reading: low-accessibility binding adds something only if its own-minus-other-TFs value is above 0 and it is above the random reference, in development and held-out TFs. Groups: all 77, with links, broad, without links, development, held out.
+
 Outputs: out/tf_abc_comparison.xlsx, link tables per TF (not in git); Mac perturbseq_matrix/binary_overlap/stage1_tf_abc/ and Figure5/stage1_tf_abc/.
