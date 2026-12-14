@@ -44,3 +44,34 @@ The rule above puts AP2S1, TUBB4B and PSMA4 first. They stay set A. But 42 %, 57
 Set B = the same rule and the same ranking with two added filters: at most 10 % of unlinked TFs have |z| >= 2 for the gene, and at most 20 % of the linked summits are exonic (> 1 kb from a TSS). Top 3.
 Set B is post hoc: the filters were chosen after the table was seen. The share of linked TFs that respond is not a test in either set, because the rule itself requires a linked responder. No claim of validation is made from these panels.
 Split-half note: for |z| >= 2 the two halves agree in sign almost by construction (they add up to the full z), so "20/20" is a stability check, not a replicate.
+
+# Amendment 2 (2026-12-14, written and committed before any candidate gene of the new inputs was looked at): new links, new benchmark
+User (2026-12-14 20:20Z): "Yes when we have the new ABC modeling links and the new knockdown standards, let's regerate the whole stuff, you may delete the old ones then". The links were chosen at 22:21Z. Everything above that is not changed here stays. Already known when this was written: the number of TFs linked to XRCC6 (50) and AP2S1 (54) and the XRCC6 link rows, read to learn the table format; no knockdown value of any gene.
+
+## Inputs replaced
+- Stage 1 links: m84_redo/out/own/links.tsv.gz (per-TF ABC on the TF's own reads, share >= 0.02, >= 5 own reads, no 10 kb rule; 78 TFs, 1,030,220 element-gene links). No re-derivation here.
+- Knockdown: m82 all-cell z (77 TFs; own gene removed); responder |z| >= 2.
+- Split halves: none exist for the all-cell z. split_v2.tsv divides the TFs into development and held-out; it does not divide cells. The same-sign-in-both-halves condition is therefore dropped, not replaced. (On z_top25 it was true almost by construction.)
+- Responses of held-out TFs are used for picking examples. These panels are illustrations; no score is computed from them.
+
+## Gene selection (replaces rules 2-5 and 8, and sets A and B)
+1. 11,228-gene universe, not RPL* / RPS* / RPLP* / RPSA.
+2. n_linked >= 8 TFs.
+3. At most 10 % of the knockdowns of TFs NOT linked to the gene have |z| >= 2. A TF with no link at all counts as not linked.
+4. At most 20 % of the linked elements are exonic (element middle in an exon and > 1 kb from any TSS).
+5. Rank: number of linked TFs with |z| >= 2; then linked minus unlinked responding fraction; then n_linked; then name.
+6. Shown TFs: at most 12 linked TFs, by own reads at the gene = own reads summed over the TF's linked elements with the middle within 75 kb of the TSS (ties by name).
+7. As in round 1: at least one responder among the shown TFs, at least one coordinated binding arc of a shown TF inside the window, at least one TF pair of two shown TFs on overlapping linked elements inside the window, and here at least one Stage 1 arc (a linked element that is not the gene's own promoter) inside the window.
+Top 3 are drawn. XRCC6 and AP2S1 are always drawn, whatever their rank or filters, and marked as carried over. No hand picking.
+The linked responder count goes up with n_linked by chance, and rule 3 caps the unlinked share, so "linked responds more than unlinked" at a picked gene is partly made by the rule. The share over all genes is printed as the reference, and the one-sided hypergeometric p is given without correction.
+
+## Window
+Gene body, TSS and, for each shown TF, its 5 largest-share distal elements within 145 kb of the TSS, + 5 % each side, at least 40 kb. If longer than 150 kb: the 150 kb window holding the TSS with the most of these elements. Elements outside are counted, not drawn.
+
+## Figure changes
+- Row "Stage 1 links (per-TF ABC)": arcs from element middle to the gene's TSS, at most 5 per TF (largest share, inside the window), line width by share. The own promoter element has no length as an arc and is not drawn as one.
+- Row "TF pairs": one line per pair, at most 6 pairs (largest best_pct), label "TF1-TF2" at the left, two dots in the TF colours joined by a grey bar at each shared element (linked elements of both TFs overlap). Known pairs outlined.
+- Strip "Perturb-seq z (all cells)".
+- Zoom: overlapping linked elements of the shown TFs merged; the one with the most shown TFs (ties: more own reads), centred on the median summit in it.
+- File names: plots/<gene>.{pdf,svg,png}. They replace setA_* and setB_*.
+Outputs: out/candidates_top30.tsv, candidates_all.tsv, candidate_genes.xlsx (overwritten).
