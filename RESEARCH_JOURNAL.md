@@ -25,6 +25,18 @@ cluster is the usual cause of "unchanged output."
 
 ## Log (newest first)
 
+### 2026-12-14 — m82 Benchmark decision: all knockdown cells replace the top 25 %
+- **Decision:** Yuyang chose all cells for the Perturb-seq benchmark ("Switch to all cells"). Reason: m78, the top 25 % z carries a signal shared by all knockdowns. 77 TFs usable (not GLYR1, SREBF2); the top 25 % (63 TFs) stays as a side table and z_top25 is kept.
+- **Split:** split_v2 = sealed split_v1 plus ZNF367 (development). Spec `3172fea` before numbers; job 13218438.
+- **Result, current Stage 1 links at |z| >= 2, 77 TFs:** 220,633 links, 55,169 targets, precision 7.17 % at base rate 6.38 %, recall 28.7 %, observed / TF-swapped 1.003 (p 0.28); held out 1.000. The links are still not TF-specific.
+- **Also asked the same day:** redo all Figure 5 outputs on the new ABC links and this benchmark; old ones may be deleted after that. Nothing deleted yet.
+- **Files:** regulatome/m82_all_cell_benchmark/out (benchmark_all_cells_z.tsv.gz, benchmark_all_cells_targets_z2.tsv.gz, stage1_all_cells.xlsx).
+
+### 2026-12-14 — m79 TF to gene network
+- **Question:** Yuyang, on the TF network draft: "where are the genes?". Each TF's 10 (25) strongest linked genes, current links.
+- **Result:** 71 TFs, 340 genes, 710 links (top 10). 11.0 % of tested links change on all cells vs 6.5 % of the same TFs' other genes; with knockdowns swapped between TFs the same genes change 9.6 % (p 0.10; top 25: 10.2 vs 8.9 %, p 0.03; swap added after seeing the rate). So most of the gain comes from genes that respond to many knockdowns. UBB is in the top 10 of 33 TFs.
+- **Files:** regulatome/m79_tf_network_overview/out/tf_gene_network.xlsx, plots/tf_gene_network_K10_*. Draft; redraw on the new links.
+
 ### 2026-12-14 — m78 Is the gold standard weak because only the top 25 % of cells are used?
 - **Question:** Yuyang: "I think one reason of having a lame gold standard here may be the fact that we only use that top 25% cells maybe? Should we just use everything instead". Same z code for top 25 %, top 50 %, all cells, random 25 % (10 draws). Spec `23899aa` before numbers; jobs 13216560, 13216562. Top 25 % reproduces z_top25 (largest difference 0.004).
 - **Result:** split halves, same TF vs other TFs (63 TFs): top 25 % 0.218 vs 0.189; top 50 % 0.227 vs 0.180; all cells 0.091 vs 0.000; random 25 % 0.032 vs 0.000. Own TF first 6 / 9 / 13 / 10 of 63. The signal shared by different knockdowns comes from choosing cells by sgRNA level. All cells have the largest own - others gap (0.090 vs 0.029; difference 0.062, 95 % interval 0.042-0.082); at equal cell number no selection is clearly better. Binding still shows no TF-specific match with any selection (Stage 1 swap ratio with all cells 1.004, p 0.21; matrix diagonal below off-diagonal). Median rho of reads within 10 kb vs signed z falls from 0.087 to 0.007 with all cells, so the m75 value mostly matched the shared signal.
