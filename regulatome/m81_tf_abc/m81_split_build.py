@@ -30,7 +30,8 @@ def one(t):
             j = rng.integers(0, len(gc), len(todo)); c_ = gc[j]; m = gp[j] + sd[todo]; s_, e_ = (m - w[todo] / 2).astype(np.int64), (m + w[todo] / 2).astype(np.int64); ok = (s_ > 0) & (s_ < np.array([MX[c] for c in c_])) & ~hit(UN, c_, s_, e_) & ~hit(OWN, c_, s_, e_); near = np.zeros(len(todo), bool)
             for ch in CHS: k = np.flatnonzero(c_ == ch); x = tall[ch]; i = np.clip(np.searchsorted(x, m[k]), 1, len(x) - 1); near[k] = np.minimum(np.abs(m[k] - x[i - 1]), np.abs(m[k] - x[i])) >= np.abs(sd[todo][k]) - 1
             ok &= near; nc[todo[ok]] = c_[ok]; nm[todo[ok]] = m[ok]; todo = todo[~ok]
-        left += len(todo); k = nc != "chr0"; G_, E_, d_, h_ = pairs(nc[k].astype(str), nm[k]); RN[r] = base + np.bincount(G_, a[mv[k]][E_] * contact(G_, d_, h_), nG)
+        left += len(todo); k = nc != "chr0"; RN[r] = base
+        if k.any(): G_, E_, d_, h_ = pairs(nc[k].astype(str), nm[k]); RN[r] = base + np.bincount(G_, a[mv[k]][E_] * contact(G_, d_, h_), nG)
     q["moved"] = len(mv); q["not_placed_pct"] = 100 * left / max(ND * len(mv), 1); print(t, q["inside"], q["low"], q["not_placed_pct"], flush=True); return S, Si, So, RN, LS, q
 if __name__ == "__main__":
     with Pool(min(NC, 6)) as p: HIC = np.full((nG, 2 * HW + 1), np.nan, np.float32); [HIC.__setitem__(g, D) for g, D in p.imap(hic_rows, CHS)]
