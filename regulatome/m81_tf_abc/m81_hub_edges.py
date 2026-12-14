@@ -20,7 +20,7 @@ def cur(t, a, pc, ps):
     G2, Q2 = np.array(G2, int), np.array(Q2, int); s0 = set(zip(g1.tolist(), e1.tolist())); new = np.array([(u, v) not in s0 for u, v in zip(G2.tolist(), e[Q2].tolist())], bool) if len(G2) else np.zeros(0, bool); G2, Q2 = G2[new], Q2[new]; g = np.r_[g1, G2]; st_ = np.r_[ES[e1], ps[Q2] - 250]; en_ = np.r_[EE[e1], ps[Q2] + 250]; pr = np.r_[p1, np.zeros(len(G2), bool)]; ok = g < len(L1[a]); g, st_, en_, pr = g[ok], st_[ok], en_[ok], pr[ok]
     assert (np.bincount(g, minlength=n)[:n] > 0).__xor__(L1[a][:n]).sum() == 0, t
     return g, st_, en_, pr
-FR = "/vast/som/xujie_lab/TAGATG-293T/bigwig/fragment"; HD = f"{R}/m2c_abc_canonical/inputs/hic5kb_fixed"; NC = int(os.environ.get("SLURM_CPUS_PER_TASK", 4)); CHS = sorted(set(cc[:n])); CI = {c: i for i, c in enumerate(CHS)}; BIG = 400000000; NM = 10
+FR = "/vast/som/xujie_lab/TAGATG-293T/bigwig/fragment"; HD = f"{R}/m2c_abc_canonical/inputs/hic5kb_fixed"; NC = int(os.environ.get("SLURM_CPUS_PER_TASK", 4)); CHS = sorted(set(cc[:n])); CI = {c: i for i, c in enumerate(CHS)}; BIG = 400000000; NM = 10; FINE = "reads" in sys.argv; SX = "_reads" if FINE else ""
 GA = pd.read_csv(f"{NB}/Neighborhoods/GeneList.txt", sep="\t", usecols=["chr", "tss"]); GA = GA[GA.chr.isin(CHS)]; H = pd.read_csv(f"{C}/hub_regions.tsv", sep="\t"); HR = reg(H.hub_region); HTF = [set(t.split(",")) for t in H.tfs]
 SEE = pd.read_csv(f"{R}/../paper_figures/figure3/source_data/se_hub_edges.tsv", sep="\t", dtype={"a": str, "b": str}); SEK = {(t,) + tuple(sorted((q.a, q.b))): k for k, q in enumerate(SEE.itertuples()) for t in q.tfs.split(",")}
 def join(rc, rs, re_, ec, es, ee):  # all overlaps region x element
@@ -46,15 +46,15 @@ def one(t):
     ra, rg = join(rc, rs, re_, cc[:n], tp[:n] - 250, tp[:n] + 250); PR = inc(ra, rg, (N, n)); isP = np.asarray(PR.sum(1)).ravel() > 0; x, _ = join(rc, rs, re_, GA.chr.values.astype(str), GA.tss.values.astype(np.int64) - 250, GA.tss.values.astype(np.int64) + 250); isQ = np.zeros(N, bool); isQ[x] = True; ty = np.where(isP, 0, np.where(isQ, 1, 2))
     F = pd.read_csv(f"{FR}/TF.{t}.bed.gz", sep="\t", header=None, usecols=[0, 1, 2, 5], names=["c", "s", "e", "st"], dtype={"c": "category", "st": "category"}); pos = np.where(F.st.values == "+", F.s.values, F.e.values - 1); fc = F.c.astype(str).values; rd = np.zeros(N, np.int64)
     for ch in CHS: m = rc == ch; z = np.sort(pos[fc == ch]); rd[m] = np.searchsorted(z, re_[m], "left") - np.searchsorted(z, rs[m], "left")
-    del F, fc, pos; rb = np.searchsorted(np.quantile(rd, [1 / 3, 2 / 3]), rd, "right"); hub = np.zeros(N, bool); own = np.array([t in x for x in HTF]) & (H.n_tfs.values >= 2); hub = ov((rc, rs, re_), tuple(x[own] for x in HR))
+    del F, fc, pos; rb = np.searchsorted(np.quantile(rd, [1 / 3, 2 / 3]), rd, "right"); rf = np.searchsorted(np.unique(np.quantile(rd, [.1, .2, .3, .4, .5, .6, .7, .8, .9, .95, .98])), rd, "right"); hub = np.zeros(N, bool); own = np.array([t in x for x in HTF]) & (H.n_tfs.values >= 2); hub = ov((rc, rs, re_), tuple(x[own] for x in HR))
     node = np.where((rc == "chr19") & (rs < SE[1]) & (re_ > SE[0]), "SE", np.where((rc == "chr19") & (mid > W0) & (mid <= W1), (mid // 10000).astype(str), "")); se = np.array([SEK.get((t,) + tuple(sorted((node[i], node[j]))), -1) if node[i] and node[j] else -1 for i, j in P])
     keep = (d > 25000) | (se >= 0); P, d, se = P[keep], d[keep], se[keep]; nE = len(P)
     def match(strict):
-        g_ = ty * 3 + rb if strict else ty * 3; pool = {v: (lambda o: o[np.argsort(gp[o], kind="stable")])(np.flatnonzero(g_ == v)) for v in np.unique(g_)}; out = np.full((nE, NM, 2), -1, np.int64); cnt_ = np.zeros(nE, int)
+        g_ = ty * 3 + rb if strict else ty * 20 + rf if FINE else ty * 3; pool = {v: (lambda o: o[np.argsort(gp[o], kind="stable")])(np.flatnonzero(g_ == v)) for v in np.unique(g_)}; out = np.full((nE, NM, 2), -1, np.int64); cnt_ = np.zeros(nE, int)
         for va in pool:
             for vb in pool:
                 E1 = np.flatnonzero((g_[P[:, 0]] == va) & (g_[P[:, 1]] == vb)); A_, B_ = pool[va], pool[vb]; gA, gB = gp[A_], gp[B_]
-                for _ in range(150):
+                for _ in range(400 if FINE else 150):
                     E1 = E1[cnt_[E1] < NM]
                     if not len(E1): break
                     if strict: c0 = ci[P[E1, 0]].astype(np.int64) * BIG; lo, hi = np.searchsorted(gA, c0), np.searchsorted(gA, c0 + BIG); i = A_[lo + (rng.random(len(E1)) * (hi - lo)).astype(int)]
@@ -85,7 +85,7 @@ if __name__ == "__main__":
     RS.sort(key=lambda r: r["t"]); TN = [r["t"] for r in RS]; tf = np.repeat(np.arange(len(RS)), [len(r["d"]) for r in RS]); cat = lambda k: np.concatenate([r[k] for r in RS]); S = np.concatenate([r["S"] for r in RS], 2); PD, h1, h2, se, c1, c2 = map(cat, ("pd", "h1", "h2", "se", "c1", "c2")); ch, hb, m1, m1c, m2, m2c = map(cat, ("ch", "hb", "m1", "m1c", "m2", "m2c")); nE = len(tf)
     cx = np.r_[ch, m1c.ravel(), m2c.ravel()]; xx = np.r_[hb[:, 0], m1[..., 0].ravel(), m2[..., 0].ravel()]; yy = np.r_[hb[:, 1], m1[..., 1].ravel(), m2[..., 1].ravel()]; val = np.full(len(cx), np.nan); good = xx >= 0; J = [(c, np.flatnonzero(good & (cx == i))) for i, c in enumerate(CHS) if os.path.exists(f"{HD}/{c}/{c}.KRobserved.gz")]; J = [j for j in J if len(j[1])]
     with Pool(min(NC, 6)) as p: [val.__setitem__(j[1], v) for j, v in zip(J, p.imap(hic, [(c, xx[k], yy[k]) for c, k in J]))]
-    HC = np.c_[val[:nE], np.nanmean(val[nE:4 * nE].reshape(nE, 3), 1), np.nanmean(val[4 * nE:].reshape(nE, 3), 1)]; np.savez_compressed(f"{O}/hub_edge_support.npz", tf=tf, TN=np.array(TN), S=S, PD=PD, h1=h1, h2=h2, se=se, c1=c1, c2=c2, HC=HC, dist=cat("d"))
+    HC = np.c_[val[:nE], np.nanmean(val[nE:4 * nE].reshape(nE, 3), 1), np.nanmean(val[4 * nE:].reshape(nE, 3), 1)]; np.savez_compressed(f"{O}/hub_edge_support{SX}.npz", tf=tf, TN=np.array(TN), S=S, PD=PD, h1=h1, h2=h2, se=se, c1=c1, c2=c2, HC=HC, dist=cat("d"))
     far = cat("d") > 25000; CLS = {"All edges": far, "Hub edges, one end or more": far & h1, "Hub edges, both ends": far & h2, "chr19 super-enhancer hub": se >= 0}; noT = ~np.isin(np.array(TN)[tf], ["ETS2", "RBBP4"]); CLS |= {"All edges, without ETS2 and RBBP4": far & noT, "Hub edges, without ETS2 and RBBP4": far & h1 & noT, "RBBP4": far & (np.array(TN)[tf] == "RBBP4"), "ETS2": far & (np.array(TN)[tf] == "ETS2")}
     rng = np.random.default_rng(20261214); BT = rng.multinomial(len(TN), np.ones(len(TN)) / len(TN), 2000); rows, per = [], []
     def ratio(y, z, w):
@@ -110,5 +110,5 @@ if __name__ == "__main__":
     HI = pd.DataFrame(HI); u = np.unique(se[se >= 0]); z = []
     for s_, nm in enumerate(SETN): z.append(dict(link_set=nm, edges_drawn=len(SEE), found=len(u), promoter_distal=len(np.unique(se[(se >= 0) & PD])), **{f"edges with S{v + 1} by any of their TFs": len(np.unique(se[(se >= 0) & (S[s_, 0, :, v] > 0)])) for v in range(3)}))
     z = pd.DataFrame(z); LI = pd.DataFrame([x for r in RS for x in r["lst"]]).sort_values(["link_set", "gene", "kb"]); per = pd.DataFrame(per)
-    with pd.ExcelWriter(f"{O}/tf_abc_hub_overlap.xlsx", engine="openpyxl", mode="a", if_sheet_exists="replace") as w: T.to_excel(w, sheet_name="hub_edge_support", index=False); HI.to_excel(w, sheet_name="hub_edge_support", index=False, startrow=len(T) + 3); per.to_excel(w, sheet_name="hub_edge_support_per_TF", index=False); z.to_excel(w, sheet_name="hub_edge_chr19", index=False); LI.to_excel(w, sheet_name="hub_edge_chr19", index=False, startrow=len(z) + 3)
+    with pd.ExcelWriter(f"{O}/tf_abc_hub_overlap.xlsx", engine="openpyxl", mode="a", if_sheet_exists="replace") as w: T.to_excel(w, sheet_name=f"hub_edge_support{SX}", index=False); HI.to_excel(w, sheet_name=f"hub_edge_support{SX}", index=False, startrow=len(T) + 3); per.to_excel(w, sheet_name=f"hub_edge_support_per_TF{SX}", index=False); z.to_excel(w, sheet_name="hub_edge_chr19", index=False); LI.to_excel(w, sheet_name="hub_edge_chr19", index=False, startrow=len(z) + 3)
     pd.set_option("display.width", 350); pd.set_option("display.max_columns", 60); pd.set_option("display.max_rows", 500); print(T[["edges", "link_set", "test", "n_edges", "n_TFs", "supported", "pct", "pct_matched_ref1", "ratio_ref1", "lo_ref1", "hi_ref1", "pct_matched_ref2", "ratio_ref2", "lo_ref2", "hi_ref2"]].round(3).to_string(index=False)); print(T[["edges", "link_set", "test", "TFs_20", "per_TF_min", "per_TF_median", "per_TF_max", "matched_median", "TFs_above", "n_with_pairs_ref1", "n_with_pairs_ref2", "pct_same_edges_ref2"]].round(2).to_string(index=False)); print(HI.round(4).to_string(index=False)); print(z.T.to_string()); print(LI.to_string(index=False)); print("done")
