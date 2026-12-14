@@ -25,6 +25,22 @@ cluster is the usual cause of "unchanged output."
 
 ## Log (newest first)
 
+### 2026-12-14 — m81 TF-specific ABC: own binding as activity
+- **Question:** Yuyang and the PI: replace ATAC in the ABC model with each TF's own binding. Six versions (elements: ATAC elements, own peaks + promoters, 5 kb bins; activity: own reads, or own reads x H3K27ac), same Hi-C contact. The code gives back all 54,390 current ABC links and every Stage 1 link. Jobs 13218574, 13218576 (all cells), 13218577 (top 25 %).
+- **Result, all cells, same list size as the current links (69 TFs):** precision 7.17 to 7.28 % (current 7.17, base 6.49), observed / TF-swapped 0.997 to 1.005 (current 1.003), no p below 0.05; score vs |z| own TF no better than other TFs. No version is ahead. By the rule set before the numbers: own reads on own peaks (a tie). NRF1 is better with own binding (29.2 vs 23.8 %, base 20.8), but reads within 10 kb do as well (30.9).
+- **Hubs (Figure 3 tables, 58 TFs):** 7.2 % of own-binding links start in a hub region, current links 6.5 %, all peaks of these TFs 2.0 %. Job 13220598.
+- **Next:** denoised ATAC as activity (asked the same day), then the choice of links, then the redo of Figure 5.
+- **Files:** regulatome/m81_tf_abc/out/tf_abc_comparison.xlsx, tf_abc_hub_overlap.xlsx, plots/tf_abc_summary_*.
+
+### 2026-12-14 — m83 CV before / after knockdown, linked vs random genes (draft, current links, all cells)
+- **Question:** Yuyang: CV of the predicted genes beside an equal number of random non-predicted genes; plain random, no matching.
+- **Result:** median per-gene CV 0.0457 linked vs 0.0474 random (69 TFs), ratio of the typical TF 0.971 (below all 1,000 draws), linked above random in 13 of 69 TFs; held out the same (0.971). Linked genes do not vary more. To be repeated on the other ABC settings.
+- **Files:** regulatome/m83_cv_before_after/out/cv_before_after_draft.xlsx, plots/.
+
+### 2026-12-14 — m78 amendment: why the top 25 % z had a shared signal
+- **Result:** the controls were not selected by sgRNA level. With the same cut on control cells the correlation between different knockdowns falls from 0.189 to 0.001; matching on total UMI changes nothing. Targets at |z| >= 2 fall from 63,903 to 36,818. All cells stay the benchmark; all cells with sgRNA-matched controls has the widest own / other gap (0.129 vs 0.090), kept as a side check only. Jobs 13218782, 13218783.
+- **Files:** regulatome/m78_cell_selection_check/out/cell_selection_controls.xlsx.
+
 ### 2026-12-14 — m82 Benchmark decision: all knockdown cells replace the top 25 %
 - **Decision:** Yuyang chose all cells for the Perturb-seq benchmark ("Switch to all cells"). Reason: m78, the top 25 % z carries a signal shared by all knockdowns. 77 TFs usable (not GLYR1, SREBF2); the top 25 % (63 TFs) stays as a side table and z_top25 is kept.
 - **Split:** split_v2 = sealed split_v1 plus ZNF367 (development). Spec `3172fea` before numbers; job 13218438.
