@@ -33,4 +33,14 @@ Decision in the project chat (2026-12-14 20:07Z): the benchmark is the all-cell 
 ## Amendment 3 (2026-12-14, before any test number): other genes' promoters in the share lists
 The first build gave back every m2c link with the same score (largest difference 5e-7), but also kept elements that are the promoter of another gene. The m2c code leaves those out of its link list (they stay in the denominator). The check and the share lists of E-atac and E-peak now do the same; 5 kb bins are not promoter elements and are not filtered. S-sum and the top-N lists are unchanged.
 
+## Amendment 4 (2026-12-14, before any of its numbers): denoised ATAC activity
+User, 2026-12-14 20:33Z: "for the activity of ABC modeling we don't use the ATAC-seq peaks, but instead we use denoised ATAC-seq signals, basically we remove the background noise of the ATAC-seq data and then use that as our activity, theoretically this should have more than the original ATAC-seq peaks". Added setting; the first comparison (all other sections) is not changed or delayed.
+- Reads: Tn5 cut sites of all three HEK293T ATAC datasets behind the union3 peaks, pooled: the OmniATAC tagAlign used by the current ABC (4 replicates), GSE152177 and GSE283384 (pooled bam files; +4 / -5 shift). chr1-22, X, Y.
+- Track: macs2 callpeak -B --SPMR --nomodel --shift -75 --extsize 150 --keep-dup all (same as the existing peak calls), then bdgcmp. DN-sub = pileup minus local lambda, negative = 0. DN-fe = fold enrichment minus 1, negative = 0 (fold enrichment itself is about 1 in background, so it needs the 1 taken off to be background-free). Both tracks are above 0 at the same places. Signal in the ABC blacklist = 0.
+- Elements: E-dn = runs of signal above 0, joined within 200 bp, at least 150 bp, plus TSS +/- 250 bp promoters; E-dnbin = 5 kb bins with signal above 0.
+- Activity: signal summed over the element / 150. A-dn; A-dnK27 = sqrt(dn x H3K27ac reads per million); A-ownxdn = sqrt(TF own reads per million x dn). Two tracks x two element sets x three activities = 12 versions. Contact, share, gene scores and tests as in the other sections.
+- TF link for A-dn and A-dnK27 (the share is the same for all TFs): share >= 0.02 and a q <= 0.05 peak summit of the TF in the element; also with >= 5 and >= 10 own reads in place of the peak. Gene score = summed share over elements with a peak of the TF. "Stage 1 rule" version: the peak rule plus peaks within 10 kb of the TSS, as in the current links. A-ownxdn: reads >= 2 / 5 / 10 as in the first comparison.
+- Counts first: elements and summed activity inside and outside the ATAC peaks (union3), elements per gene, share of TF peak summits inside the elements, links per TF beside the current rule.
+- Same reading as before: own above other TFs' after the swap, on development and held-out TFs.
+
 Outputs: out/tf_abc_comparison.xlsx, link tables per TF (not in git); Mac perturbseq_matrix/binary_overlap/stage1_tf_abc/ and Figure5/stage1_tf_abc/.
