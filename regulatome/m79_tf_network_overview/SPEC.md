@@ -14,3 +14,7 @@ Figure: force-directed layout (networkx, fixed seed), node size = out-degree, ci
 
 ## Amendment 1 (2026-12-14, before its numbers)
 One more column in the edge tables: the changed / not changed mark from the all-cell z of m78 (|z| >= 2), and the share of changed edges beside the share among all measured ordered TF pairs, for the same 63 source TFs and for all usable ones. No figure change.
+
+## Amendment 2 (2026-12-14, before its numbers): TF to gene network
+User on the first draft: "where are the genes?". Edge table from the Stage 1 links of all 79 TFs to the 11,228 tested genes, one row per TF-gene pair (strongest linked peak), ranked within the TF by peak signal as in the "top 100" filter. K10 / K25 = each TF's 10 / 25 highest genes. Knockdown call: all-cell benchmark (m82, 77 TFs) is the main one, top 25 % the second. Counts: edges, genes, genes shared by >= 2 / 3 / 5 TFs, share of tested edges that change beside the same TFs' rate over their other tested genes (weighted by the tested edges of each TF); no test. Gene table: TFs linking the gene over all links, in K10, in K25; is it a panel TF. Also the 30 genes linked by the most TFs. No HOT / CpG flag: no such gene annotation is at hand.
+Draft figure for K10: TFs #D98C1F sized by linked genes (triangle = broad), genes #9A9A9A sized by the number of TFs linking them, gene names only for >= 3 TFs in the set or a changed edge; edges grey, up #C8553D, down #3B6FB6, not tested dashed light grey.
