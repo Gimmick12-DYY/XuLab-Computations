@@ -23,13 +23,13 @@ open(f"{O}/own_motifs.meme", "w").write(head + "".join(dict.fromkeys(out))); pri
 FA = "/vast/som/xujie_lab/Ref/hg38/GRCh38.primary_assembly.genome.fa"; idx = {l.split("\t")[0]: list(map(int, l.split("\t")[1:5])) for l in open(FA + ".fai")}
 with open(FA, "rb") as fh, open(f"{O}/zoom.fa", "w") as g:
     for k in PK:
-        L, off, lb, lw = idx[k["chrom"]]; s, e = k["zoom"]["s"], k["zoom"]["e"]; fh.seek(off + s // lb * lw + s % lb); q = fh.read((e - s) * 2).replace(b"\n", b"")[:e - s].decode().upper(); g.write(f">{k['set']}_{k['gene']}\n{q}\n")
+        L, off, lb, lw = idx[k["chrom"]]; s, e = k["zoom"]["s"], k["zoom"]["e"]; fh.seek(off + s // lb * lw + s % lb); q = fh.read((e - s) * 2).replace(b"\n", b"")[:e - s].decode().upper(); g.write(f">{k['gene']}\n{q}\n")
 bg = f"{X}/complex_screen/pair_motif_composite/reversed/bins.bg"
 r = subprocess.run(f"module load meme/5.5.7 >/dev/null 2>&1; fimo --thresh 1e-4 --text --bfile {bg} {O}/own_motifs.meme {O}/zoom.fa", shell=True, capture_output=True, text=True, executable="/bin/bash"); print(r.stderr[-500:]); assert r.returncode == 0
 rows = [l.split("\t") for l in r.stdout.strip().split("\n")]; F = pd.DataFrame(rows[1:], columns=rows[0]); rev = {}
 for t, v in own.items():
     for m in v: rev.setdefault(m, []).append(t)
-ZS = {f"{k['set']}_{k['gene']}": k for k in PK}; res = []
+ZS = {k["gene"]: k for k in PK}; res = []
 for x in F.itertuples():
     k = ZS[x.sequence_name]
     for t in rev.get(x.motif_id, []):

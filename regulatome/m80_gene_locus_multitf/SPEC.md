@@ -88,3 +88,7 @@ User decision 22:35Z: Stage 1 = the top 1,000 genes per TF by summed ABC share. 
 - Rules 1-7 and the ranking of Amendment 2 are unchanged. If fewer than 3 genes pass with n_linked >= 8, the bar is lowered one TF at a time until 3 pass, and the value used is printed.
 - Window: distal elements of the shown TFs within 145 kb, all of them (no share cut). Arcs: every linked distal element inside the window, at most 8 per TF (most own reads) for readability; line width by own reads, not by share, because a share near 1 can come from an element with 10 reads.
 - A carried-over gene (XRCC6, AP2S1) that has no arc or pair in the window keeps the row, empty.
+
+# Amendment 5 (2026-12-14, after looking at the renders of Amendment 4): gene model and layout
+- The link tables use one TSS per gene (ABC gene list), which is not always the Ensembl canonical one (B9D1: about 15 kb apart). The target gene is now drawn, and its body enters the window, with the canonical transcript if that starts within 1 kb of the link TSS, else with the protein-coding transcript that starts nearest to it (ties: the longest). Filters and ranking are not changed; the window of such a gene can change, and with it rule 7.
+- Stage 1 arcs thinner, thick ones drawn first, with a width key. The number at a cut peak goes to the emptier side.
