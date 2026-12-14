@@ -25,6 +25,11 @@ cluster is the usual cause of "unchanged output."
 
 ## Log (newest first)
 
+### 2026-12-14 — m81 ABC support for the Figure 3 hub edges
+- **Question:** Yuyang: does our ABC modeling support our hub edges? Support = the distal end is linked to the gene at the promoter end, or both ends are linked to a common gene, by the same TF's links.
+- **Result, own reads on own peaks:** hub edges 10.3 % (promoter-distal) and 11.2 % (common gene); pairs of the same TF at the same distance and type 7.7 % and 4.3 %; with reads matched as well 11.0 % and 10.5 %, ratio 0.85 (0.77 to 0.98) and 1.05 (0.98 to 1.13). So no support beyond read depth. Super-enhancer example hub: common gene 45.1 % vs 34.1 % read-matched, ratio 1.32 (1.13 to 1.53); current links 1.5 %. The read matching was added after the first numbers.
+- **Files:** regulatome/m81_tf_abc/out/tf_abc_hub_overlap.xlsx (hub_edge_support, hub_edge_support_reads, hub_edge_chr19). Jobs 13222814, 13222994.
+
 ### 2026-12-14 — m81 TF-specific ABC: own binding as activity
 - **Question:** Yuyang and the PI: replace ATAC in the ABC model with each TF's own binding. Six versions (elements: ATAC elements, own peaks + promoters, 5 kb bins; activity: own reads, or own reads x H3K27ac), same Hi-C contact. The code gives back all 54,390 current ABC links and every Stage 1 link. Jobs 13218574, 13218576 (all cells), 13218577 (top 25 %).
 - **Result, all cells, same list size as the current links (69 TFs):** precision 7.17 to 7.28 % (current 7.17, base 6.49), observed / TF-swapped 0.997 to 1.005 (current 1.003), no p below 0.05; score vs |z| own TF no better than other TFs. No version is ahead. By the rule set before the numbers: own reads on own peaks (a tie). NRF1 is better with own binding (29.2 vs 23.8 %, base 20.8), but reads within 10 kb do as well (30.9).
