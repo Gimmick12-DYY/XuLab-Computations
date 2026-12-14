@@ -43,3 +43,42 @@ Precision and recall: specific responders among the top 10 % of each TF's linked
 
 ## Outputs
 Longleaf out/; Mac perturbseq_matrix/stage2_ml/tf_specific_model.xlsx and Figure5/stage2_tf_specific/ (heatmaps: actual vs actual, motif, bulk ChIP, best Part B rung; bar chart of own - others for every predictor with permutation intervals; slide and paper; Arial; down #3B6FB6, up #C8553D).
+
+# Amendment 1 (2026-12-14, written before any number of part A or B was seen): gain from profiling many TFs together
+
+User (2026-12-14, project chat): "Remember, the overall big picture for the analysis here is trying to show the gains from profiling multiple TFs at the same time, and that's what we want to show, not something suggesting that which model is better or what".
+The one question: how much better is a TF's knockdown response predicted from the binding of ALL the TFs profiled together than from that TF's binding alone? Part B above (R0 / R1 / R2, motif features) is dropped. Part A was already submitted (job 13214862): A1 is reported, A2 and A3 stay in the workbook only, no figures.
+
+## Rows, folds, models
+One row per knockdown TF and tested gene (all 707,239 OK pairs), so every rung ranks all pairs. LightGBM with the frozen m64 settings and seed. Development TFs: 5 TF folds x 5 chromosome folds; test TFs: trained on all development TFs, 5 chromosome folds. Neither the scored TF's response nor any response of the scored gene is in the training data. No tuning. Development predictions are written before the test TFs are scored; each rung and label is scored once.
+Other TFs enter only through their binding. No knockdown label of another TF is a feature. No RNA-seq, no motif, no K562.
+
+## Rungs
+- S1 single TF: ABC sum, strongest peak signal, number of linked peaks (m64); reads within 1 / 10 / 50 kb of the TSS, as log count and log counts per million (m75); ATAC at its bound elements (m72, 7 columns); ChromHMM class shares of its linked peaks (by number and by ABC, 8 columns).
+- C1 accessibility control = S1 + gene-level HEK293T OmniATAC: reads within 1 / 10 / 50 kb, IDR peaks within 10 kb, ChromHMM state at the TSS (18 states). No other TF.
+- S2 whole panel = S1 + for each of the 79 panel TFs the reads within 10 kb (log2 CPM + 1) and linked yes / no (q <= 0.05 peaks, Stage 1 rule), + number of OTHER panel TFs linked and the summed reads of the OTHER panel TFs. The row TF's own panel columns keep their values (the same information is already in S1); blanking them would tell the model which TF the row is.
+- S3 panel + relations = S2 + partners: number of frozen v2 candidate partners (1,198 pairs) linked to the gene, and any yes / no; + Figure 3 coordinated-binding links (m38 rule E, frozen Cicero edges > 25 kb): own TF yes / no, number of panel TFs.
+- S2k gain curve: S1 + a random set of k panel TFs (their columns and the two summaries over the set), k = 1, 3, 10, 30, 10 draws each (seed 20261214 + 1000 k + draw); the full panel (S2) is the end of the curve. If the row's own TF is drawn it adds nothing for that row.
+- Two controls added here, because S2 against S1 alone cannot say where a gain comes from: C2 pooled panel = S1 + only the two summaries (how many other TFs are linked, summed reads), i.e. the panel without TF identities; S2A = S2 + the C1 columns, i.e. what the panel adds when an ATAC experiment is already there.
+
+## Labels
+Main: responder |z| >= 2 (63,954 pairs). Direction (up = 1) among responders. Regression of signed z. Secondary: regression of the TF-specific response s (above, clipped to +-10). The gain curve uses the responder label only.
+
+## Readouts (development and test TFs separately)
+1. All-pairs precision-recall: pooled ranking, and per-TF cut (top k genes of each TF, counts pooled); precision at recall 0.5, 1, 2, 5, 10, 20, 30, 50, 70, 90 %; precision and recall at the Stage 1 list size; base rate; Stage 1 point. Ties: expected hits.
+2. Top 10 % and 25 % of each TF's Stage 1 linked genes.
+3. Per TF: average precision (responder) and Spearman of predicted vs actual signed z (regression), S1 and S2, gain with a 95 % interval from 1,000 gene resamples (Spearman intervals on the full-sample ranks); number of TFs whose interval is above 0 / below 0. Groups: 8 broad TFs, 7 TFs without linked genes, the other 48. (The 7 still have their own reads near the TSS in S1.)
+4. Gain curve: average precision (pooled and mean per TF) and precision at 10 % recall against k, mean and range of the draws.
+5. LightGBM gain importance of S2 (test models, mean of 5) summed per panel TF, top 15.
+6. Predicted x actual matrix (regression on signed z, all genes) for S1 and S2: own, others, ranks, permutation p.
+7. Direction: share called correctly and AUROC among responders.
+
+## Readings declared now
+Test statistic: mean over TFs of the per-TF average precision difference, 95 % interval from 10,000 TF resamples, test TFs (development beside it).
+- "The panel helps" = S2 - S1 interval above 0 on the test TFs.
+- "More than one ATAC experiment would give" = S2 - C1 interval above 0 AND S2A - C1 interval above 0.
+- "Which TFs are in the panel matters, not only how many reads" = S2 - C2 interval above 0.
+- "The panel predicts the TF's own response" is a separate claim and needs readout 6 (one-sided p < 0.05 on the test TFs): a gain in readouts 1-3 can come from genes that respond to many knockdowns.
+- All four are reported whichever way they come out.
+
+Outputs: out/panel_gain.xlsx; Mac perturbseq_matrix/stage2_ml/panel_gain.xlsx and Figure5/stage2_panel_gain/ (PR curves, gain curve, per-TF gain, the two matrices; slide and paper; Arial; S1 #9A9A9A, C1 #7FA6DB, S2 #D98C1F, S3 #C8553D).
