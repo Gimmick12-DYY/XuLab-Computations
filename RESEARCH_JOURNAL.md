@@ -32,9 +32,10 @@ cluster is the usual cause of "unchanged output."
 - **Next:** denoised ATAC as activity (asked the same day), then the choice of links, then the redo of Figure 5.
 - **Files:** regulatome/m81_tf_abc/out/tf_abc_comparison.xlsx, tf_abc_hub_overlap.xlsx, plots/tf_abc_summary_*.
 
-### 2026-12-14 — m83 CV before / after knockdown, linked vs random genes (draft, current links, all cells)
-- **Question:** Yuyang: CV of the predicted genes beside an equal number of random non-predicted genes; plain random, no matching.
-- **Result:** median per-gene CV 0.0457 linked vs 0.0474 random (69 TFs), ratio of the typical TF 0.971 (below all 1,000 draws), linked above random in 13 of 69 TFs; held out the same (0.971). Linked genes do not vary more. To be repeated on the other ABC settings.
+### 2026-12-14 — m83 CV before / after knockdown, linked vs random genes (draft, all cells)
+- **Question:** Yuyang: CV of the predicted genes beside an equal number of random non-predicted genes; plain random, no matching. The CV is taken across all genes of the set (SD / mean of the fold change), because genes go up and down; the first draft (per gene, two means) was wrong and is replaced.
+- **Result (69 TFs):** current links 0.0749 vs 0.0766 random, ratio of the typical TF 0.980, linked above random in 19 TFs; own binding at the same list size 0.0728 vs 0.0765, ratio 0.964, 16 TFs. SD of log2 fold change gives the same. NRF1 is the exception: 0.114 vs 0.091 with own binding (p 0.001), 0.101 vs 0.092 with the current links. Own binding by its own rule, 40 TFs not linked to over half of the genes: ratio 1.008, p 0.008.
+- **Next:** the same on the denoised ATAC links. Job 13221868.
 - **Files:** regulatome/m83_cv_before_after/out/cv_before_after_draft.xlsx, plots/.
 
 ### 2026-12-14 — m78 amendment: why the top 25 % z had a shared signal
