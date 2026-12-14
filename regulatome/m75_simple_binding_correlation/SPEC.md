@@ -32,3 +32,16 @@ If simple binding near a gene drives its response, rho with |z| is positive and 
 ## Outputs
 out/simple_binding_correlation.xlsx (pooled, per_TF, ceiling, swap, binned, notes); Mac perturbseq_matrix/stage2_ml/simple_binding_correlation.xlsx; Figure5/stage2_correlation_simple/: (1) per-TF rho per window, TFs ordered by rho, swap band grey, ceiling tick; (2) pooled medians, simple windows beside the m74 rows; (3) binned plots. Slide and paper, Arial, ours #D98C1F, swap #9A9A9A.
 Scripts m75_response.py, m75_binding.py, m75_corr.py, m75_plots.py, run_*.sbatch.
+
+# Amendment 1 (2026-12-14): TF by TF correlation matrix
+
+Asked by Yuyang, 2026-12-14: "could we get a correlation matrix? for each TF and its Perturb-seq results". Written and committed before any matrix number. The per-TF rho (the diagonal) and the swap means of the main run are already known, so the diagonal is not a new result; the matrix shows it beside every other pair.
+
+- Cell (i, j) = Spearman rho between the binding of TF i (row) and the knockdown response of TF j (column) over all tested genes, without the own genes of i and of j. The diagonal is each TF against its own knockdown.
+- Binding: reads within +-10 kb (main), +-1 kb, +-50 kb (63 x 63); m74 ABC sum, unlinked genes = 0 (the 56 TFs with Stage 1 links, rows and columns). Response: signed z; |z|.
+- Double-centred: cell - row mean - column mean + grand mean.
+- Statistics per version, raw and double-centred: mean diagonal, mean off-diagonal; rank of the own knockdown in each binding row and of the own binding in each knockdown column, rank 1 = largest rho; number of TFs with rank 1 and rank <= 5 (chance: 1 and 5). For signed z the expected sign is negative, so the same counts from the most negative end are also given.
+- Permutation: 10,000 permutations of the column labels (seed 20261214), two-sided p for the mean diagonal (around the permutation mean) = (1 + count) / 10,001. On a square matrix the double-centring changes every permuted diagonal mean by the same constant, so raw and double-centred give the same p and the same diagonal minus off-diagonal gap; only the ranks differ.
+- Groups: all TFs; without NRF1 (row and column removed before centring); the 8 broad TFs and the other TFs, each as its own square submatrix (centred within it), so that a label is only exchanged with a TF of the same kind. The per-TF ranks are always against all TFs.
+- Heatmap order, the same on rows and columns: average linkage on 1 - Pearson r of each TF's double-centred +-10 kb signed row and column profile joined; read depth if no block is visible.
+- Workbook sheets added: matrix_10kb_signed, matrix_10kb_abs, matrix_1kb_signed, matrix_50kb_signed, matrix_abc_signed (raw block, then double-centred block), diagonal_stats, own_cell_ranks. Script m75_matrix.py; figures m75_matrix_plots.py.
