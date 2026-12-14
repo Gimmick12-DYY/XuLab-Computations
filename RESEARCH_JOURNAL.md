@@ -25,6 +25,17 @@ cluster is the usual cause of "unchanged output."
 
 ## Log (newest first)
 
+### 2026-12-14 — m78 Is the gold standard weak because only the top 25 % of cells are used?
+- **Question:** Yuyang: "I think one reason of having a lame gold standard here may be the fact that we only use that top 25% cells maybe? Should we just use everything instead". Same z code for top 25 %, top 50 %, all cells, random 25 % (10 draws). Spec `23899aa` before numbers; jobs 13216560, 13216562. Top 25 % reproduces z_top25 (largest difference 0.004).
+- **Result:** split halves, same TF vs other TFs (63 TFs): top 25 % 0.218 vs 0.189; top 50 % 0.227 vs 0.180; all cells 0.091 vs 0.000; random 25 % 0.032 vs 0.000. Own TF first 6 / 9 / 13 / 10 of 63. The signal shared by different knockdowns comes from choosing cells by sgRNA level. All cells have the largest own - others gap (0.090 vs 0.029; difference 0.062, 95 % interval 0.042-0.082); at equal cell number no selection is clearly better. Binding still shows no TF-specific match with any selection (Stage 1 swap ratio with all cells 1.004, p 0.21; matrix diagonal below off-diagonal). Median rho of reads within 10 kb vs signed z falls from 0.087 to 0.007 with all cells, so the m75 value mostly matched the shared signal.
+- **Open:** the benchmark is unchanged until Yuyang decides. Likely cause, not tested: high-sgRNA cells are compared with all control cells; next check = controls with matched sgRNA level. Earlier results on the top-25 % z (Stage 2 models, m77) carry the shared signal.
+- **Files:** regulatome/m78_cell_selection_check/; Mac perturbseq_matrix/stage2_ml/cell_selection_check.xlsx; Figure5/cell_selection/.
+
+### 2026-12-14 — m79 Network of the 79 panel TFs from Stage 1 links (draft)
+- **Question:** Yuyang, with a published network figure: "This shows the big picture of our regulome". Edge A -> B = Stage 1 link of TF A to the gene of TF B; Perturb-seq only as a mark. Spec `a6f6e01`; jobs 13216629, 13217233.
+- **Result:** 1,795 edges from 67 TFs (773 promoter, 614 ABC distal, 408 within 10 kb). 8.6 % of the measured edges change after knockdown (top 25 % z), 9.1 % of all measured TF pairs, so the mark does not support the edges. Draft figure: promoter links of non-broad TFs, 377 edges, 75 TFs.
+- **Files:** regulatome/m79_tf_network_overview/; Mac Figure5/tf_network_overview/.
+
 ### 2026-12-14 — m76 Stage 2 predicted vs actual knockdown response, TF by TF matrix
 - **Question:** Yuyang: "what I meant is the stage 2 result: targeted gene with its direction right? (or projected knockdown responses basically) and the actual (perturb-seq responses)". 56 predicted TFs (rows) x 63 actual knockdowns (columns), held-out models (m72 rung ABC + ATAC + ChromHMM, no RNA-seq). P1 = P(responder) x (2 P(up) - 1); P2 = called direction of the top links; P3 = regression of signed z. Spec `5a3de39` before numbers; jobs 13214120, 13214122, figures 13214627.
 - **Result:** linked genes, own vs other knockdowns: P1 rho 0.100 vs 0.095 (one-sided permutation p 0.14), P3 0.109 vs 0.101 (p 0.057; 0.10 without RELA, which has 19 links), P2 top 10 % 0.051 vs 0.054. Own knockdown first in its row: 1 (P1) and 3 (P3) of 56 TFs, about 1 expected. The predictions mostly describe genes that move the same way after many knockdowns. The raw-read matrix (m75 amendment `f98fb60`, job 13213887) gives the same picture: +-10 kb, signed z, 0.084 vs 0.085, p 0.26.
