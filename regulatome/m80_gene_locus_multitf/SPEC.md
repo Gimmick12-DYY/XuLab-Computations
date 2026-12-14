@@ -38,3 +38,9 @@ Arcs mean "bound and linked", never "regulates".
 
 ## Outputs
 out/*.tsv, plots/<gene>.{pdf,svg,png}; Mac Figure5/gene_locus_multiTF/. Scripts m80_select.py, m80_extract.py, m80_plot.py, run_*.sbatch.
+
+# Amendment 1 (2026-12-14, after seeing the candidate table of job 13217094, before any figure): a second, less generic set
+The rule above puts AP2S1, TUBB4B and PSMA4 first. They stay set A. But 42 %, 57 % and 64 % of the knockdowns of UNLINKED TFs also move these genes (all pairs: 8.8 %), so their knockdown strip says little about the links, and 65 % of the linked summits at TUBB4B lie in exons.
+Set B = the same rule and the same ranking with two added filters: at most 10 % of unlinked TFs have |z| >= 2 for the gene, and at most 20 % of the linked summits are exonic (> 1 kb from a TSS). Top 3.
+Set B is post hoc: the filters were chosen after the table was seen. The share of linked TFs that respond is not a test in either set, because the rule itself requires a linked responder. No claim of validation is made from these panels.
+Split-half note: for |z| >= 2 the two halves agree in sign almost by construction (they add up to the full z), so "20/20" is a stability check, not a replicate.
