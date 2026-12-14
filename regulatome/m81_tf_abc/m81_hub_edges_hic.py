@@ -43,6 +43,7 @@ for r_ in (5000, 10000):
         x = l.split()
         if x[0] == x[3]: LPS.append((x[0], int(x[1]), int(x[2]), int(x[4]), int(x[5])))
 LC = np.array([x[0] for x in LPS]); LI_ = np.array([x[1:] for x in LPS], np.int64)
+inp2 = pd.read_csv(f"{C}/inputs.tsv", sep="\t", header=None); inp2 = dict(zip(inp2[0], inp2[2]))
 def anchors(rc, rs, re_):  # region x loop, each anchor; regions extended by 30 kb
     N = len(rc); return [inc(*join(rc, rs - 30000, re_ + 30000, LC, LI_[:, k], LI_[:, k + 1]), (N, len(LC))) for k in (0, 2)]
 def onloop(A, i, j): return both(A[0], i, A[1], j) | both(A[1], i, A[0], j)
