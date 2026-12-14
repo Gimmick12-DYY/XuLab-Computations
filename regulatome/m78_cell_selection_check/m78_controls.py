@@ -25,7 +25,7 @@ col = np.array([last.get(g, -1) for g in UG]); assert (col >= 0).all(); print("c
 def strata(v):  # lane x 20 strata of v, from the controls; small strata go to the nearest one with >= 20 controls
     gn, gc = np.zeros(len(NC), int), np.zeros(len(C), int)
     for g in range(nf):
-        i, k = np.flatnonzero(NC.gem.values == g), np.flatnonzero(C.gem.values == g); s = np.sort(NC[v].values[i]); p = lambda x: np.minimum(np.searchsorted(s, x, "left"), np.searchsorted(s, s[-1], "left")) * NST // len(s); a, b = p(NC[v].values[i]), p(C[v].values[k]); n = np.bincount(a, minlength=NST); good = np.flatnonzero(n >= MINS); mp = good[np.abs(np.arange(NST)[:, None] - good[None]).argmin(1)]; gn[i] = g * NST + mp[a]; gc[k] = g * NST + mp[b]
+        i, k = np.flatnonzero(NC.gem.values == g), np.flatnonzero(C.gem.values == g); s = np.sort(NC[v].values[i]); K = int(np.clip(len(s) // 25, 1, NST)); p = lambda x: np.minimum(np.searchsorted(s, x, "left"), np.searchsorted(s, s[-1], "left")) * K // len(s); a, b = p(NC[v].values[i]), p(C[v].values[k]); n = np.bincount(a, minlength=NST); good = np.flatnonzero(n >= min(MINS, n.max())); mp = good[np.abs(np.arange(NST)[:, None] - good[None]).argmin(1)]; gn[i] = g * NST + mp[a]; gc[k] = g * NST + mp[b]
     return gn, gc, nf * NST
 npct = NC.groupby("gem").sg.rank(pct=True).values; hiN = npct > .75
 CTL = {"lane": (NC.gem.values.copy(), C.gem.values, nf), "cut": (np.where(hiN, NC.gem.values, -1), C.gem.values, nf), "guide": strata("sg"), "total": strata("total")}
