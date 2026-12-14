@@ -8,8 +8,8 @@ M8 = np.load(f"{R}/m82_all_cell_benchmark/out/benchmark_all_cells.npz", allow_pi
 OK = OK & ((K + C) > 0); FC = (K + .1) / (C + .1); LF = np.log2(FC); MS = ("CV of fold change", "SD of log2 fold change", "CV before", "CV after"); cv = lambda x: x.std(ddof=1) / x.mean()
 def links(s):
     if s == "current": return M8["links"] & OK
-    if s.startswith("topn:"):
-        D = np.load(f"{R}/m81_tf_abc/out/tf_abc.npz", allow_pickle=True); p = list(D["tfs"].astype(str)); S = np.where(OK, D[f"{s[5:]}|S"][[p.index(t) for t in TFS]], -1); n = (M8["links"] & OK).sum(1); M = np.zeros_like(OK)
+    if s.startswith(("topn:", "dntopn:")):  # dntopn:best = the denoised version picked by the m81 rule
+        w, v = s.split(":", 1); D = np.load(f"{R}/m81_tf_abc/out/tf_abc{'_dn' if w == 'dntopn' else ''}.npz", allow_pickle=True); v = str(np.load(f"{R}/m81_tf_abc/out/eval_dn.npz", allow_pickle=True)["best"]) if v == "best" else v; print(s, "->", v); p = list(D["tfs"].astype(str)); S = np.where(OK, D[f"{v}|S"][[p.index(t) for t in TFS]], -1); n = (M8["links"] & OK).sum(1); M = np.zeros_like(OK)
         for i in range(NT): M[i, np.argsort(-S[i], kind="stable")[:n[i]]] = True
         return M & (S > 0)
     k, v, b = s.split(":"); D = np.load(f"{R}/m81_tf_abc/out/tf_abc{'_dn' if k == 'dn' else ''}.npz", allow_pickle=True); p = list(D["tfs"].astype(str)); ix = [p.index(t) for t in TFS]; M = D[f"{v}|LS"][:, 1, 0 if b == "stage1" else int(b)]; return ((M | D["W10"]) if b == "stage1" else M)[ix] & OK
