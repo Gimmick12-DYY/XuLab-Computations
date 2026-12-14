@@ -20,3 +20,13 @@ f. Per TF: own split-half value and own - others for each selection.
 Checks: top 25 % z equals z_top25 (max difference < 0.01); its m69 B2 ratio equals the m69 value.
 
 Outputs: out/cell_selection_check.xlsx; Mac perturbseq_matrix/stage2_ml/; Figure5/cell_selection/own_vs_other_by_cell_selection (slide, paper).
+
+## Amendment 1 (2026-12-14, before any number): control cells matched to the selected cells
+Reason: with the top 25 % cells the split halves of DIFFERENT knockdowns correlate at 0.19, with all cells at 0.00. The selected cells are compared with all non-targeting cells, which are not selected by sgRNA count. Asked for through the project chat after the m78 report.
+Same cells, same z formula, 63 TFs, 20 splits; only the control cells change:
+- V1 "same cut": control cells in the top 25 % of the controls of their lane by sgRNA UMI.
+- V2 "guide matched": lane x 20 equal control strata of sgRNA UMI take the place of the lane, so each knockdown cell is compared with controls of its lane and sgRNA count (strata under 20 controls go to the nearest larger one).
+- V3 "total matched": the same with total UMI per cell.
+V2 and V3 are also run for all cells. Readouts a-f as before; chance = draws from the same control strata; split halves split the controls within the strata. At equal cell number the top 25 % is its own reference, so only the all-cell rows change.
+Description of the cause, no test: high-sgRNA (top 25 % of the lane) against the other control cells, and selected against not selected knockdown cells: total UMI, genes detected, sgRNA UMI; genes with the largest lane-adjusted difference between the two control groups; Spearman of that difference with the mean top-25 % z over TFs.
+Reading, fixed now: the shared signal is put down to the control mismatch if the other-TF value falls from 0.19 to below 0.05 in V1 or V2 (V3: through total UMI). Gaps are compared as in the main spec. The benchmark stays top 25 % until the user decides.
