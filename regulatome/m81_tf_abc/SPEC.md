@@ -1,0 +1,27 @@
+# m81: TF-specific ABC, with each TF's own binding as the activity (spec, 2026-12-14, written before any number)
+
+User (2026-12-14, project chat): "For the ABC modeling, during my discussion with my PI I have this question: are we still using the ATAC-seq data? instead we should replace it with our actual binding data right?"; "Yes I think that will be something we really need". (Called m80 in the request; that number was taken.)
+The current map (m2c) has ATAC peaks as elements and sqrt(ATAC x H3K27ac) as activity; the TF only decides which elements count. Here the TF's own reads are the activity. The Stage 1 link rule is not replaced; this is a candidate for the user to decide on.
+
+## Build, per TF (79 built, 63 with a knockdown tested)
+Contact: the m2c value for every element-gene pair, with the ABC code's own functions: 5 kb ICE Hi-C, up to 5 Mb, diagonal replaced by the larger neighbour, power-law scaling and pseudocount, power law for genes whose promoter has no Hi-C. Same gene and TSS table; 11,228 genes.
+Elements: E-atac = the m2c elements. E-peak = the TF's lab MACS2 peaks (q <= 0.05), summit +/- 250 bp, plus TSS +/- 250 bp of every gene, overlapping ones merged (as m2c); the 7 TFs without peaks have promoter elements only. E-bin = 5 kb bins.
+Activity: A-own = the TF's raw fragment 5-prime ends in the element, per million. A-ownK27 = sqrt(A-own x H3K27ac), H3K27ac = the m2c normalised value for E-atac and reads per million from the same file for E-peak and E-bin. A-ref = the m2c activity.
+Scores: N = A x C; share = N / sum of N over the gene's elements within 5 Mb. The m2c code sets the share of a gene's own promoter to 1; the TF-ABC share does not. Gene score S-sum = sum of N; also S-max = largest share.
+Lists: (i) the N genes with the largest S-sum, N = the TF's Stage 1 list size (7 TFs without Stage 1 links: the median N); (ii) genes with an element with share >= 0.02 and own reads >= 2, 5 or 10; side table for 0.01 and 0.05.
+References: Stage 1 links, summed ABC of the linked elements (m74), raw reads within 10 kb and 50 kb (m75), the read scores also as top-N lists.
+Check before use: A-ref with E-atac must give back the m2c scores (>= 0.02 links identical, largest difference < 0.001) and, with the TF overlay and 10 kb rule, the Stage 1 links.
+
+## Tests (z_top25, benchmark unchanged)
+1. Lists: genes per TF, precision, recall, base rate at |z| >= 2 and >= 3 for the 56 TFs with Stage 1 links (like for like), all 63, dev, test, broad 8, the 7 without peaks; observed in-both / mean of 1,000 margin-kept swaps between TFs (m69 B2) with one-sided p.
+2. Per-TF Spearman of the gene score with signed z and |z| (all tested genes): median, median with the other TFs' z (10,000 draws of one other TF per TF: mean, 2.5-97.5 %, two-sided p); ceiling = square root of the Spearman-Brown split-half of z (perfect score of a noise-free binding).
+3. Score x z matrix, plain correlations, 63 x 63: diagonal, off-diagonal, own first / top 5, permutation p (10,000).
+4. Per TF: Stage 1 and TF-ABC precision at the same list size, rho own and with the other TFs.
+5. Jaccard of the top-N list with Stage 1; promoter share of S-sum; distance of the links.
+Best version, fixed now: largest (median rho with |z| - the same with the other TFs' z); within 0.001 the larger swap ratio. All versions are reported. The best of 6 on the same TFs is optimistic, so its dev and test values are shown separately. "Better than the current ABC" is said only if the best version has a higher swap ratio at the same list size AND a larger own - others gap in the matrix (signed z), both also on the test TFs; otherwise say what did and did not improve.
+
+## Second part, run after the main result: split by ATAC overlap
+User: "having binding signals from low accessibility regions would help a lot on improving the binding signal scarcity issue in the field". Wording: low-accessibility, never "closed".
+Label E-peak and E-bin elements as inside ATAC (>= 1 bp of data/HEK293T_ATAC_union3.bed.gz) or low-accessibility; promoter flag kept apart. Counts per TF and pooled: elements, own reads, N, share of S-sum from each part, genes linked only through low-accessibility elements (no inside-ATAC element with reads >= the floor). Tests 1-3 with S-sum from each part alone (and normalised within the part for the share lists), the same list sizes; gain of both over inside ATAC only; per-TF table with the broad 8 and the 7 TFs without peaks apart and the fraction of reads outside ATAC. Reference for the low-accessibility part: the same number of reads on random low-accessibility elements matched for distance to the nearest TSS, 10 draws.
+
+Outputs: out/tf_abc_comparison.xlsx, link tables per TF (not in git); Mac perturbseq_matrix/binary_overlap/stage1_tf_abc/ and Figure5/stage1_tf_abc/.
