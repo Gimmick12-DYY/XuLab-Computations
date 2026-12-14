@@ -4,10 +4,17 @@ import numpy as np
 import pandas as pd
 
 import r24e_tornado as E
+from r11_common import O11
 from r14_variants import SD, TFS
 
-E.PREFIX = "fig2_tornado_"; zz = np.load(SD / "tornado_chipdeseq2.npz", allow_pickle=True); E.say(zz.files)
-R = pd.concat([pd.DataFrame({"block": zz["block"], "chrom": zz["chrom"], "summit": zz["summit"].astype(np.int64), "region": "r11", "padj": np.nan, "lfc": np.nan}), E.CTRL], ignore_index=True)
+E.PREFIX = "fig2_tornado_"; 
+Rg = pd.read_csv(O11 / "regions.tsv", sep="\t"); rows = []
+for b, t in enumerate(TFS):   # same selection as r11t_tornado.py
+    d = pd.read_csv(O11 / f"deseq2_{t}.tsv.gz", sep="\t"); k = np.flatnonzero((np.nan_to_num(d.padj.values, nan=1) < .05) & (d.lfc.values > 1) & (Rg[f"summit_{t}"].values >= 0))
+    k = k[np.argsort(-d.lfc.values[k], kind="stable")][:1000]
+    rows.append(pd.DataFrame({"block": b, "chrom": Rg.chrom.values[k], "summit": Rg[f"summit_{t}"].values[k].astype(np.int64), "region": Rg.id.values[k], "padj": d.padj.values[k], "lfc": d.lfc.values[k]}))
+assert sum(map(len, rows)) == len(np.load(SD / "tornado_chipdeseq2.npz")["block"])
+R = pd.concat(rows + [E.CTRL], ignore_index=True)
 summ = []; ret = E.run("r11_raw_vs_imputed", R, "Round 11 ChIP DESeq2 sites (all ChIP peaks, not filtered by our peaks): our raw vs imputed", True, summ)
 blk = ret["blk"]; keep = np.flatnonzero(blk < 6); lab = blk[keep]; out = []
 for nm in ("raw", "imputed"):
