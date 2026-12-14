@@ -68,7 +68,7 @@ for t in TF_:
 S, GLs, PT = pd.DataFrame(S), pd.DataFrame(GLs).sort_values(["link_set", "TFs", "in_window", "n_TFs", "hub_regions"], ascending=[True, True, False, False, False]), pd.DataFrame(PT); K = PT[PT.panel & PT.hub_tested.notna()].groupby("link_set")[["hub_tested", "hub_z2", "hub_z3", "other_tested", "other_z2", "other_z3"]].sum(); K["hub_pct_z2"], K["other_pct_z2"], K["hub_pct_z3"], K["other_pct_z3"] = 100 * K.hub_z2 / K.hub_tested, 100 * K.other_z2 / K.other_tested, 100 * K.hub_z3 / K.hub_tested, 100 * K.other_z3 / K.other_tested
 w_ = PT[PT.panel & PT.hub_tested.notna()].assign(exp=lambda d: d.hub_tested * d.other_z2 / d.other_tested).groupby("link_set").exp.sum(); K["hub_z2_expected_at_each_TFs_own_rate"] = w_
 RG = pd.DataFrame([dict(region=LB[i], cls=CL[i], intervals=";".join(f"chr19:{a}-{b}" for a, b in sorted(ND[i])), inside_super_enhancer=i == "SE") | {f"panel TFs linking, {nm}": ",".join(t for t in PAN if LK[t, nm]["H"][:, ix[i]].any()) for nm in SETN} | {"panel TFs with a peak": ",".join(t for t in PAN if PK[t][:, ix[i]].any())} for i in IDS])
-with pd.ExcelWriter(f"{O}/tf_abc_hub_overlap.xlsx", mode="a", if_sheet_exists="replace") as w:
+with pd.ExcelWriter(f"{O}/tf_abc_hub_overlap.xlsx", engine="openpyxl", mode="a", if_sheet_exists="replace") as w:
     S.set_index("link_set").T.to_excel(w, sheet_name="se_hub_chr19"); K.to_excel(w, sheet_name="se_hub_chr19", startrow=len(S.T) + 3); r = 0
     for d in (PT, RG, GLs): d.to_excel(w, sheet_name="se_hub_chr19_lists", index=False, startrow=r); r += len(d) + 3
 pd.set_option("display.width", 400); pd.set_option("display.max_columns", 60); pd.set_option("display.max_rows", 500); pd.set_option("display.max_colwidth", 120)

@@ -22,7 +22,7 @@ if __name__ == "__main__":
     TR = pd.DataFrame(TR); B_ = MM["Both", "|z|"]; I_ = MM["Inside ATAC", "|z|"]; GA_ = pd.DataFrame([dict(TFs=gn, n=int(GR[gn].sum()), median_gain_rho=np.nanmedian((np.diag(B_) - np.diag(I_))[GR[gn]]), TFs_higher=int((np.diag(B_) > np.diag(I_))[GR[gn]].sum()), gain_in_hits=int((LI["Both, top N"] & T[2])[GR[gn]].sum() - (LI["Inside ATAC, top N"] & T[2])[GR[gn]].sum())) for gn in GRN])
     CT = pd.read_csv(f"{O}/split_counts.tsv", sep="\t"); CT["group"] = np.where(CT.TF.isin(TFS[BROAD]), "broad", np.where(CT.TF.isin(TFS[n1 == 0]), "without links", "other")); x = CT.set_index("TF").reindex(TFS); pr = lambda M: 100 * (M & T[2]).sum(1) / np.maximum(M.sum(1), 1)
     PT = pd.DataFrame(dict(TF=TFS, set=SET, group=x.group.values, reads_outside_ATAC_pct=x.reads_outside_ATAC_pct.values, score_share_low_pct=x.score_share_low_pct.values, genes_only_low=x.genes_only_low.values, list_size=NN, base_rate=100 * T[2].sum(1) / OK.sum(1), **{f"precision {n}": pr(LI[f"{n}, top N"]) for n in MAIN}, precision_moved=np.mean([pr(LI[f"{n}, top N"]) for n in RN], 0), **{f"rho |z| {n}": np.diag(MM[n, "|z|"]) for n in MAIN}))
-    with pd.ExcelWriter(f"{O}/tf_abc_comparison.xlsx", mode="a", if_sheet_exists="replace") as w:
+    with pd.ExcelWriter(f"{O}/tf_abc_comparison.xlsx", engine="openpyxl", mode="a", if_sheet_exists="replace") as w:
         CT.to_excel(w, sheet_name="atac_split_counts", index=False); r = 0
         for d in (T1, T2, TR, GA_): d.to_excel(w, sheet_name="atac_split_tests", index=False, startrow=r); r += len(d) + 3
         PT.to_excel(w, sheet_name="atac_split_per_tf", index=False)
