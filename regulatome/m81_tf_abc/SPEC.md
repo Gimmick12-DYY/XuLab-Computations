@@ -43,4 +43,9 @@ User, 2026-12-14 20:33Z: "for the activity of ABC modeling we don't use the ATAC
 - Counts first: elements and summed activity inside and outside the ATAC peaks (union3), elements per gene, share of TF peak summits inside the elements, links per TF beside the current rule.
 - Same reading as before: own above other TFs' after the swap, on development and held-out TFs.
 
+## Amendment 5 (2026-12-14, before any of its numbers): links and the Figure 3 hubs
+User, 20:42Z: "And how is the new one overlap with our hubs? give me some percentage please". Existing tables only: cobinding/results/ourrun_k50 cliques (FDR <= 0.05, at least 3 regions, max 1 Mb; RBBP4 from its sweep run), listed in ourrun_k50_clique_hubs_blacklist_removed/inputs.tsv. MCC region of a TF = a region in any of its cliques. Hub region of a TF = row of hub_regions.tsv (clique regions of all TFs merged) with that TF and at least one other TF (n_tfs >= 2); n_tfs >= 5 as a stricter count.
+Link sets, one row per element-gene link: own reads + own peaks and own reads + ATAC elements (share >= 0.02, >= 5 own reads); current links (element with a q <= 0.05 peak summit, share >= 0.02; plus peak summit +/- 250 bp for the 10 kb rule). Overlap = at least 1 bp.
+Per TF and pooled: % of links in hub / MCC regions, for promoter and other links; % of hub regions, MCC regions and cliques with a link; % of all q <= 0.05 peaks (summit +/- 250 bp) in hub / MCC regions as the comparison; % of the m73 hub TF-gene pairs that are linked, beside the % of all genes linked for the same TFs. Descriptive, no test.
+
 Outputs: out/tf_abc_comparison.xlsx, link tables per TF (not in git); Mac perturbseq_matrix/binary_overlap/stage1_tf_abc/ and Figure5/stage1_tf_abc/.
