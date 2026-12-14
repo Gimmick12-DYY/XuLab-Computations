@@ -21,11 +21,12 @@ with pd.ExcelWriter(W_) as w:
 c = [x for x in D1.columns if "other TFs" not in x]; print("@@SAME"); print(D1[c].round(2).to_csv(sep="\t", index=False)); c = [x for x in D2.columns if "other TFs" not in x]; print("@@OWN"); print(D2[c].round(2).to_csv(sep="\t", index=False))
 if not DNB:
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt; plt.rcParams.update({"font.family": ["Arial", "Liberation Sans"], "svg.fonttype": "none", "pdf.fonttype": 42, "axes.spines.top": False, "axes.spines.right": False}); q = D1[n1 > 0].sort_values("base", ascending=True).reset_index(drop=True); y = np.arange(len(q)); a_, b_ = "current ABC", "own reads, own peaks"
-    for mode, (w, h, fs, ft, ms) in {"slide": (13, 18, 16, 12, 30), "paper": (5.2, 9.0, 7, 5.2, 6)}.items():
+    X_ = pd.read_excel(f"{O}/tf_abc_per_tf_precision_recall_dn.xlsx", sheet_name="same_list_size", nrows=NT).set_index("TF"); c_ = [x for x in X_.columns if x.startswith("best denoised")]; q["dn | precision"], q["dn | recall"] = [X_[next(x for x in c_ if x.endswith("| " + k))].reindex(q.TF).values.astype(float) for k in ("precision", "recall")]; assert q["dn | recall"].notna().all()
+    for mode, (w, h, fs, ft, ms) in {"slide": (13, 20, 16, 12, 30), "paper": (5.2, 9.2, 7, 5.2, 5)}.items():
         f, ax = plt.subplots(1, 2, figsize=(w, h), sharey=True); z = fs / 16
         for x, m, t in zip(ax, ("precision", "recall"), ("Precision (%)", "Recall (%)")):
-            u, v = q[f"{a_} | {m}"], q[f"{b_} | {m}"]; x.plot(np.c_[u, v].T, np.c_[y + .2, y - .2].T, color="#CFCFCF", lw=1.6 * z, zorder=1); x.scatter(u, y + .2, s=ms, c="#9A9A9A", lw=0, zorder=3, label="Current ABC"); x.scatter(v, y - .2, s=ms, c="#D98C1F", lw=0, zorder=4, label="Own-binding ABC")
-            if m == "precision": x.scatter(q.base, y, s=ms * 2.6, c="#222222", marker="|", lw=1.6 * z, zorder=5, label="Base rate")
-            x.set_xlabel(t, fontsize=fs); x.tick_params(axis="x", labelsize=fs * .9, width=.8 * z, length=4 * z); x.tick_params(axis="y", labelsize=ft, length=0); x.set_ylim(-1, len(q)); x.set_xlim(-.02 * np.nanmax(np.r_[u, v]), None); [x.axhspan(k - .5, k + .5, color="#F6F6F6", lw=0, zorder=0) for k in y[::2]]; x.set_axisbelow(True)
+            u, v, d = q[f"{a_} | {m}"], q[f"{b_} | {m}"], q[f"dn | {m}"]
+            x.scatter(u, y + .26, s=ms, facecolors="white", edgecolors="#7A7A7A", lw=1.5 * z, zorder=3, label="Current ABC"); x.scatter(v, y, s=ms, c="#D98C1F", lw=0, zorder=4, label="Own-binding ABC"); x.scatter(d, y - .26, s=ms, c="#7FB2DE", lw=0, zorder=4, label="Denoised ATAC ABC")
+            x.set_xlabel(t, fontsize=fs); x.tick_params(axis="x", labelsize=fs * .9, width=.8 * z, length=4 * z); x.tick_params(axis="y", labelsize=ft, length=0); x.set_ylim(-1, len(q)); x.set_xlim(-.02 * np.nanmax(np.r_[u, v, d]), None); [x.axhspan(k - .5, k + .5, color="#F6F6F6", lw=0, zorder=0) for k in y[::2]]; x.set_axisbelow(True)
         ax[0].set_yticks(y, q.TF); ax[0].legend(frameon=False, fontsize=fs * .9, loc="lower right"); f.tight_layout(); [f.savefig(f"{O}/../plots/tf_abc_per_tf_precision_recall_{mode}.{e}", dpi=200 if mode == "slide" else 600) for e in ("png", "pdf", "svg")]; plt.close(f)
 print("done")
