@@ -7,7 +7,7 @@ Asked by Yuyang, 2026-12-14 (one gene of interest, several TFs, one arc row per 
 - Peaks: lab MACS2 narrowPeak, q <= 0.05; summit = start + column 10; peak signal = column 7.
 - Stage 1 links: summit in an ABC-linked element of the gene (m2c, ABC >= 0.02, self-promoter included) or within 10 kb of its TSS. m38 / m57 code. Check: 183,470 links for the 63 knockdown TFs over the 11,228-gene universe. The same rule is applied to all 79 TFs.
 - Coordinated binding: first-step Cicero pairs of one TF (cobinding/work/ourrun_k50/<TF>; RBBP4: RBBP4_sweep_k50_i10000_s555), q <= 0.05, the two peaks > 25 kb apart (midpoints). TFs without a pair file have no arcs.
-- TF pairs: complex_screen/candidates_frozen_v2 (1,198 candidates, best_pct >= .75) and the known pairs in candidates_all3081 (known = True). Co-occupied element = both TFs have a summit in the same ABC element.
+- TF pairs: complex_screen/candidates_frozen_v2 (candidates_frozen_v2.tsv: 1,198 candidates with best_pct >= .75 and the 38 known pairs the same file marks). Co-occupied element = both TFs have a summit in the same ABC element.
 - ATAC: HEK293T OmniATAC merged Tn5 ends. ChromHMM 18-state hg38 HEK293T (data/HEK293T_chromHMM18.bed.gz). Genes: GENCODE v46 basic, Ensembl canonical transcript, protein-coding.
 - Knockdown: X-Atlas/Orion HEK293T, z_top25 (m23), responder |z| >= 2, own gene removed. Split halves: m75 response_halves.npz (20 random splits, cells and control cells both split).
 
