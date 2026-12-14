@@ -22,6 +22,7 @@ O24 = O13 / "r24"; FIG = ROOT / "paper_figures/fig2/output"
 TF79 = sorted(p.stem for p in (INP / "five").glob("*.npz"))
 COL = ["#1b9e77", "#d95f02", "#7570b3", "#e7298a", "#66a61e", "#e6ab02", "#666666"]
 LOG = []
+PREFIX = "fig2_tornado_r24_"   # rounds that import this module set their own
 
 
 def say(*a):
@@ -171,7 +172,7 @@ def heat(name, title, blk, cols, order):
                     ax.annotate("", xy=(-0.01, a0), xytext=(-0.19, a1), xycoords="axes fraction", textcoords="axes fraction",
                                 arrowprops=dict(arrowstyle="-", lw=.3, color=COL[b]), annotation_clip=False)
     fig.suptitle(title, fontsize=8.5, y=0.975)
-    [fig.savefig(FIG / f"fig2_tornado_r24_{name}.{e}", dpi=200) for e in ("png", "pdf")]; plt.close(fig)
+    [fig.savefig(FIG / f"{PREFIX}{name}.{e}", dpi=200) for e in ("png", "pdf")]; plt.close(fig)
 
 
 def agg(name, title, blk, cols):
@@ -188,7 +189,7 @@ def agg(name, title, blk, cols):
     for j in range(len(cols)):
         lo, hi = min(a.get_ylim()[0] for a in ax[:, j]), max(a.get_ylim()[1] for a in ax[:, j]); [a.set_ylim(lo, hi) for a in ax[:, j]]
     fig.suptitle(title + "; red = own block", fontsize=8); fig.tight_layout()
-    [fig.savefig(FIG / f"fig2_tornado_r24_{name}_agg.{e}", dpi=200) for e in ("png", "pdf")]; plt.close(fig)
+    [fig.savefig(FIG / f"{PREFIX}{name}_agg.{e}", dpi=200) for e in ("png", "pdf")]; plt.close(fig)
 
 
 def chip_p(CM, pres):
@@ -201,7 +202,7 @@ def chip_p(CM, pres):
     o = stt(M); return float(np.mean([stt(M[:, list(q)]) >= o - 1e-12 for q in permutations(range(len(M)))]))
 
 
-def run(name, Rw, ttl, with_imp, summ):
+def run(name, Rw, ttl, with_imp, summ, sub=None):
     Rw.to_csv(O24 / f"r24_rows_{name}.tsv", sep="\t", index=False)
     c, s, blk = Rw.chrom.values, Rw.summit.values.astype(np.int64), Rw.block.values.astype(int)
     idx = [np.flatnonzero(blk == b) for b in range(6)]
@@ -239,8 +240,13 @@ def run(name, Rw, ttl, with_imp, summ):
                              chip_own_rank=int(1 + (CM[b, :6][~np.isnan(CM[b, :6])] > CM[b, b]).sum()) if len(idx[b]) else np.nan,
                              p=stt_["p"], p_noCTCF=stt_["p_noCTCF"], chip_diag_p=cp, chip_diag_p_noCTCF=cpn))
     fr = st_raw["first"]; cap = ", ".join(f"{t} {fr[t]:.2f}" for t in fr) if fr else "n/a"
-    heat(name, f"{ttl}\nbulk ChIP/input (left), our TF / 78-TF pool{', our imputed Mdrop5' if with_imp else ''}; own-first {cap}; p {st_raw['p']:.3f}, no CTCF {st_raw['p_noCTCF']:.3f}", blk, cols, order)
+    line2 = sub(CI, blk) if sub else (f"bulk ChIP/input (left), our TF / 78-TF pool{', our imputed Mdrop5' if with_imp else ''}; own-first {cap}; p {st_raw['p']:.3f}, no CTCF {st_raw['p_noCTCF']:.3f}")
+    heat(name, f"{ttl}\n{line2}", blk, cols, order)
     agg(name, ttl, blk, cols)
+    ret = dict(CI=CI, blk=blk, raw=(Num[:, :, CTR].sum(2), Num[:, :, FL].sum(2), Pool[:, :, CTR].sum(2), Pool[:, :, FL].sum(2), .5))
+    if with_imp:
+        ret["imputed"] = tuple(np.nan_to_num(x) for x in (OwnI[:, :, K], np.nanmean(OwnI[:, :, fl], 2), PoolI[:, :, K], np.nanmean(PoolI[:, :, fl], 2))) + (1e-3,)
+    return ret
 
 
 TTL = {"chip": "Round 24 forward: ChIP-differential shared regions (ChIP union x our raw union; DESeq2 padj<0.05, LFC>1)",
