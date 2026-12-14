@@ -28,7 +28,7 @@ for i, t in enumerate(TFS):
     D = D.sort_values(["g", "sig", "cl"], ascending=[True, False, True]); top = D.drop_duplicates("g"); CLS[i, top.g.values] = top.cl.values; CLS1K[i, top.g.values] = D.sort_values(["g", "sig", "cl1"], ascending=[True, False, True]).drop_duplicates("g").cl1.values
     cnt = D.groupby(["g", "cl"]).size().unstack(fill_value=0).reindex(columns=range(4), fill_value=0); NPC[i, cnt.index.values] = cnt.values; sh = D.groupby(["g", "cl"]).share.sum().unstack(fill_value=0).reindex(columns=range(4), fill_value=0); ASH[i, sh.index.values] = sh.values / sh.values.sum(1, keepdims=True)
     q = D.groupby("g").agg(n=("k", "size"), na=("atac", "sum"), sm=("asg", "max"), amax=("at", "max"), asum=("at", "sum"), ne=("nel", "sum"), amean=("at", "mean"), kmax=("k27", "max"), ksum=("k27", "sum")); x = q.index.values
-    FAT[i, x] = np.c_[q.amax, q.asum, q.na, q.na / q.n, q.sm, q.ne, q.amean]; FK[i, x] = np.c_[q.kmax, q.ksum]; print(t, len(E5), int(LINK[i].sum()), np.bincount(CLS[i][LINK[i]], minlength=4), flush=True)
+    FAT[i, x] = np.c_[q.amax, q.asum, q.na, q.na / q.n, q.sm, q["ne"], q.amean]; FK[i, x] = np.c_[q.kmax, q.ksum]; print(t, len(E5), int(LINK[i].sum()), np.bincount(CLS[i][LINK[i]], minlength=4), flush=True)
 '''
     run(a[:i] + mine.lstrip() + a[j:], "m72_build.py")
 elif what == "fit": sys.argv = ["x", sys.argv[2]]; run(load("m72_chromhmm_direction/m72_fit.py", [('B = f"{R}/m72_chromhmm_direction"', f'B = "{C}"', 1), ('f"{M64}/out/features.npz"', "FEAT", 1)]), "m72_fit.py")
