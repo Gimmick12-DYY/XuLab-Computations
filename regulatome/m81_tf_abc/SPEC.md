@@ -71,4 +71,9 @@ Hi-C: mean balanced 5 kb contact between the ends, edges against the matched pai
 Given: pooled %, matched %, ratio with a 95 % interval from resampling TFs (2,000), pooled without ETS2 and RBBP4, and per TF (at least 20 edges of that kind) min, median, max and the number of TFs above their matched pairs. Reading: ABC supports the edges if the ratio is above 1 against reference 2, with its interval above 1.
 Output: sheets hub_edge_support, hub_edge_support_per_TF, hub_edge_chr19 in tf_abc_hub_overlap.xlsx.
 
+## Amendment 9 (2026-12-14, before any test number of the denoised links): hub edges and CV on the denoised links
+Link sets, fixed before the precision tests are read: (a) E-dn, DN-sub, A-dn with the Stage 1 rule (share >= 0.02 and a q <= 0.05 peak in the element, plus peaks within 10 kb of the TSS), like for like with the current links; (b) E-dn, DN-sub, A-ownxdn (share >= 0.02 and >= 5 own reads), like for like with own binding. Current links beside them.
+Hub edges: amendment 8 unchanged, references 2 and 3 (read bins). Sheets with the ending _dn. CV: m83 unchanged, sets (a), (b) and A-dnK27 with the Stage 1 rule.
+The table with the three settings (current ABC, own binding, denoised ATAC) uses (a) for denoised ATAC and own reads on own peaks for own binding; the best of the 12 denoised versions is named beside it, with the number of versions tried.
+
 Outputs: out/tf_abc_comparison.xlsx, link tables per TF (not in git); Mac perturbseq_matrix/binary_overlap/stage1_tf_abc/ and Figure5/stage1_tf_abc/.
