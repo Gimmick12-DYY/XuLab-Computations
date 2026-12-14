@@ -1,7 +1,7 @@
 #!/bin/bash
 # submits the redo (SPEC.md, amendment 3) after m84_top.py has been run and looked at
 cd /work/users/d/y/dyy12/XuLab/regulatome/m84_redo
-q() { n=$1; c=$2; m=$3; t=$4; d=$5; x=$6; shift 6; id=$(sbatch --parsable -J m84$n -c $c --mem=$m -t $t ${d:+--dependency=afterok:$d} $x run_step.sbatch "$@"); echo "$n $id" >&2; echo $id; }
+q() { local n c m t d x id; n=$1; c=$2; m=$3; t=$4; d=$5; x=$6; shift 6; id=$(sbatch --parsable -J m84$n -c $c --mem=$m -t $t ${d:+--dependency=afterok:$d} $x run_step.sbatch "$@"); echo "$n $id" >&2; echo $id; }
 q stage1 12 48G 3:00:00 "" "" cob m84_stage1.py >/dev/null
 q beforeafter 2 24G 2:00:00 "" "" cob m84_before_after.py >/dev/null
 M84_LINKS=current_top1000 q beforeafterC 2 24G 2:00:00 "" "" cob m84_before_after.py >/dev/null
