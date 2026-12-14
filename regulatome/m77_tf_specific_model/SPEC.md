@@ -82,3 +82,6 @@ Test statistic: mean over TFs of the per-TF average precision difference, 95 % i
 - All four are reported whichever way they come out.
 
 Outputs: out/panel_gain.xlsx; Mac perturbseq_matrix/stage2_ml/panel_gain.xlsx and Figure5/stage2_panel_gain/ (PR curves, gain curve, per-TF gain, the two matrices; slide and paper; Arial; S1 #9A9A9A, C1 #7FA6DB, S2 #D98C1F, S3 #C8553D).
+
+## Amendment 2 (2026-12-14, before any number of this run): the all-cell benchmark
+Decision in the project chat (2026-12-14 20:07Z): the benchmark is the all-cell z (m82). All rungs, labels and the gain curve are fitted and read again with that z; this is the main version, the top 25 % run is a side result. Unchanged: code, inputs, the 63 TFs with their folds and development / test split, settings, seeds, readouts and the declared readings. The 14 TFs that only the all-cell benchmark adds are not in this run, because their Stage 2 inputs and folds do not exist yet. Output: out/all_cells/. m77 part A (split halves of the top 25 %) is not repeated here; the all-cell split halves are in m78.
