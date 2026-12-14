@@ -19,7 +19,7 @@ def sites(top=None):
 
 
 def load(t):
-    d = pd.read_csv(FR.format(t=t), sep="\t", header=None, usecols=[0, 1, 2, 3, 5], names=["c", "s", "e", "bc", "st"])
+    d = pd.read_csv(FR.format(t=t), sep="\t", header=None, usecols=[0, 1, 2, 3, 5], names=["c", "s", "e", "bc", "st"]).query("c != 'chrM'")   # five/*.npz has no chrM
     d["p"] = np.where(d.st.values == "+", d.s.values, d.e.values - 1); d["cell"] = pd.factorize(d.bc)[0]
     return {c: (x.p.values, x.cell.values) for c, x in d.sort_values("p").groupby("c")}, np.bincount(d.cell.values)
 
