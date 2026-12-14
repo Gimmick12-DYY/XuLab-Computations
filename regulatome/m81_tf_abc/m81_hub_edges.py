@@ -46,7 +46,7 @@ def one(t):
     ra, rg = join(rc, rs, re_, cc[:n], tp[:n] - 250, tp[:n] + 250); PR = inc(ra, rg, (N, n)); isP = np.asarray(PR.sum(1)).ravel() > 0; x, _ = join(rc, rs, re_, GA.chr.values.astype(str), GA.tss.values.astype(np.int64) - 250, GA.tss.values.astype(np.int64) + 250); isQ = np.zeros(N, bool); isQ[x] = True; ty = np.where(isP, 0, np.where(isQ, 1, 2))
     F = pd.read_csv(f"{FR}/TF.{t}.bed.gz", sep="\t", header=None, usecols=[0, 1, 2, 5], names=["c", "s", "e", "st"], dtype={"c": "category", "st": "category"}); pos = np.where(F.st.values == "+", F.s.values, F.e.values - 1); fc = F.c.astype(str).values; rd = np.zeros(N, np.int64)
     for ch in CHS: m = rc == ch; z = np.sort(pos[fc == ch]); rd[m] = np.searchsorted(z, re_[m], "left") - np.searchsorted(z, rs[m], "left")
-    del F, fc, pos; rb = np.searchsorted(np.quantile(rd, [1 / 3, 2 / 3]), rd, "right"); hub = np.zeros(N, bool); own = np.array([t in x for x in HTF]); hub = ov((rc, rs, re_), tuple(x[own] for x in HR))
+    del F, fc, pos; rb = np.searchsorted(np.quantile(rd, [1 / 3, 2 / 3]), rd, "right"); hub = np.zeros(N, bool); own = np.array([t in x for x in HTF]) & (H.n_tfs.values >= 2); hub = ov((rc, rs, re_), tuple(x[own] for x in HR))
     node = np.where((rc == "chr19") & (rs < SE[1]) & (re_ > SE[0]), "SE", np.where((rc == "chr19") & (mid > W0) & (mid <= W1), (mid // 10000).astype(str), "")); se = np.array([SEK.get((t,) + tuple(sorted((node[i], node[j]))), -1) if node[i] and node[j] else -1 for i, j in P])
     keep = (d > 25000) | (se >= 0); P, d, se = P[keep], d[keep], se[keep]; nE = len(P)
     def match(strict):
