@@ -7,3 +7,5 @@ peak, fold over mask bins of equal 79-TF imputed signal (50 quantiles). Our raw 
 A (r25b_r11_raw_vs_imputed.py): round 11 ChIP DESeq2 rows (tornado_chipdeseq2.npz, top 1,000 by LFC), our raw vs imputed, score as r24e
 (centre +-100 bp); per TF own block minus mean of other 5, p = 1,000 shuffles of the site labels.
 Round 24g (r24g_lowhits.py, r24g_sim.R): counts behind the 103 CTCF raw DESeq2 hits, looser cutoffs, pooled binomial, Poisson simulation.
+B2 (2026-12-14, after seeing B): B's top bins hold only 2-6 imputed cells with hundreds of tied scores (r25c_tie_check.py), broken in
+genome order. B2 = `r25_imputed_genome.py signal`: bin must also be in the top 5% of that TF's own imputed signal, ties random. One version only.

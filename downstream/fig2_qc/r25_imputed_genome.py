@@ -1,5 +1,7 @@
 #!/usr/bin/env python
 """Round 25 (round13/SPEC25.md B): opposite direction, sites from OUR IMPUTED data only, genome-wide 1 kb bins; does bulk ChIP fit?"""
+import sys
+
 import numpy as np
 import pandas as pd
 import scipy.sparse as sp
@@ -34,6 +36,8 @@ q = np.searchsorted(np.quantile(pool, np.linspace(0, 1, 51)[1:-1]), pool)
 base = np.stack([np.bincount(q, PK[i], 50) / np.bincount(q, minlength=50) for i in range(6)])   # ChIP-peak rate per pooled-signal bin
 z = lambda X: (X - X.mean(1, keepdims=True)) / X.std(1, keepdims=True)
 SUB, summ, ov = {}, [], []
+SIG = "signal" in sys.argv[1:]; TAG = "_signal" if SIG else ""   # signal: bin must be in the top 5% of its TF's own imputed signal, ties random
+strong = np.stack([V[i] >= np.quantile(V[i], .95) for i in range(6)]) if SIG else np.ones(V.shape, bool); tie = np.random.default_rng(2525).random(len(bins))
 
 
 def fit(name):
@@ -51,10 +55,10 @@ def fit(name):
     return sub
 
 
-for n, name in ((500, "imputeddiff_genome"), (1000, "imputeddiff_genome_top1000")):
+for n, name in ((500, f"imputeddiff_genome{TAG}"), (1000, f"imputeddiff_genome{TAG}_top1000")):
     rows = []; ob, en = np.zeros((6, 6)), np.zeros((6, 6))
     for b, t in enumerate(TFS):
-        k = np.flatnonzero((own == b) & (best > 0)); k = k[np.argsort(-best[k], kind="stable")][:n]
+        k = np.flatnonzero((own == b) & (best > 0) & strong[b]); k = k[np.lexsort((tie[k], -best[k]))][:n]
         ob[:, b] = PK[:, k].mean(1); en[:, b] = ob[:, b] / np.maximum(base[:, q[k]].mean(1), 1e-9)
         rows.append(pd.DataFrame({"block": b, "chrom": chrom[bins[k]], "summit": pos[bins[k]] + 500, "region": bins[k], "padj": np.nan, "lfc": best[k]}))
         ov.append(dict(rows=name, TF=t, n=len(k), min_log2=best[k].min(), median_log2=np.median(best[k]), median_frac_cells=np.median(V[b, k]),
@@ -64,7 +68,7 @@ for n, name in ((500, "imputeddiff_genome"), (1000, "imputeddiff_genome_top1000"
           + "\nsame, fold over mask bins of equal 79-TF imputed signal\n" + pd.DataFrame(en, TFS, bl).round(2).to_string()
           + f"\nown rank by fold {dict(zip(TFS, [int(1 + (en[i] > en[i, i]).sum()) for i in range(6)]))}; diagonal p on log2 fold {E.chip_p(np.log2(en + .05), list(range(6))):.4f}, no CTCF {E.chip_p(np.log2(en + .05), list(range(1, 6))):.4f}")
     rows.append(E.CTRL)
-    E.run(name, pd.concat(rows, ignore_index=True), f"Round 25: top {n} genome-wide 1 kb bins per TF from our IMPUTED data only (TF vs mean of other 5)", True, summ, fit(name))
-E.say(pd.DataFrame(ov).round(3).to_string(index=False)); pd.DataFrame(ov).to_csv(E.O24 / "r25_sites.tsv", sep="\t", index=False)
-X = pd.DataFrame(summ); X["chip_own_first"] = [SUB[r][t] for r, t in zip(X.rows, X.TF)]; X.to_csv(E.O24 / "r25_summary.tsv", sep="\t", index=False, float_format="%.4f")
-(E.O24 / "r25_log.txt").write_text("\n".join(E.LOG)); E.say("done")
+    E.run(name, pd.concat(rows, ignore_index=True), f"Round 25: top {n} genome-wide 1 kb bins per TF from our IMPUTED data only (TF vs mean of other 5{', bins in the top 5% of that TF signal' if SIG else ''})", True, summ, fit(name))
+E.say(pd.DataFrame(ov).round(3).to_string(index=False)); pd.DataFrame(ov).to_csv(E.O24 / f"r25_sites{TAG}.tsv", sep="\t", index=False)
+X = pd.DataFrame(summ); X["chip_own_first"] = [SUB[r][t] for r, t in zip(X.rows, X.TF)]; X.to_csv(E.O24 / f"r25_summary{TAG}.tsv", sep="\t", index=False, float_format="%.4f")
+(E.O24 / f"r25_log{TAG}.txt").write_text("\n".join(E.LOG)); E.say("done")

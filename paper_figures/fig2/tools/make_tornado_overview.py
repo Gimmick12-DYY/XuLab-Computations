@@ -31,6 +31,12 @@ P = [
   "Own-first: CTCF 94%, MAZ 48%, ZNF282 47%, ZBTB7A 20%, ZIC2 12%. Diagonal p 0.033; without CTCF 0.17. Bulk ChIP peaks cleanly on own motif; ours only for CTCF."),
  ("fig2_r21_motif_tornado_agg", "14. Same R21 motif sites, aggregated",
   "Same rates as page 13. MAZ/ZBTB7A/ZIC2/ZNF282 dip at the centre of GC-rich motif blocks (the pool piles up there more than each TF)."),
+ ("fig2_tornado_r24_chipdiff", "15. Round 24 forward: ChIP-differential regions (DESeq2, padj < 0.05, FC > 2) among regions that are both a ChIP peak and one of our raw peaks",
+  "Own-first: CTCF 98%, ZBTB7A 98% (73 sites), ZNF777 31%, ZIC2 28%, MAZ 0%, ZNF282 0%. Diagonal p 0.036; without CTCF 0.033. Imputed p 0.86."),
+ ("fig2_tornado_r24_imputeddiff", "16. Round 24 opposite: top 500 imputed-differential regions per TF within the same shared regions",
+  "Bulk ChIP does not fit: diagonal p 0.71; without CTCF 0.61. The rates in the plot title are our own data, which is high here because it picked the sites."),
+ ("fig2_tornado_r11_raw_vs_imputed", "17. Round 11 ChIP-differential sites (not filtered by our peaks), our raw and imputed side by side",
+  "Own-first: raw CTCF 99%, ZNF777 67%, ZNF282 55%, ZIC2 48%, ZBTB7A 14%, MAZ 0%; diagonal p 0.003, without CTCF 0.017. Imputed p 0.75; without CTCF 0.71."),
 ]
 try:
     F1 = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial Bold.ttf", 34); F2 = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial.ttf", 28)
