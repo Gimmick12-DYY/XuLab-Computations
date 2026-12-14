@@ -25,6 +25,18 @@ cluster is the usual cause of "unchanged output."
 
 ## Log (newest first)
 
+### 2026-12-14 — m81 ATAC split: own binding inside ATAC peaks vs low-accessibility regions
+- **Question:** does our binding in low-accessibility regions add to the TF-specific ABC links? Own reads on own peaks; low-accessibility = no overlap with a union ATAC peak. Reference: the same elements moved to random low-accessibility places at the same TSS distance (10 draws; 8.6 % could not be placed).
+- **Counts (79 TFs):** 92.9 % of reads lie outside ATAC peaks; 590,097 links start in low-accessibility elements, 440,123 inside ATAC; 148,721 of 386,144 linked TF-gene pairs (38.5 %) are found only through low-accessibility elements.
+- **Result, all cells, 77 TFs, |z| >= 2, same list size:** precision 7.03 % inside, 7.09 % low-accessibility, 7.09 % both, base 6.38; moved elements 6.95 % (6.92 to 6.99). Observed / TF-swapped 0.999, 1.005 (p 0.12), 1.003. Own minus other TFs, rho with |z|: 0.0006 (p 0.75), inside the range of the moved elements. By the rule set before the numbers low-accessibility binding adds no TF-specific signal.
+- **Files:** regulatome/m81_tf_abc/out/tf_abc_comparison.xlsx (atac_split_counts, atac_split_tests, atac_split_per_tf), plots/tf_abc_atac_split_*. Jobs 13223167, 13223168.
+
+### 2026-12-14 — m77 Gain from profiling many TFs together
+- **Question:** Yuyang: the big picture is the gain from profiling multiple TFs at the same time. Is a knockdown response ranked better from the binding of all 79 TFs than from the TF's own binding? 63 TFs, held-out TFs and genes, no RNA-seq, current ABC links.
+- **Result, all cells (main; average precision per TF, 20 test TFs):** own TF 6.41 %, all 79 TFs 6.55 %, gain 0.14 (0.02 to 0.25), development 0.20 (0.08 to 0.32). Over own TF + ATAC: test 0.19 (0.10 to 0.28), development 0.05 (-0.03 to 0.14). Over panel totals without TF names: -0.03 (-0.12 to 0.07). Own knockdown vs others: p 0.44 on test. So the panel helps a little, and which TFs are in it does not matter.
+- **Top 25 % cells (side):** gain 0.72 (0.49 to 0.96) on test, but the prediction fits other knockdowns as well as the own one (rho 0.102 vs 0.101); these cells carry the shared signal found in m78.
+- **Files:** regulatome/m77_tf_specific_model/out/all_cells/panel_gain.xlsx, out/panel_gain.xlsx, plots_all_cells/. Jobs 13218792, 13218794, 13215035, 13215065, 13223474.
+
 ### 2026-12-14 — m81 ABC support for the Figure 3 hub edges
 - **Question:** Yuyang: does our ABC modeling support our hub edges? Support = the distal end is linked to the gene at the promoter end, or both ends are linked to a common gene, by the same TF's links.
 - **Result, own reads on own peaks:** hub edges 10.3 % (promoter-distal) and 11.2 % (common gene); pairs of the same TF at the same distance and type 7.7 % and 4.3 %; with reads matched as well 11.0 % and 10.5 %, ratio 0.85 (0.77 to 0.98) and 1.05 (0.98 to 1.13). So no support beyond read depth. Super-enhancer example hub: common gene 45.1 % vs 34.1 % read-matched, ratio 1.32 (1.13 to 1.53); current links 1.5 %. The read matching was added after the first numbers.
