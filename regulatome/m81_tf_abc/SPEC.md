@@ -27,4 +27,7 @@ Label E-peak and E-bin elements as inside ATAC (>= 1 bp of data/HEK293T_ATAC_uni
 ## Amendment 1 (2026-12-14, before any number of this run)
 m78 found that the split-half correlation between DIFFERENT knockdowns is 0.19 with the top 25 % cells by sgRNA and 0.00 with all cells or a random 25 %. A score can therefore match the top-25 % z through a signature shared by all knockdowns. Tests 1-5 are repeated with the all-cell z of m78 (same 63 TFs) as a side table. The main tables, the best-version rule and the "better than the current ABC" rule stay on the top 25 % benchmark.
 
+## Amendment 2 (2026-12-14, before any number of this run): all-cell benchmark is the main table
+Decision in the project chat (2026-12-14 20:07Z): the benchmark is the all-cell z (m82; 77 TFs, split_v2). The all-cell tests are now the main comparison, and the best-version rule and the "better than the current ABC" rule are applied there, on all 77 TFs, with the same definitions; test = held-out TFs of split_v2. The 63 earlier TFs are shown as a subset. The top 25 % tests become the side table. Groups: broad 10, and the TFs without Stage 1 links.
+
 Outputs: out/tf_abc_comparison.xlsx, link tables per TF (not in git); Mac perturbseq_matrix/binary_overlap/stage1_tf_abc/ and Figure5/stage1_tf_abc/.
