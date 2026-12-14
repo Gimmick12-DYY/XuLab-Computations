@@ -12,7 +12,7 @@ for mode, (w, h, fs) in {"slide": (13, 5.6, 16), "paper": (7, 2.9, 7)}.items():
     a = ax[2]
     for q, r, c in zip(y, RW, co): t = T2.loc[r[2]]; a.plot([t.lo, t.hi], [q, q], color="#C9C9C9", lw=7 * z, solid_capstyle="butt", zorder=1); a.plot([t.median_rho_others] * 2, [q - .2, q + .2], color="#6E6E6E", lw=1.8 * z, zorder=2); a.scatter(t.median_rho_own, q, s=110 * z ** 2, c=c, zorder=3)
     a.set_xlim(-.02, .02); a.set_xticks([-.02, 0, .02]); a.set_xlabel("Score against response,\nmedian rho", fontsize=fs)
-    H = [plt.Line2D([], [], marker="o", ls="", color=OR, ms=9 * z, label="Own TF"), plt.Line2D([], [], color="#C9C9C9", lw=7 * z, label="Other TFs, 95 %")]; a.legend(handles=H, frameon=False, fontsize=fs * .85, loc="lower center", bbox_to_anchor=(.5, 1), ncol=2, columnspacing=1, handletextpad=.5)
+    H = [plt.Line2D([], [], marker="o", ls="", color=OR, ms=9 * z, label="Own TF"), plt.Line2D([], [], color="#C9C9C9", lw=7 * z, label="Other TFs")]; a.legend(handles=H, frameon=False, fontsize=fs * .85, loc="lower center", bbox_to_anchor=(.42, 1), ncol=2, columnspacing=.8, handletextpad=.4, handlelength=1.2)
     for a in ax: a.tick_params(labelsize=fs * .9, width=.8 * z, length=4 * z); [s.set_linewidth(.8 * z) for s in a.spines.values()]
     f.tight_layout(w_pad=2 * z); [f.savefig(f"{B}/plots/tf_abc_summary_{mode}.{e}", dpi=200 if mode == "slide" else 600) for e in ("png", "pdf", "svg")]; plt.close(f)
 print("done")
