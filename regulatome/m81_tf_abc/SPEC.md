@@ -54,4 +54,11 @@ Lists: each part's top N genes by score (N as before; only genes with a score ab
 Random low-accessibility reference, 10 draws: every low-accessibility element that is not a promoter is moved to a random place that keeps its width, its reads and its signed distance to the nearest TSS (a random TSS on any chromosome), outside ATAC peaks and outside the TF's own peaks (up to 50 tries, then left out). Low-accessibility promoters stay. So depth and distance are matched and only the place is random.
 Reading: low-accessibility binding adds something only if its own-minus-other-TFs value is above 0 and it is above the random reference, in development and held-out TFs. Groups: all 77, with links, broad, without links, development, held out.
 
+## Amendment 7 (2026-12-14, before any of its numbers): the Figure 3 super-enhancer example hub
+User: "No I mean the superenhancer example hub". Panel se_browser, chr19:430,001-1,950,000. Regions and edges: paper_figures/figure3/source_data/se_hub_edges.tsv (as drawn); super-enhancer SEdb SE_02_195100173, chr19:1,248,039-1,254,347. TFs shown: SOX4, NFYA, MBD3, E4F1, ZNF507, MLX, NME2, DR1, GLYR1, MTF2 (RBBP4 is not a track of this panel; its line is given apart).
+Hub region = one node of the edge table; its intervals are all exact intervals of that node in the table (the super-enhancer node also has the whole super-enhancer). An element is on a hub region if it touches one of them.
+Link sets as in amendment 5 (share >= 0.02 and >= 5 own reads; current Stage 1 links). Genes = the tested genes with the TSS in the window.
+1 regions with a link (any panel TF; any TF that has an edge there), also without links to the region's own promoter; edges with a link at one end / both ends, by a TF of that edge, and both ends to the same gene by the same TF. 2 elements with a link inside the window (TF-element pairs, panel TFs) on a hub region, beside the same share for all q <= 0.05 peaks in the window. 3 genes linked. 4 per TF. 5 super-enhancer. 6 all-cell |z| >= 2 and 3 of hub-linked genes against the same TF's other linked genes (description only).
+Output: sheets se_hub_chr19 and se_hub_chr19_lists in tf_abc_hub_overlap.xlsx; draft plots/se_hub_chr19_links.
+
 Outputs: out/tf_abc_comparison.xlsx, link tables per TF (not in git); Mac perturbseq_matrix/binary_overlap/stage1_tf_abc/ and Figure5/stage1_tf_abc/.
