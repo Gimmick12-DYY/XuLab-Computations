@@ -4,21 +4,23 @@ import numpy as np, pandas as pd
 from scipy.stats import rankdata
 from multiprocessing import Pool
 R = "/work/users/d/y/dyy12/XuLab/regulatome"; O = f"{R}/m81_tf_abc/out"; NP = 10000
-D = np.load(f"{O}/tf_abc.npz", allow_pickle=True); P = list(D["tfs"].astype(str)); F = np.load(f"{R}/m64_stage2_ml/out/features.npz", allow_pickle=True); TFS = F["tfs"].astype(str); ix = np.array([P.index(t) for t in TFS]); SET = F["tf_set"].astype(str); OK = F["OK"]; Z = np.nan_to_num(F["Z"]); NT, NG = OK.shape; assert (D["genes"].astype(str) == F["genes"].astype(str)).all()
+MODE = sys.argv[1] if len(sys.argv) > 1 else ""; DN = MODE.startswith("dn"); D = np.load(f"{O}/tf_abc{'_dn' if DN else ''}.npz", allow_pickle=True); P = list(D["tfs"].astype(str)); F = np.load(f"{R}/m64_stage2_ml/out/features.npz", allow_pickle=True); TFS = F["tfs"].astype(str); ix = np.array([P.index(t) for t in TFS]); SET = F["tf_set"].astype(str); OK = F["OK"]; Z = np.nan_to_num(F["Z"]); NT, NG = OK.shape; assert (D["genes"].astype(str) == F["genes"].astype(str)).all()
 SFX = "_top25_side"; AB = F["FA"][:, :, list(F["abc_names"].astype(str)).index("abc_sum")].astype(float); in63 = np.ones(NT, bool); K10, K50 = [np.load(f"{R}/m75_simple_binding_correlation/out/binding_counts.npz", allow_pickle=True)["X"][:, k].astype(float) for k in (1, 2)]; L1 = (F["FA"][:, :, 0] > 0) & OK
-if len(sys.argv) > 1:  # amendment 2: the all-cell benchmark (m82), main table
+if MODE in ("allcells", "dn"):  # amendment 2: the all-cell benchmark (m82), main table
     M8 = np.load(f"{R}/m82_all_cell_benchmark/out/benchmark_all_cells.npz", allow_pickle=True); TFS = M8["tfs"].astype(str); ix = np.array([P.index(t) for t in TFS]); SET = M8["tf_set"].astype(str); OK = M8["OK"]; Z = np.nan_to_num(M8["Z"]).astype(float); NT, NG = OK.shape; AB = M8["abc_sum"].astype(float); in63 = M8["in_63"]; K10, K50 = M8["reads_10kb"].astype(float), M8["reads_50kb"].astype(float); L1 = M8["links"]; SFX = ""
 n1 = L1.sum(1); NN = np.where(n1 > 0, n1, int(np.median(n1[n1 > 0]))); BROAD = np.isin(TFS, ["RBBP4", "XPA", "RBBP7", "NFYA", "E2F3", "ZNF507", "DDIT3", "SOX4", "NME2", "ZNF703"])
 ALL = f"all {NT}"; GR = {"with Stage 1 links": n1 > 0, ALL: np.ones(NT, bool), "the 63": in63, "dev": (SET == "development"), "test": (SET == "heldout"), "dev, with links": (SET == "development") & (n1 > 0), "test, with links": (SET == "heldout") & (n1 > 0), "broad": BROAD, "without links": n1 == 0}
 VERS = [f"{e} {a}" for e in ("E-atac", "E-peak", "E-bin") for a in ("A-own", "A-ownK27")]
+if DN: VERS = [f"{e} {t} {a}" for e in ("E-dn", "E-dnbin") for t in ("sub", "fe") for a in ("A-dn", "A-dnK27", "A-ownxdn")]; SFX = "_dn" + SFX  # amendment 4
 SC = {"ref: summed ABC of linked elements": AB * L1, "ref: reads within 10 kb": K10, "ref: reads within 50 kb": K50} | {v: D[f"{v}|S"][ix] for v in VERS}
 def top(S):  # N genes with the largest score; ties at random
     M = np.zeros((NT, NG), bool); rng = np.random.default_rng(20261214)
-    for i in range(NT): g = np.flatnonzero(OK[i]); M[i, g[np.lexsort((rng.random(len(g)), -S[i, g]))[:NN[i]]]] = True
+    for i in range(NT): g = np.flatnonzero(OK[i] & ((S[i] > 0) | (not DN))); M[i, g[np.lexsort((rng.random(len(g)), -S[i, g]))[:NN[i]]]] = True
     return M
 LI = {"Stage 1 links": L1} | {f"{v}, top N": top(SC[v]) for v in SC if v != "ref: summed ABC of linked elements"}
 for v in VERS:
-    for b, fl in enumerate((2, 5, 10)): LI[f"{v}, share 0.02, reads {fl}"] = D[f"{v}|LS"][ix][:, 1, b] & OK
+    for b, fl in enumerate((2, 5, 10)): LI[f"{v}, share 0.02, {'peak' if v.endswith(('A-dn', 'A-dnK27')) and b == 0 else f'reads {fl}'}"] = D[f"{v}|LS"][ix][:, 1, b] & OK
+    if v.endswith(("A-dn", "A-dnK27")): LI[f"{v}, share 0.02, peak, + 10 kb (Stage 1 rule)"] = (D[f"{v}|LS"][ix][:, 1, 0] | D["W10"][ix]) & OK
 T = {c: (np.abs(Z) >= c) & OK for c in (2, 3)}
 def swaps(name):
     Lm = LI[name]; rows = np.flatnonzero(Lm.any(1)); rng = np.random.default_rng(20261211); k = len(rows); S = [np.flatnonzero(Lm[j]) for j in rows]; out = []
@@ -45,7 +47,7 @@ def diag(M, I):
 if __name__ == "__main__":
     KY = [(v, y) for v in SC for y in ("signed z", "|z|")]
     with Pool(int(os.environ.get("SLURM_CPUS_PER_TASK", 4))) as p: MM = dict(zip(KY, p.map(matrix, KY, chunksize=1))); T1 = pd.DataFrame([r for x in p.imap(swaps, list(LI), chunksize=1) for r in x])
-    h = np.diag(np.load(f"{R}/m78_cell_selection_check/out/selections.npz")["half_full|top25" if SFX else "half_full|all"])[ix]; ceil = np.sqrt(np.clip(2 * h / (1 + h), 0, None)); rng = np.random.default_rng(20261214); T2, T3, pt = [], [], {}
+    h = np.diag(np.load(f"{R}/m78_cell_selection_check/out/selections.npz")["half_full|top25" if "top25" in SFX else "half_full|all"])[ix]; ceil = np.sqrt(np.clip(2 * h / (1 + h), 0, None)); rng = np.random.default_rng(20261214); T2, T3, pt = [], [], {}
     for (v, y), M in MM.items():
         ow = np.diag(M); ot = np.array([np.nanmean(np.delete(M[i], i)) for i in range(NT)]); pt[v, y] = (ow, ot)
         for gn in (ALL, "the 63", "with Stage 1 links", "dev", "test", "broad", "without links"):
@@ -66,7 +68,7 @@ if __name__ == "__main__":
     TH = pd.DataFrame(TH); np.savez_compressed(f"{O}/eval{SFX}.npz", tfs=TFS, best=best, **{f"{v}|{y}": M for (v, y), M in MM.items()})
     with pd.ExcelWriter(f"{O}/tf_abc_comparison{SFX}.xlsx") as w:
         for n, d in (("1_lists", T1), ("2_rank_correlation", T2), ("3_matrix_diagonal", T3), ("4_per_TF_best", T4), ("5_lists_vs_stage1", T5), ("5_link_distance", TD), ("share_thresholds", TH)): d.to_excel(w, sheet_name=n, index=False)
-        pd.DataFrame({"note": ["Definitions in SPEC.md. Benchmark: " + ("top 25 % knockdown cells, 63 TFs (side table)." if SFX else "all knockdown cells, 77 TFs (m82)."), f"Best version by the rule fixed before the numbers: {best}.", "Stage 1 links are the current ABC links plus the 10 kb rule.", "Ceiling: square root of the Spearman-Brown split-half correlation of z."]}).to_excel(w, sheet_name="notes", index=False)
+        pd.DataFrame({"note": ["Definitions in SPEC.md. Benchmark: " + ("top 25 % knockdown cells, 63 TFs (side table)." if "top25" in SFX else "all knockdown cells, 77 TFs (m82)."), f"Best version by the rule fixed before the numbers: {best}.", "Stage 1 links are the current ABC links plus the 10 kb rule.", "Ceiling: square root of the Spearman-Brown split-half correlation of z."]}).to_excel(w, sheet_name="notes", index=False)
     pd.set_option("display.width", 330); pd.set_option("display.max_rows", 900); pd.set_option("display.max_columns", 60); pd.set_option("display.max_colwidth", 60)
     q = T1[T1.TFs.isin(["with Stage 1 links", ALL, "the 63", "test, with links", "dev, with links"])]
     for n, d in (("1 |z|>=2", q[q.cutoff == 2]), ("1 |z|>=3", q[(q.cutoff == 3) & q.TFs.isin(["with Stage 1 links", ALL])]), ("1 groups", T1[(T1.cutoff == 2) & T1.TFs.isin(["broad", "without links"]) & T1.list.str.contains("top N|Stage")]), ("2", T2), ("3", T3), ("4", T4), ("5", T5), ("distance, %", TD), ("thresholds", TH)): print("\n##", n); print(d.round(4).to_string(index=False))
