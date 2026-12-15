@@ -33,3 +33,11 @@ The 10 TFs with the most own reads. Fragments thinned at random to 50 % and 25 %
 
 ## Outputs
 out/ (xlsx and npz), plots/ later if asked. Plain-text numbers go to the coordinator per step.
+
+## Amendment 1 (2026-12-15, after the step 1 numbers): why do the ChIP lists and our lists share so few genes?
+Seen in step 1: for the 6 TFs with ChIP reads the two top-1,000 lists share about as many genes as chance (1,000 x 1,000 / tested genes). Two explanations: the binding data disagree, or the ranking (summed share, which is relative within a gene) drops the agreement. Diagnostic only, no new link rule. m85_agree.py, 6 TFs with reads, every ChIP set against every one of the 6 own data sets (matched TF vs the 5 others):
+1. Peaks: share of our peaks that overlap a ChIP peak, and the same for promoters-excluded peaks.
+2. Reads in our merged elements of that TF: Spearman of own reads with ChIP reads, all elements and distal (non-promoter) elements.
+3. Genes: shared genes of the top 1,000 by summed share (the present rule), and of the top 1,000 by the un-normalised sum of activity x contact; with the number expected by chance.
+4. How many linked elements the top-1,000 genes have against all linked genes, under both rankings.
+5. Exploratory: precision of the own and ChIP lists under the un-normalised ranking (|z| >= 2), beside the present rule and same-size random. Described as exploratory, seen after step 1.
