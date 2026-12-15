@@ -174,3 +174,6 @@ Question: ChIP-seq peaks at promoters mark genes that respond (about 2x). Do our
 
 ### Hub browser, second version (2026-12-15)
 Links and bars were at the same gene start, but the element end of a link looked like a target without a bar. Now: links stand on the gene line, fold change bars directly below it; gene end = the gene start used for the bar, dot and guide for genes in the top 1,000, black outline on their bars, open bars for genes without a link; link of a gene's own promoter = short tick; links only to tested genes; names under each row; one line with all tested gene starts above the gene models.
+
+## Gene start against the main transcript (m84_gene_start.py, 2026-12-15)
+The ABC models use one start per gene (GENCODE 46 gene record). Compared, strand aware, with the MANE Select start in GENCODE 50 (Ensembl canonical where a gene has none): share of genes off by more than 0.5, 1, 5, 20 kb, direction, all ABC genes and tested genes. Then share of such genes in the own-binding top 1,000 lists (69 TFs) and recall / precision at |z| >= 2.5 for genes off by > 1 kb and genes within 500 bp. No links are rebuilt.
