@@ -7,6 +7,6 @@ no = lambda t: np.array([x != t for x in TF]); rows = []; J = [("10 FDR TFs", u1
 for k, v in SC.items():
     M = top(v, 200)
     for tn, X in (("|z| >= 2.5", T), ("FDR 10 %", FD)): rows += [dict(ranking=k, targets=tn, TFs=n, **test(u, M, X, 20261900 + j)) for j, (n, u) in enumerate(J) if tn[0] == "|" or "10" in n]
-D = pd.DataFrame(rows); print("@@LOO"); print(D[["ranking", "targets", "TFs", "share", "same_share", "over_same", "same_low", "same_high", "own_over_swapped_same_expression", "swap_same_p"]].round(3).to_csv(sep="|", index=False))
+D = pd.DataFrame(rows); D["share"] = 100 * D.hits / D.genes; D["same_share"] = 100 * D.same_expression / D.genes; print("@@LOO"); print(D[["ranking", "targets", "TFs", "share", "same_share", "over_same", "same_low", "same_high", "own_over_swapped_same_expression", "swap_same_p"]].round(3).to_csv(sep="|", index=False))
 with pd.ExcelWriter(f"{O3}/own_promoter_signal_checks.xlsx", engine="openpyxl", mode="a", if_sheet_exists="replace") as w: D.round(3).to_excel(w, sheet_name="B_one_TF_left_out", index=False)
 print("done")
