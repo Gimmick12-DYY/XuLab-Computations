@@ -18,14 +18,14 @@ for t in TOP:
 OUTR = pd.DataFrame(OUTR); GR_ = pd.concat(GR_); print("@@ROWS"); print(OUTR.to_csv(sep="|", index=False)); OUTR.to_csv(f"{OD}/rows.tsv", sep="\t", index=False); GR_.round(4).to_csv(f"{OD}/gene_fold_changes.tsv", sep="\t", index=False)
 HITG = set(GR_["gene"][GR_["hit"]]); LIM = max(.5, GR_["lfc"].abs().max() * 1.05); print("largest |log2 fold change|", round(LIM / 1.05, 3), "genes passing in any row", sorted(HITG))
 CT_ = dict(HOXC9="#8C5A2B", ETS2="#B0307A", FLYWCH1="#1F7A8C", ZNF746="#4A4E9E", RBBP4="#2F6B3A"); RED, GREY, BLUE, LB, UP, DN, UPp, DNp = "#C8553D", "#BDBDBD", "#24508F", "#9DB9DE", "#C8553D", "#3B6FB6", "#EBC2B8", "#BBCDE6"
-HE_, HL, HB, GAP = .50, .50, .42, .13
+HE_, HL, HB, GAP = .46, .46, .46, .12
 def rows_(fig, Lx, AW, H, S, y, se, TFC):
     import matplotlib.ticker as mt
     first = None
     for t in TOP:
         E_, LN, B_ = DT[t]; col = {**CT_, **TFC}[t]; col = "#444444" if t in ("MBD3", "MLX") else col
         ax = fig.add_axes([Lx, (y - HE_) / H, AW, HE_ / H], sharex=first); first = first or ax; se(ax)
-        for a, b, red in sorted(E_, key=lambda x: x[2]): q = np.linspace(a, b, 120) / 1e6; h = min(1, .12 + .88 * (b - a) / 1.1e6); ax.plot(q, h * np.sin(np.pi * (q - q[0]) / (q[-1] - q[0])), color=RED if red else GREY, lw=(1.9 if red else 1.1) * S, zorder=4 if red else 3)
+        for a, b, red in sorted(E_, key=lambda x: x[2]): q = np.linspace(a, b, 120) / 1e6; h = min(1, .15 + .85 * (b - a) / .86e6); ax.plot(q, h * np.sin(np.pi * (q - q[0]) / (q[-1] - q[0])), color=RED if red else GREY, lw=(1.9 if red else 1.1) * S, zorder=4 if red else 3)
         ax.set_ylim(0, 1.08); ax.set_axis_off(); fig.text(Lx - .006 * AW, (y - HE_) / H, t, ha="right", va="center", fontstyle="italic", fontweight="bold", color=col); y -= HE_
         ax = fig.add_axes([Lx, (y - HL) / H, AW, HL / H], sharex=first); se(ax); ax.axhline(0, color="#222222", lw=.5 * S, zorder=5)
         for a, b, k in sorted(LN, key=lambda x: x[2]):
@@ -35,7 +35,7 @@ def rows_(fig, Lx, AW, H, S, y, se, TFC):
         ax.set_ylim(-1.08, 0); ax.set_axis_off(); y -= HL + .03
         ax = fig.add_axes([Lx, (y - HB) / H, AW, HB / H], sharex=first); se(ax); ax.axhline(0, color="#222222", lw=.5 * S, zorder=5)
         for x, v, hit, *_ in sorted(B_, key=lambda r: r[2]): ax.bar(x / 1e6, v, .0052, color=(UP if v > 0 else DN) if hit else (UPp if v > 0 else DNp), lw=0, zorder=4 if hit else 3)
-        ax.set_ylim(-LIM, LIM); ax.spines["bottom"].set_visible(False); ax.tick_params(bottom=False, labelbottom=False); ax.yaxis.set_major_locator(mt.FixedLocator([-.5, 0, .5])); ax.yaxis.set_major_formatter(mt.FuncFormatter(lambda v, _: f"{2 ** v:.2f}".rstrip("0").rstrip("."))); ax.tick_params(axis="y", labelsize=7, length=2, pad=1.5); ax.spines["left"].set_bounds(-.5, .5); y -= HB + GAP
+        ax.set_ylim(-LIM, LIM); ax.spines["bottom"].set_visible(False); ax.tick_params(bottom=False, labelbottom=False); ax.yaxis.set_major_locator(mt.FixedLocator([-.5, 0, .5])); ax.yaxis.set_major_formatter(mt.FuncFormatter(lambda v, _: f"{2 ** v:.2f}".rstrip("0").rstrip("."))); ax.tick_params(axis="y", labelsize=7, length=2, pad=1.5); ax.spines["left"].set_bounds(-.5, .5); fig.text(Lx - .062 * AW, (y - HB / 2) / H, "Fold\nchange", ha="right", va="center", fontsize=7, linespacing=.95); y -= HB + GAP
     return first, y
 s = (F3 / "panels/se_browser.py").read_text()
 def r(a, b):
@@ -63,4 +63,4 @@ i, j = s.index("    for c_, l_, wd_ in [(GCOL"), s.index("    for a_ in fig.axes
             fig.add_artist(plt.Line2D([kx, kx + 0.022 * W0 / W], [y_ / H] * 2, transform=fig.transFigure, color=c_, lw=1.8 * S) if ln else plt.Rectangle((kx, (y_ - 0.045) / H), 0.014 * W0 / W, 0.09 / H, transform=fig.transFigure, color=c_, lw=0)); fig.text(kx + (0.028 if ln else 0.019) * W0 / W, y_ / H, l_, va="center", fontsize=F_SMALL); kx += wd_ * W0 / W
 ''' + s[j:]
 r('style.save(fig, out, "se_browser", bbox_inches="tight", pad_inches=0.01)', 'fig.savefig(f"{out}/se_hub_chr19_per_tf_edges_abc_knockdown.png", dpi=400, bbox_inches="tight", pad_inches=0.03)')
-g_ = dict(__name__="fig3_browser_copy", __file__=str(F3 / "panels/se_browser.py"), XROWS=rows_, XHIT=HITG, XKEY1=[(RED, "Coordinated binding edge with an ABC link", .27, 1), (GREY, "Edge without one", .135, 1), (BLUE, "ABC link, top 1,000 genes", .185, 1), (LB, "Other ABC link", .12, 1)], XKEY2=[(UP, "Up after knockdown, |z| ≥ 2.5", .20, 0), (DN, "Down, |z| ≥ 2.5", .125, 0), (UPp, "Up, |z| < 2.5", .115, 0), (DNp, "Down, |z| < 2.5", .12, 0)]); exec(compile(s, "se_browser_per_tf", "exec"), g_); g_["main"](F3 / "source_data", PLO); print("done")
+g_ = dict(__name__="fig3_browser_copy", __file__=str(F3 / "panels/se_browser.py"), XROWS=rows_, XHIT=HITG, XKEY1=[(RED, "Coordinated binding edge with an ABC link", .36, 1), (GREY, "Other edge", .165, 1), (BLUE, "ABC link, top 1,000 genes", .25, 1), (LB, "Other ABC link", .12, 1)], XKEY2=[(UP, "Up after knockdown, |z| ≥ 2.5", .25, 0), (DN, "Down, |z| ≥ 2.5", .155, 0), (UPp, "Up, |z| < 2.5", .14, 0), (DNp, "Down, |z| < 2.5", .12, 0)]); exec(compile(s, "se_browser_per_tf", "exec"), g_); g_["main"](F3 / "source_data", PLO); print("done")
