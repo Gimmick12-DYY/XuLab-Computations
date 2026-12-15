@@ -41,3 +41,7 @@ Seen in step 1: for the 6 TFs with ChIP reads the two top-1,000 lists share abou
 3. Genes: shared genes of the top 1,000 by summed share (the present rule), and of the top 1,000 by the un-normalised sum of activity x contact; with the number expected by chance.
 4. How many linked elements the top-1,000 genes have against all linked genes, under both rankings.
 5. Exploratory: precision of the own and ChIP lists under the un-normalised ranking (|z| >= 2), beside the present rule and same-size random. Described as exploratory, seen after step 1.
+
+## Amendment 2 (2026-12-15): two ChIP peak files were in hg19
+GSM2466516 (ZNF282) has 77 peaks beyond the hg38 chromosome ends; GSM2466669 (ZNF79, 70 peaks) comes from the same series and pipeline. Both were read as hg38 in steps 1 and amendment 1. The ZNF282 reads are our own hg38 alignment and are fine.
+Redo (m85_hg38_fix.py, output out/hg38_fix, old files kept): ZNF282 peaks called with MACS2 from the two hg38 read files (MAPQ 10, no duplicates, q 0.01, extsize 100); ZNF79 left out; chip and agreement steps rerun with the same code.
