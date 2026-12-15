@@ -25,6 +25,15 @@ cluster is the usual cause of "unchanged output."
 
 ## Log (newest first)
 
+### 2026-12-15 — m84 Binding-BC links do no better than random genes of the same expression; ChIP-seq promoter peaks do
+- **Correction:** the 1.09x gain of own binding over random at |z| >= 2.5 (entry below) was expression. Linked genes are more highly expressed, and such genes pass the z cutoff more often. Against random genes with the same control expression (20 bins, 1,000 draws): own binding 0.98x (0.95-1.03), old ABC 0.96x, denoised 0.96x (69 TFs, top 1,000). Best case, 26 TFs and top 10 %: 1.05x (0.99-1.11). Matched random is the default comparison from now on.
+- **Corrected matrix:** the 9 TFs with several guide pairs had their z averaged over pairs, which shrinks the z to 0.7 of its spread and left them 5-16 targets. With cells pooled: 22,304 targets (was 20,776), all 77 TFs with 50 or more. Comparison of the models unchanged. New file out/guide_pooling/benchmark_all_cells_guides_pooled.npz, old one kept. Two pairs of one TF hardly agree (r -0.02 to 0.08).
+- **Positive control (19 TFs with ChIP-seq):** genes with a ChIP-seq peak at the promoter (top 200 per TF) respond at 5.0 % against 2.5 % for matched random, 2.04x (1.64-2.63); mostly CTCF, ZNF143, FOXK1, SETDB1. ChIP-seq ABC 1.13x (1.04-1.24). Genes with one of our own peaks at the promoter: 0.95x (0.79-1.17); 69 TFs 0.96x (0.88-1.06). Same at top 100 and 500. The Perturb-seq can show real targets; our peaks mark other promoters than ChIP-seq (CTCF: 6 shared genes in the two top 200).
+- **Spread:** 90 % of genes stay within about 14 % of control, so CV of fold change hardly separates any gene set; mean |z| and the share of responding genes do.
+- **P values:** 1,000 control draws with matched cell number and lanes. Control cells alone would give 48 % of the targets at |z| >= 2.5 (65 % at 2, 28 % at 3). FDR 10 %: 6,815 targets, 10 TFs with 50 or more. No labelled repeats in the screen.
+- **Gene start:** the ABC gene list uses the most upstream start of any transcript (GENCODE 46); 17.9 % of tested genes are more than 1 kb off the MANE Select start. Precision is the same for these genes. Not changed.
+- **Files:** regulatome/m84_redo: m84_expression_matched.py, m84_guide_pooling.py, m84_chip_boxes.py, m84_own_promoter.py, m84_spread.py, m84_p_draws.py, m84_p_values.py, m84_single_kd.py, m84_hub_per_tf.py, m84_gene_start.py.
+
 ### 2026-12-15 — m84 Stage 1 benchmark moved to |z| >= 2.5
 - **Decision (Yuyang):** Stage 1 targets are now |z| >= 2.5 on the all-cell knockdowns. Links unchanged (top 1,000 genes per TF); the list cut is still open; Stage 2 on hold. The |z| >= 2 files stay.
 - **Benchmark:** 20,776 targets over 77 TFs (was 55,169), median 194 per TF, 68 TFs with 50 or more, 2.2x the control-cell count (was 1.6x), 7.9 % repeat in half splits. E4F1, NRF1, NME2, DNMT1 and ZNF746 hold 31 % of the targets.
