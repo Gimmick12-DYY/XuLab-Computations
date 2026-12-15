@@ -45,3 +45,6 @@ Seen in step 1: for the 6 TFs with ChIP reads the two top-1,000 lists share abou
 ## Amendment 2 (2026-12-15): two ChIP peak files were in hg19
 GSM2466516 (ZNF282) has 77 peaks beyond the hg38 chromosome ends; GSM2466669 (ZNF79, 70 peaks) comes from the same series and pipeline. Both were read as hg38 in steps 1 and amendment 1. The ZNF282 reads are our own hg38 alignment and are fine.
 Redo (m85_hg38_fix.py, output out/hg38_fix, old files kept): ZNF282 peaks called with MACS2 from the two hg38 read files (MAPQ 10, no duplicates, q 0.01, extsize 100); ZNF79 left out; chip and agreement steps rerun with the same code.
+
+## Amendment 3 (2026-12-15): genome version of every ChIP input
+Every peak and read file of the ChIP-seq ABC, m85_build_check.py. Evidence per file: repository record (ENCODE assembly, ChIP-Atlas folder, GEO processing text), read-file header (chr1 length), peaks past the hg38 and past the hg19 chromosome ends, peaks in hg38 gaps, the mitochondrial-copy artefact on chr1 (hg38 628-635 kb, hg19 563-571 kb), and the share in HEK293T ATAC peaks read as hg38 against after hg19 -> hg38 conversion (coordinate blocks from the Ensembl REST map service). A file counts as hg38 only with positive evidence. Files found in hg19 are called again or converted and the TF is rerun.
