@@ -102,3 +102,10 @@ Lists of m85 amendment 2 (19 TFs, hg38): ChIP-seq ABC = peak strength of the ChI
 
 ## Candidate list rule: top 10 % of each TF's linked genes (m84_candidate_top10.py, 2026-12-15)
 For the owner to look at before choosing a rule; the rule stays top 1,000 genes and |z| >= 2. Own binding, old ABC and denoised ATAC-BC; list = the top 10 % of a TF's linked, tested genes by summed ABC share. Per-TF precision and recall on targets |z| >= 2 and |z| >= 3, 69 TFs in the order of the existing plots, x axes equal across the models. At |z| >= 3 TFs with fewer than 50 targets are drawn lighter. Pooled: top 1,000, top 25 %, top 10 % by |z| >= 2, 2.5, 3. These cells were seen in earlier sweeps of the same day, so this is a display and not a new test.
+
+## Stage 1 benchmark at |z| >= 2.5 (m84_stage1_z2p5.py, 2026-12-15)
+Owner's decision, 2026-12-15: the Stage 1 target rule is now |z| >= 2.5 on the all-cell knockdowns (20,776 targets, 77 TFs, same development and test TFs). Link rule unchanged: top 1,000 genes per TF. Stage 2 on hold. The |z| >= 2 files stay.
+- Per-TF precision and recall of old ABC, own binding, denoised ATAC-BC (69 TFs, TF order of the |z| >= 2 figures, equal x axes, lighter bars under 50 targets); target counts; ChIP-seq ABC, 19 TFs, peak signal.
+- Tables: caps 250 to none, top 25 / 10 / 5 % per TF; hits over random; own over swapped TFs (10,000 permutations) for top 1,000 and the percentile cuts; the 26 TFs with the most targets at |z| >= 2, kept the same; ChIP pooled with and without CTCF.
+- Benchmark: targets, control-cell count, share repeating in half splits. Candidate list cuts (top 25 and 10 %) drawn for a decision on the list rule; the cut is not chosen here.
+The rule was chosen after 14 target rules had been compared, so p values are descriptive.
