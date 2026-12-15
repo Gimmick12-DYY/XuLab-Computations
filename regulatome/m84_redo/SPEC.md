@@ -116,3 +116,9 @@ Question (owner): is the fold change distribution so wide that random genes look
 - Linked = own binding, top 1,000. Random = not-linked tested genes of the same TF: all of them for the curves, 1,000 draws of equal size for the ranges; a second set of draws with the same expression (20 bins of control CP10k) as a side line, because linked genes may be expressed higher.
 - Control cells only = the 10 draws of control cells with each TF's cell numbers, against the other controls.
 - Mean, SD, percentiles, shares beyond 1.25x, 1.5x, 2x; also for control CP10k >= 1 and < 1, per TF, and for the 26 TFs with the most targets at |z| >= 2.
+
+## Fold change boxes (m84_fold_change_boxes.py, 2026-12-15)
+Owner's request: one box = fold change after knockdown of a TF's linked genes, next to it the same number of random genes; CV = SD / mean of the fold changes in each set.
+- Linked = own binding, top 1,000, own knockdown, all cells. Random = not-linked tested genes of the same TF; the first of 1,000 draws is drawn, all 1,000 give the range. Side line: random genes with the same expression (20 bins of control CP10k); genes with control CP10k >= 1.
+- Figures: pooled, per TF (69, same order), per-TF CV. A TF counts as wider when its CV lies above the 97.5 % point of its draws.
+List rule stays top 1,000 genes per TF (owner skipped the change).
