@@ -3,11 +3,9 @@ import sys; sys.path.insert(0, "/work/users/d/y/dyy12/envs/pptx_pydeps")
 import numpy as np, pandas as pd, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 from matplotlib import font_manager
 R = "/work/users/d/y/dyy12/XuLab/regulatome"; O = f"{R}/m84_redo/out/three_models"; W = f"{O}/per_tf_precision_recall_three_models.xlsx"
-_s = open(f"{R}/m84_redo/m84_three_models.py").read(); import re, os, glob
-for f in glob.glob("/work/users/d/y/dyy12/**/[Aa]rial*.ttf", recursive=False) + glob.glob(os.path.expanduser("~/.fonts/*rial*.ttf")): font_manager.fontManager.addfont(f)
-for l in _s.split("\n"):
-    if "addfont" in l: exec(l.strip())
-plt.rcParams.update({"font.family": "Arial", "pdf.fonttype": 42})
+import glob, os
+for f in glob.glob("/work/users/d/y/dyy12/fonts/arial/*.ttf"): font_manager.fontManager.addfont(f)
+plt.rcParams.update({"font.family": ["Arial", "Liberation Sans"], "axes.spines.top": False, "axes.spines.right": False})
 M8 = np.load(f"{R}/m82_all_cell_benchmark/out/benchmark_all_cells.npz", allow_pickle=True); TF = list(M8["tfs"].astype(str)); OK = M8["OK"]; T2 = OK & (np.abs(np.nan_to_num(M8["Z"])) >= 2); L = np.load(f"{R}/m85_weak_signal/out/hg38_fix/chip_abc_lists.npz", allow_pickle=True); assert (L["genes"].astype(str) == M8["genes"].astype(str)).all()
 def keep(d): z = np.load(f"{R}/m84_redo/out/{d}/keep.npz", allow_pickle=True); t = list(z["tfs"].astype(str)); return {x: z["keep"][t.index(x)] > 0 for x in TF if x in t}
 OWN, CUR = keep("own_top1000"), keep("current_top1000"); K = {v: {k.split("|")[1]: L[k] for k in L.files if k.startswith(v)} for v in ("a1", "a2", "a3", "b")}; A, B = sorted(K["a3"]), sorted(K["b"]); T19 = A + B
