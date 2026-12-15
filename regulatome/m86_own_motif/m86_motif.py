@@ -29,7 +29,7 @@ def regions():
         f = f"{V}/macs2/TF.{t}/TF.{t}_peaks.narrowPeak"
         if not os.path.exists(f) or not os.path.getsize(f): print("no peaks", t); continue
         P = pd.read_csv(f, sep="\t", header=None); P[0] = P[0].astype(str); put(f"own:{t}", P[0].values, P[1].values, P[2].values, (P[1] + P[9]).values, P[6].values, P[7].values, P[8].values)
-    sys.argv = ["x", "chip"]; g = {}; s = open(f"{X}/regulatome/m85_weak_signal/m85_abc.py").read(); exec(s[:s.index('if __name__ == "__main__":')], g)
+    sys.argv = ["x", "chip"]; g = {}; s = open(f"{X}/regulatome/m85_weak_signal/m85_abc.py").read(); exec(s[:s.index('if __name__ == "__main__":\n    setup()')], g)
     for t, v in g["GA_"].items():
         P = pd.read_csv(v[1], sep="\t", header=None); mid = ((P[1] + P[2]) // 2).values; np_ = P.shape[1] >= 10 and (P[9] >= 0).all(); put(f"ChIP:{t}", P[0].astype(str).values, P[1].values, P[2].values, (P[1] + P[9]).values if np_ else mid, P[6 if np_ else 4].astype(float).values, np.zeros(len(P)), np.full(len(P), 99.)); print("ChIP", t, len(P), "summit" if np_ else "centre")
     P = pd.read_csv(f"{X}/data/CTCF_majority2of3.bed", sep="\t", header=None); put("bulk:CTCF", P[0].values, P[1].values, P[2].values, ((P[1] + P[2]) // 2).values, np.zeros(len(P)), np.zeros(len(P)), np.full(len(P), 99.))
