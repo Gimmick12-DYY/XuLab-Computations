@@ -72,3 +72,10 @@ Written before any number. Diagnostic, the final rule stays as it is. One factor
 - Peak or promoter filters rebuild the elements, so the share is taken over the remaining elements. The promoter rule (a promoter element links only to its own gene) stays.
 - Per setting: TFs with links, pairs, median genes, TFs linking over half of the tested genes, precision, recall, expected recall of random lists of the same sizes, swap ratio and p (10,000 permutations among TFs with links). On the 69 TFs, the 26 TFs with the most targets (strongest third, as m85), and all 77. 13 settings are compared, p values are not corrected.
 - Checks: the current rule must give the final lists back exactly.
+
+## Percentile cutoffs, own-binding model (m84_percentile_sweep.py, 2026-12-15)
+Written before any number, at the owner's request: a percentile per TF in place of fixed numbers. Diagnostic, the final rule stays. Each TF keeps its own top 75, 50, 25 or 10 %, in one of four ways:
+- elements by reads: percentile of the reads of the TF's elements that hold at least one read; this replaces the 5-read floor, share >= 0.02 stays;
+- links by share, links by reads x contact: percentile within the TF's links of the current rule (5 reads, share >= 0.02);
+- genes by summed share: the top part of the TF's current gene list.
+Peaks, promoters, contact and the share denominator stay as now. Genes rank by summed share. Values equal to the cutoff are kept. Same readouts as the cutoff sweep, no cap and top 1,000. 16 settings are compared, p values are not corrected.
