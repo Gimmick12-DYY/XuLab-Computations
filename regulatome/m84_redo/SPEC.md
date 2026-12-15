@@ -122,3 +122,11 @@ Owner's request: one box = fold change after knockdown of a TF's linked genes, n
 - Linked = own binding, top 1,000, own knockdown, all cells. Random = not-linked tested genes of the same TF; the first of 1,000 draws is drawn, all 1,000 give the range. Side line: random genes with the same expression (20 bins of control CP10k); genes with control CP10k >= 1.
 - Figures: pooled, per TF (69, same order), per-TF CV. A TF counts as wider when its CV lies above the 97.5 % point of its draws.
 List rule stays top 1,000 genes per TF (owner skipped the change).
+
+## P values from control cells (m84_p_draws.py, m84_p_values.py, 2026-12-15)
+Owner's question: can the knockdowns give p values? The data mark no replicate screens; cells are the only units, so p values speak about cell-to-cell noise, not about a repeated experiment. Diagnostic; the benchmark stays |z| >= 2.5.
+- 1,000 draws of control cells with each TF's cell numbers and lanes against the other controls, same z. p per gene = (1 + draws with |z| at or above the real |z|) / 1,001. With 11,000 genes the smallest p (0.001) limits what FDR can pass per TF, so a second p pools the draws over genes of similar expression (10 groups) within the TF. Benjamini-Hochberg per TF, 5 / 10 / 20 %.
+- Expected false share of the |z| >= 2 / 2.5 / 3 lists = mean count in the control draws / real count.
+- Guide pairs: the benchmark averages z over guide pairs (9 TFs with two or three), which should narrow z; the SD of z in the control draws shows by how much, and "calibrated z" divides by it.
+- Cross-check: rank-sum test over cells, all controls; the same test on control cells posing as a knockdown shows its false calls. No count model: about 2 cells per TF and lane, lanes are not replicates.
+- Guide agreement for TFs with more than one pair. Stage 1 (three models, top 1,000, 69 TFs) on FDR 10 %, calibrated |z| >= 2.5 and rank sum FDR 10 %.
