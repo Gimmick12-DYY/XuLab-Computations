@@ -60,6 +60,7 @@ def main():
     ci = {c: i for i, c in enumerate(CHS)}; G = 1 << 30; wk = WN.c.map(ci).values.astype(np.int64) * G + WN.s.values; HK = []
     for j in range(len(U)): w, q = np.concatenate(H[j][0]), np.concatenate(H[j][1]); HK.append(np.unique(wk[w] + q))
     print("hits per motif", {U[j]: len(h) for j, h in enumerate(HK)})
+    import time; np.savez(f"{O}/work/hits.npz", **{f"m{j}": h for j, h in enumerate(HK)}); T0 = time.time(); print("hits saved", time.ctime(), "regions", {k: len(d) for k, d in D.items() if k == "ATAC"}, flush=True)
     for d in D.values():  # per region and motif: hit within 50; nearest; hits within 20 and 20-100
         k = d.c.map(ci).values.astype(np.int64) * G + d.p.values; n = len(U); d.attrs["i50"] = np.zeros((len(d), n), bool); d.attrs["n20"] = np.zeros((len(d), n), np.int16); d.attrs["n100"] = np.zeros((len(d), n), np.int16); d.attrs["near"] = np.full((len(d), n), 999, np.int32)
         for j, h in enumerate(HK):
@@ -68,6 +69,7 @@ def main():
     dens = lambda d, ix, j: (d.attrs["n20"][ix, j].sum() / 41) / max(d.attrs["n100"][ix, j].sum() / 160, 1e-9)
     for name, d in D.items():
         if name == "ATAC": continue
+        print(name, round(time.time() - T0), "s", flush=True)
         o = np.lexsort((-d.pv, -d.sig)); S = {"q05": np.flatnonzero(d.q >= -np.log10(.05)), "q01": np.flatnonzero(d.q >= 2), "top1000": o[:1000], "top500": o[:500]} if name.startswith("own") else {"all": np.arange(len(d)), **({"top1000": o[:1000], "top500": o[:500]} if name.startswith("ChIP") else {})}
         for st, ix in S.items():
             if not len(ix): continue
