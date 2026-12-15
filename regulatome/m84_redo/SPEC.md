@@ -62,3 +62,13 @@ Panel gain: the panel's link matrix is the top-1,000 one, so "linked by N other 
 
 ## Gene cap per TF, three models (m84_list_cap.py, 2026-12-15)
 Descriptive table, the rule stays top 1,000. Caps 250, 500, 1,000, 2,000, 3,000, 5,000 and none, same ranking. Same 69 TFs for the old ABC, Binding-BC and denoised ATAC-BC; all 77 TFs for Binding-BC. Pooled precision and recall (all cells, |z| >= 2), random lists of the same sizes (expected value), and lists swapped among TFs (10,000 permutations, one-sided p).
+
+## Activity cutoff sweep, own-binding model (m84_activity_sweep.py, 2026-12-15)
+Written before any number. Diagnostic, the final rule stays as it is. One factor at a time from the current rule (own peaks q <= 0.05, all promoters as elements, at least 5 raw reads, share >= 0.02), no cap and top 1,000.
+- Peaks q 0.01, 0.001. Promoters only when a summit window (+/- 250 bp) of the TF overlaps the promoter window. At least 10, 20 raw reads.
+- Own background: reads of the element at least 2x, 4x the TF's genome-wide expectation (all own read ends / 2.7e9 x element length), on top of the 5-read floor (alone it would pass single reads in shallow TFs).
+- Share 0.05, 0.10. Reads x contact at or above the 75th, 90th percentile of the TF's own candidate pairs (kept element rule, at least 5 reads) in place of the share; genes then rank by summed reads x contact.
+- Combined strict: q 0.01, promoters with an own peak, 4x own background, share 0.05.
+- Peak or promoter filters rebuild the elements, so the share is taken over the remaining elements. The promoter rule (a promoter element links only to its own gene) stays.
+- Per setting: TFs with links, pairs, median genes, TFs linking over half of the tested genes, precision, recall, expected recall of random lists of the same sizes, swap ratio and p (10,000 permutations among TFs with links). On the 69 TFs, the 26 TFs with the most targets (strongest third, as m85), and all 77. 13 settings are compared, p values are not corrected.
+- Checks: the current rule must give the final lists back exactly.
