@@ -21,3 +21,6 @@ Reference rows: the ChIP-seq peak sets of m85 group a (CTCF, MAZ, ZBTB7A, ZIC2, 
 - Centring: hits per bp within 20 bp over hits per bp at 20-100 bp, in peaks and in ATAC; 1 = flat. Median distance of the nearest hit within 100 bp (flat = about 50).
 - Side column, not a filter: the same motif in the other TFs' peaks, same set: median and range of the share, and the rank of the TF's own ratio among all TFs' ratios.
 - Table also carries own reads, share of reads in peaks (q <= 0.05), peaks at q 0.05 and 0.01, and for the six ChIP TFs the overlap with their own and the other five ChIP sets (m85 chip_agreement).
+
+## Amendment 1 (before any number)
+The ZNF282 ChIP-exo peak file (GSM2466516) turned out to be in hg19 coordinates (77 peaks beyond the hg38 chromosome ends), so it is left out of the reference rows. Every peak set is now checked against the hg38 chromosome ends.

@@ -7,6 +7,7 @@ DB = f"{X}/motif_analysis/cache/motifdb/merged_human_motifs.meme"; FA = f"{X}/do
 CHS = [f"chr{i}" for i in list(range(1, 23)) + ["X"]]; os.makedirs(f"{O}/work", exist_ok=True)
 TFS = sorted(d[3:] for d in os.listdir(f"{V}/macs2") if d.startswith("TF.")); SETS = ["q05", "q01", "top1000", "top500"]
 FAMILY = {"NEUROD4": ("jaspar|MA1109.2", "family: NEUROD1"), "THAP6": ("h12|THAP1.H12CORE.0.P.B", "family: THAP1 (weak)"), "STAG2": (None, "partner: CTCF")}
+SZ = {l.split("\t")[0]: int(l.split("\t")[1]) for l in open(FA + ".fai")}
 def motifs():
     L = open(DB).read().split("\n"); st = [i for i, l in enumerate(L) if l.startswith("MOTIF")] + [len(L)]; B = {L[a].split()[1]: L[a:b] for a, b in zip(st[:-1], st[1:])}; alt = {L[a].split()[1]: L[a].split()[-1] for a in st[:-1]}; own = {}
     for m in B:
@@ -24,13 +25,14 @@ def blk(c, p):
     return h
 def regions():
     D = {}
-    def put(n, c, s, e, p, sig, pv, q): k = np.isin(c, CHS); k[k] &= ~blk(c[k], p[k]); D[n] = pd.DataFrame(dict(c=c, s=s, e=e, p=p, sig=sig, pv=pv, q=q))[k].reset_index(drop=True)
+    def put(n, c, s, e, p, sig, pv, q): k = np.isin(c, CHS); assert (e[k] <= np.array([SZ[x] for x in c[k]])).all(), ("beyond the chromosome end", n); k[k] &= ~blk(c[k], p[k]); D[n] = pd.DataFrame(dict(c=c, s=s, e=e, p=p, sig=sig, pv=pv, q=q))[k].reset_index(drop=True)
     for t in TFS:
         f = f"{V}/macs2/TF.{t}/TF.{t}_peaks.narrowPeak"
         if not os.path.exists(f) or not os.path.getsize(f): print("no peaks", t); continue
         P = pd.read_csv(f, sep="\t", header=None); P[0] = P[0].astype(str); put(f"own:{t}", P[0].values, P[1].values, P[2].values, (P[1] + P[9]).values, P[6].values, P[7].values, P[8].values)
     sys.argv = ["x", "chip"]; g = {}; s = open(f"{X}/regulatome/m85_weak_signal/m85_abc.py").read(); exec(s[:s.index('if __name__ == "__main__":\n    setup()')], g)
     for t, v in g["GA_"].items():
+        if t == "ZNF282": continue  # GSM2466516 is in hg19 coordinates, left out
         P = pd.read_csv(v[1], sep="\t", header=None); mid = ((P[1] + P[2]) // 2).values; np_ = P.shape[1] >= 10 and (P[9] >= 0).all(); put(f"ChIP:{t}", P[0].astype(str).values, P[1].values, P[2].values, (P[1] + P[9]).values if np_ else mid, P[6 if np_ else 4].astype(float).values, np.zeros(len(P)), np.full(len(P), 99.)); print("ChIP", t, len(P), "summit" if np_ else "centre")
     P = pd.read_csv(f"{X}/data/CTCF_majority2of3.bed", sep="\t", header=None); put("bulk:CTCF", P[0].values, P[1].values, P[2].values, ((P[1] + P[2]) // 2).values, np.zeros(len(P)), np.zeros(len(P)), np.full(len(P), 99.))
     P = pd.read_csv(f"{X}/data/HEK293T_ATAC_union3.bed.gz", sep="\t", header=None); put("ATAC", P[0].values, P[1].values, P[2].values, ((P[1] + P[2]) // 2).values, np.zeros(len(P)), np.zeros(len(P)), np.zeros(len(P))); return D
