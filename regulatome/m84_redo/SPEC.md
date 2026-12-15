@@ -171,3 +171,6 @@ Question: ChIP-seq peaks at promoters mark genes that respond (about 2x). Do our
 - Set per TF: genes with one of our peaks (q <= 0.05, as used by own binding) whose summit is within 1 kb of the gene start; top 200 by own reads in the summit +/- 250 bp. Checks: top 100, top 500, and top 200 by peak signal. ChIP-seq promoter sets by the same rule.
 - Share responding at |z| >= 2.5 and at FDR 10 % (control draws, pooled), against 1,000 draws of random genes without such a peak, same expression (default) and plain. Own against swapped lists as in the last section.
 - TF groups: 69, 26, 19 with ChIP-seq, the 10 with 50 or more FDR targets, the 5 in both. Own binding and old ABC top 1,000 in the same table.
+
+### Hub browser, second version (2026-12-15)
+Links and bars were at the same gene start, but the element end of a link looked like a target without a bar. Now: links stand on the gene line, fold change bars directly below it; gene end = the gene start used for the bar, dot and guide for genes in the top 1,000, black outline on their bars, open bars for genes without a link; link of a gene's own promoter = short tick; links only to tested genes; names under each row; one line with all tested gene starts above the gene models.
