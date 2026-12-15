@@ -14,3 +14,7 @@ B (r26b_slope.py). All round 11 hits per ChIP j (padj<.05, LFC>1, own summit; a 
 Reading rule: 2 main tests (A cells, B reads). A pass = p without CTCF < .025 (two tests) AND at least 2 TFs other than CTCF with own effect p < .05 (A) or
    own slope CI above 0 and own slope ranked first (B). Anything else is reported as not specific beyond CTCF. Many earlier rounds used the same sites, so a pass
    still needs a check on held-out sites (ranks 1,001+ by LFC) before it is used.
+Held-out check for A (written 2026-12-15 after A met the rule at the edge: p without CTCF .0167, ZNF777 .037, ZIC2 .04995; filtered .092). r26c_heldout.py: ranks
+1,001-2,000 by LFC for the 4 ChIPs that have them (CTCF, MAZ, ZIC2, ZNF282); ZBTB7A (893 sites) and ZNF777 (692) cannot be checked. Rows overlapping an
+A row (summits within 2 kb) are dropped. Counting = cells. Test = own block minus mean of the other 3, 1,000 shuffles of site labels: mean of MAZ, ZIC2,
+ZNF282 (main, p < .05) and ZIC2 alone. Also shown: reads, cells filtered is not repeated. No further versions.
