@@ -147,3 +147,8 @@ Owner's request: take single perturbed genes and see how the other genes respond
 - E4F1, NRF1, NME2, CTCF (many targets), MAZ, EZH2, RBBP4 (middle), ZNF768 (few). Cells of all guide pairs of a target pooled, against all controls.
 - References outside the panel: only 9 other targets of the screen are on disk (cohesin genes of m26); the full screen would need a large download. Taken: the 4 with at least 150 cells and the largest SD of log2 fold change over control draws.
 - Per target: other genes, linked genes (top 1,000), 10 control draws with the same cell numbers and lanes; SD, genes beyond 1.25x, |z| >= 2.5 and 4, largest changes at control CP10k >= 1.
+
+## ChIP-seq positive control, boxes (m84_chip_boxes.py, 2026-12-15)
+Owner's request: the linked and random boxes again with ChIP-seq as positive control. 19 TFs with HEK293 / HEK293T ChIP-seq (hg38 files), |fold change| definitions as in "Fold change boxes".
+- Lists: ChIP-seq ABC, own binding, old ABC (top 1,000 each). Stricter: genes with a ChIP-seq summit within 1 kb of the gene start, top 200 by signal (signal / sample median, mean over samples); its random genes have no such peak.
+- Random: same number of tested genes outside the list, 1,000 draws, plain and with the same control expression (20 bins). CV, percentiles and share with |z| >= 2.5, pooled and per TF.
