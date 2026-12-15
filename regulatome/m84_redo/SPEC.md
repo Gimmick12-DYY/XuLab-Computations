@@ -152,3 +152,9 @@ Owner's request: take single perturbed genes and see how the other genes respond
 Owner's request: the linked and random boxes again with ChIP-seq as positive control. 19 TFs with HEK293 / HEK293T ChIP-seq (hg38 files), |fold change| definitions as in "Fold change boxes".
 - Lists: ChIP-seq ABC, own binding, old ABC (top 1,000 each). Stricter: genes with a ChIP-seq summit within 1 kb of the gene start, top 200 by signal (signal / sample median, mean over samples); its random genes have no such peak.
 - Random: same number of tested genes outside the list, 1,000 draws, plain and with the same control expression (20 bins). CV, percentiles and share with |z| >= 2.5, pooled and per TF.
+
+## Random genes with the same expression, all models (m84_expression_matched.py, 2026-12-15)
+Why: own-binding top 1,000 genes had 1.09x the targets of plain random genes, but not more than random genes with the same control expression.
+- Every Stage 1 list (69 TFs: top 1,000, 25, 10, 5 %; 26 TFs: top 1,000, 10 %; 19 / 18 / 11 ChIP-seq TFs: top 1,000), targets |z| >= 2.5 and >= 2. Random = tested genes outside the list, 1,000 draws, plain and matched in 20 bins of control CP10k within the TF. Reported: hits, ratio to the mean of the draws with the range from the 2.5 and 97.5 % draws.
+- Own against swapped lists (10,000 permutations): also with hits divided by the number expected from the expression bins of the knocked-down TF.
+- Added as a sheet to stage1_z2p5.xlsx; nothing else in it changes.
