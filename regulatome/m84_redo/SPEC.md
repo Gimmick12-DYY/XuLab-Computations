@@ -180,3 +180,10 @@ The ABC models use one start per gene (GENCODE 46 gene record). Compared, strand
 
 ## Promoter test with the main transcript start (m84_own_promoter_mane.py, 2026-12-15)
 The promoter test with our own peaks, with the MANE Select start of GENCODE 50 (Ensembl canonical where a gene has none; genes without either left out). All else the same: peak within 1 kb, top 200, corrected matrix, 1,000 matched random draws. Reported next to the first version.
+
+## Cell choice, side test (m84_cell_choice.py, m84_cell_choice_lists.py, 2026-12-15, written before any number)
+Question: does another choice of knockdown cells give a cleaner screen? The benchmark (all cells, corrected matrix) is not changed by this.
+Versions, cells of a TF pooled, |z| >= 2.5: (a) all cells, all controls; (b) all cells, controls matched on sgRNA UMI (20 strata per lane, as m78); (c) cells in the upper half of their lane by sgRNA UMI / total UMI, controls cut the same way; (d) cells with own-gene expression zero or below the control median, controls by the same rule for the same gene; (e) responder call in the style of mixscape: signature of genes with |z| >= 2.5 from one half of the cells, two-normal mixture on the other half (control part fixed), halves swapped, responders against all controls. For c and d also as many randomly chosen cells from a.
+Each version against 20 draws of control cells with the same lanes and number, put through the same choice (for e the whole responder call on fake knockdowns; share of fake responders given).
+Measures: targets, real and control; share of targets that repeat with the same sign in the other half of the cells (controls halved too, 10 splits), same TF and other TF; rank correlation of the halves, same TF and other TF; hits of Binding-BC, old ABC (26 and 69 TFs) and ChIP-seq ABC (19 TFs) top 1,000 against random genes with the same expression.
+The 26 strong TFs were picked by their targets in version a, which favours a; the 77 TFs are given beside them. Better means: more targets over control AND more repeats than as many random cells, not more targets alone.

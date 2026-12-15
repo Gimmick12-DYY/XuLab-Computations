@@ -1,0 +1,10 @@
+# m84 (SPEC.md, "Cell choice, side test"), step 2, cobinding env: hits of the top 1,000 lists on the targets of each cell choice, against random genes with the same expression. "s26" first writes the 26 TFs for step 1.
+import sys; s = open("/work/users/d/y/dyy12/XuLab/regulatome/m84_redo/m84_expression_matched.py").read(); exec(s[:s.index("OUT = pd.DataFrame(")]); O2 = f"{R}/m84_redo/out/cell_choice"; os.makedirs(O2, exist_ok=True)
+if sys.argv[-1] == "s26": assert s26.sum() == 26; np.save(f"{O2}/s26.npy", s26); print(list(np.array(TF)[s26])); sys.exit()
+V = np.load(f"{O2}/versions.npz", allow_pickle=True); assert (V["tfs"].astype(str) == np.array(TF)).all(); u19 = um(lambda t: True); rows = []
+for v, z in zip(V["versions"].astype(str), V["Z"]):
+    X = OK & (np.abs(np.nan_to_num(z)) >= 2.5)
+    for j, (g, u, m, M) in enumerate((("26 TFs", s26, "Binding-BC", LS["binding_bc"]["top 1,000"]), ("26 TFs", s26, "Old ABC", B0), ("69 TFs", s69, "Binding-BC", LS["binding_bc"]["top 1,000"]), ("69 TFs", s69, "Old ABC", B0), ("19 ChIP TFs", u19, "ChIP-seq ABC", CM), ("19 ChIP TFs", u19, "Binding-BC", LS["binding_bc"]["top 1,000"]), ("19 ChIP TFs", u19, "Old ABC", B0))): rows.append(dict(version=v, TFs=g, model=m, targets=int(X[u].sum()), **test(u, M, X, 20261400 + j)))
+D = pd.DataFrame(rows); D["hit_pct"] = 100 * D.hits / D.genes; D["random_pct"] = 100 * D.same_expression / D.genes; print("@@LISTS"); print(D[["version", "TFs", "model", "targets", "TFs_with_list", "hits", "hit_pct", "random_pct", "over_same", "same_low", "same_high", "over_plain", "own_over_swapped_same_expression", "swap_same_p"]].round(3).to_csv(sep="|", index=False))
+with pd.ExcelWriter(f"{O2}/cell_choice_side_test.xlsx", engine="openpyxl") as w: pd.read_csv(f"{O2}/versions.tsv", sep="\t").round(3).to_excel(w, sheet_name="versions", index=False); D.round(4).to_excel(w, sheet_name="lists", index=False); pd.read_csv(f"{O2}/per_tf.tsv", sep="\t").round(3).to_excel(w, sheet_name="per_TF", index=False)
+print("done")
