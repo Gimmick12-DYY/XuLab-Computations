@@ -165,3 +165,9 @@ The 9 TFs with several guide pairs had their z averaged over pairs, which makes 
 ## More spread measures (m84_spread.py, 2026-12-15)
 - Beside the CV: SD and median absolute deviation of log2 fold change, and mean |z|. Every set against 1,000 random draws with the same control expression (20 bins; the default comparison from now on) and against plain random draws. Corrected matrix.
 - Sets: own binding, old ABC, denoised (top 1,000 and top 10 %; 69 TFs and the 26 with most targets); ChIP-seq ABC, own binding, old ABC on the 19 ChIP-seq TFs; ChIP-seq promoter peaks, top 200.
+
+## Promoter test with our own peaks (m84_own_promoter.py, 2026-12-15)
+Question: ChIP-seq peaks at promoters mark genes that respond (about 2x). Do our own peaks of the TF do the same?
+- Set per TF: genes with one of our peaks (q <= 0.05, as used by own binding) whose summit is within 1 kb of the gene start; top 200 by own reads in the summit +/- 250 bp. Checks: top 100, top 500, and top 200 by peak signal. ChIP-seq promoter sets by the same rule.
+- Share responding at |z| >= 2.5 and at FDR 10 % (control draws, pooled), against 1,000 draws of random genes without such a peak, same expression (default) and plain. Own against swapped lists as in the last section.
+- TF groups: 69, 26, 19 with ChIP-seq, the 10 with 50 or more FDR targets, the 5 in both. Own binding and old ABC top 1,000 in the same table.
