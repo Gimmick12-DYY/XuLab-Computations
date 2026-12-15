@@ -130,3 +130,9 @@ Owner's question: can the knockdowns give p values? The data mark no replicate s
 - Guide pairs: the benchmark averages z over guide pairs (9 TFs with two or three), which should narrow z; the SD of z in the control draws shows by how much, and "calibrated z" divides by it.
 - Cross-check: rank-sum test over cells, all controls; the same test on control cells posing as a knockdown shows its false calls. No count model: about 2 cells per TF and lane, lanes are not replicates.
 - Guide agreement for TFs with more than one pair. Stage 1 (three models, top 1,000, 69 TFs) on FDR 10 %, calibrated |z| >= 2.5 and rank sum FDR 10 %.
+
+## Guide pairs pooled (m84_guide_pooling.py, 2026-12-15)
+The 9 TFs with fewer than 50 targets at |z| >= 2.5 are the 9 with more than one guide unit (E2F3, HOXB6, HOXB8, HOXD10, SOX4, STAG2, ZBTB7A, ZNF768: two promoters; HP1: CBX1, CBX3, CBX5). tfmat averages the z of the units; the average of k independent z has an SD of 1 / sqrt(k), so a fixed cutoff is stricter for them.
+- For these TFs: z averaged (now), all cells pooled (the formula of a one-pair TF), each pair alone; targets at |z| >= 2 / 2.5 / 3, the same from 200 control draws built the same way, correlation between pairs, own-gene knockdown. One-pair TFs for comparison. Pooling takes every cell of the TF, also from units under 25 cells.
+- The averaging counts as the cause if the control-draw SD is near 1 / sqrt(k) when averaged and near 1 when pooled.
+- Corrected matrix in a new file; the benchmark file is not changed; three models on both. The p value draws use the pooled z.

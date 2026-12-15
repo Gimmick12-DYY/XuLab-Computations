@@ -3,7 +3,7 @@ import sys, glob; sys.path.insert(0, "/work/users/d/y/dyy12/envs/pptx_pydeps")
 import numpy as np, pandas as pd
 from scipy.stats import norm
 R = "/work/users/d/y/dyy12/XuLab/regulatome"; O = f"{R}/m84_redo/out/p_values"; fs = sorted(glob.glob(f"{O}/draws_*.npz")); Q = [np.load(f, allow_pickle=True) for f in fs]; N = int(sum(q["n"] for q in Q)); GE = sum(q["ge"] for q in Q).astype(float); H = sum(q["hist"] for q in Q); SQ = sum(q["sq"] for q in Q); eb = Q[0]["expression_bin"]
-M8 = np.load(f"{R}/m82_all_cell_benchmark/out/benchmark_all_cells.npz", allow_pickle=True); TF = M8["tfs"].astype(str); OK = M8["OK"]; A = np.where(OK, np.abs(np.nan_to_num(M8["Z"])), 0); K = np.load(f"{R}/m84_redo/out/list_rules/ranks.npz", allow_pickle=True); print("draws", N, "files", len(fs)); assert len(fs) == 40
+M8 = np.load(f"{R}/m84_redo/out/guide_pooling/benchmark_all_cells_guides_pooled.npz", allow_pickle=True); TF = M8["tfs"].astype(str); OK = M8["OK"]; A = np.where(OK, np.abs(np.nan_to_num(M8["Z"])), 0); K = np.load(f"{R}/m84_redo/out/list_rules/ranks.npz", allow_pickle=True); print("draws", N, "files", len(fs)); assert len(fs) == 40
 def bh(p):  # per TF, tested genes
     q = np.ones(OK.shape)
     for i in range(len(TF)): g = np.flatnonzero(OK[i]); o = g[np.argsort(p[i, g], kind="stable")]; v = np.minimum.accumulate((p[i, o] * len(g) / np.arange(1, len(g) + 1))[::-1])[::-1]; q[i, o] = np.minimum(v, 1)
