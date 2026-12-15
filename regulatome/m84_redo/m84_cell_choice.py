@@ -3,8 +3,9 @@ import os, numpy as np, pandas as pd
 from multiprocessing import Pool
 R = "/work/users/d/y/dyy12/XuLab/regulatome"; _s = open(f"{R}/m78_cell_selection_check/m78_controls.py").read(); exec(_s[:_s.index("npct = NC.groupby")])
 O = f"{R}/m84_redo/out/cell_choice"; os.makedirs(O, exist_ok=True); M8 = np.load(f"{R}/m84_redo/out/guide_pooling/benchmark_all_cells_guides_pooled.npz", allow_pickle=True); T8 = list(M8["tfs"].astype(str)); OK = M8["OK"]; assert (M8["genes"].astype(str) == UG).all(); ZC, NF_, NS = 2.5, 20, 10
+del CPN; import gc as gc_mod; gc_mod.collect(); print("stored type of the control matrix", N_.dtype, "values", N_.nnz, flush=True)
 def moments(gn, ng):
-    m = np.flatnonzero(gn >= 0); W = sp.csr_matrix((np.ones(len(m)), (gn[m], m)), shape=(ng, len(NC))); n = np.bincount(gn[m], minlength=ng).astype(float); a = (W @ N_).toarray(); b = (W @ N2).toarray(); d = np.maximum(n, 1)[:, None]; mu = a / d; return mu, np.maximum(b / d - mu ** 2, 0) * d / np.maximum(d - 1, 1), n, a
+    m = np.flatnonzero(gn >= 0); W = sp.csr_matrix((np.ones(len(m), N_.dtype), (gn[m], m)), shape=(ng, len(NC))); n = np.bincount(gn[m], minlength=ng).astype(float); a = (W @ N_).toarray().astype(float); b = (W @ N2).toarray().astype(float); d = np.maximum(n, 1)[:, None]; mu = a / d; return mu, np.maximum(b / d - mu ** 2, 0) * d / np.maximum(d - 1, 1), n, a
 def z_(X, g, mo):  # X: cells x genes, g: control group of each cell; groups with fewer than 3 controls left out
     M, V, N, _ = mo; k = N[g] >= 3; X, g = X[np.flatnonzero(k)], g[k]
     if len(g) < 10: return None
@@ -42,6 +43,7 @@ for ct, (gn, gc, ng) in G0.items():
             for v in vs: [put(HALF[v][q, e], i, z_(L[p], gc[p], hm)) for i, ix in enumerate(SEL[v]) for p in [split(ix, q)[e]]]
     print(ct, flush=True)
 d = np.abs(REAL["a all cells"] - np.where(OK, M8["Z"], 0)).max(); print("all cells against the corrected matrix, max difference", d); assert d < 1e-2
+del mo, hm; gc_mod.collect(); import pickle; pickle.dump((REAL, FAKE, HALF, SEL), open(f"{O}/first_part.pkl", "wb"), 4)
 def job_d(i):  # cells with low own-gene expression against controls with low expression of the same gene
     t = T8[i]; rg = np.random.default_rng(1000 + i); gs_ = [g for g in tars if AL.get(g, g) == t]; ix = SEL["d escapers removed"][i]; gp_ = np.array([gs_.index(g) for g in gt[ix]], int) * nf + gC[ix]; lw = [low(on[g], g) if g in ow else np.ones(len(NC), bool) for g in gs_]
     def st(m): x = [moments(np.where(l & m, gN, -1), nf) for l in lw]; return [np.concatenate([y[k] for y in x]) for k in range(4)]
