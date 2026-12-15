@@ -16,7 +16,7 @@ def de_znf507():
     if D.target.sum() < 50: D["target"] = D.log2fc.abs() >= 1; rule = "|log2FC| >= 1, no p filter (fewer than 50 passed padj < 0.05)"
     return D, rule, "CRISPR/Cas9 knockout, HEK293, GSE172285, 2 vs 2"
 def de_rela():
-    D = pd.read_csv(f"{BA}/knocktf/knocktf_v2_panel_TFs.tsv", sep="\t"); D = D[D.Sample_ID == "DataSet_01_30"].rename(columns={"Gene": "gene", "Log2FC": "log2fc", "P_value": "p", "Corrected_P": "padj"}); D = D.sort_values("p").drop_duplicates("gene")
+    D = pd.read_csv(f"{BA}/knocktf/knocktf_v2_panel_TFs.tsv", sep="\t"); D = D[D.Sample_ID == "DataSet_01_30"].rename(columns={"Gene": "gene", "Log2FC": "log2fc", "P_value": "p", "Corrected_P": "padj"}); D[["log2fc", "p", "padj", "up_down"]] = D[["log2fc", "p", "padj", "up_down"]].astype(float); assert D[["log2fc", "p", "padj"]].notna().all().all(); D = D.sort_values("p").drop_duplicates("gene")
     D["target"] = (D.log2fc.abs() >= .58) & (D.padj < .05); rule = "|log2FC| >= 0.58 and corrected p < 0.05 (KnockTF)"
     if D.target.sum() < 50: D["target"] = D.up_down.isin([1, 2]) & (D.log2fc.abs() >= .58); rule = "KnockTF up / down call with |log2FC| >= 0.58 (fewer than 50 passed corrected p < 0.05)"
     return D[["gene", "log2fc", "p", "padj", "target"]], rule, "siRNA, HEK293, GSE1676 (KnockTF DataSet_01_30, microarray)"

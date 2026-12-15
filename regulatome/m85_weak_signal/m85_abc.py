@@ -53,7 +53,7 @@ def bam_ends(fs):  # read 5' ends, MAPQ >= 10, no duplicate / secondary / supple
         pr.wait()
     return {ch: np.sort(np.array(v, np.int64)) for ch, v in P.items()}, n
 def peaks(f, kind):  # -> chrom, summit, signal
-    if kind == "narrow": D = pd.read_csv(f, sep="\t", header=None, usecols=[0, 1, 2, 6, 9]); return D[0].astype(str).values, np.where(D[9] >= 0, D[1] + D[9], (D[1] + D[2]) // 2).values, D[6].values.astype(float)
+    if kind == "narrow": D = pd.read_csv(f, sep="\t", header=None, usecols=[0, 1, 2, 6, 9]); return D[0].astype(str).values, np.where(D[9] >= 0, D[1] + D[9], (D[1] + D[2]) // 2), D[6].values.astype(float)
     D = pd.read_csv(f, sep="\t", header=None, usecols=[0, 1, 2, 4]); return D[0].astype(str).values, ((D[1] + D[2]) // 2).values, D[4].values.astype(float)  # ChIP-exo / MACS bed: column 5 = score
 def peak_activity(E, S):  # S: list of (chrom, summit, signal); activity = mean over samples of the largest median-scaled signal of the sample's summits in the element
     act = np.zeros(len(E["c"]))
