@@ -82,3 +82,10 @@ Peaks, promoters, contact and the share denominator stay as now. Genes rank by s
 
 ## Percentile cut by model (m84_percentile_cut.py, 2026-12-15)
 Written before any number. Per TF, rank its linked genes in the uncapped list by the gene score of the final rule (summed ABC share) and keep the top 75, 50, 25, 10, 5 % of that TF's own genes (rounded up) in place of a fixed 1,000. Old ABC, Binding-BC, denoised ATAC-BC on the same 69 TFs; Binding-BC also on all 77; a second Binding-BC ranking by summed reads x contact. The 26 TFs with the most targets separately. Readouts as in the cap table. The final rule stays.
+
+## Edges shared by several TFs (m84_edge_multiplicity.py, 2026-12-15)
+Written before any number; descriptive, no figure changes. Coordinated-binding edges and ABC links are called per TF, so the same place can be counted several times. Here both are also counted once.
+- Edges: Hi-C supported edges of m81 amendment 10 (over 25 kb, or drawn in the chr19 hub). Distinct edge = the pair of 10 kb bins of the two ends (the Figure 3 node rule), whatever the TF. Groups: chr19 super-enhancer hub (the drawn edges), hub edges, all edges; the last two also without ETS2 and RBBP4.
+- Links: own binding and old ABC, all links and top 1,000. Same-TF support = a link of a TF of the edge, from an element on one end to a gene that starts within 5 kb of the other end. Any-TF support = the same with any of the 79 TFs. Common gene = both ends linked to one gene by the same TF.
+- Multiplicity: TFs calling a distinct edge; TFs whose own links support it.
+- Reverse: share of the links with the element within 5 kb of one end and the gene start within 5 kb of the other end of one edge, of the same TF or of any TF. chr19: element and gene start inside chr19:430,000-1,950,000. Distinct pair = 5 kb bin of the element x gene. Also for links over 25 kb alone, because an edge is over 25 kb.
