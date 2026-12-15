@@ -25,6 +25,25 @@ cluster is the usual cause of "unchanged output."
 
 ## Log (newest first)
 
+### 2026-12-15 — m85 Why the Figure 5 signal is weak: ChIP-seq as ABC activity, bulk knockdowns, reproducible targets, read depth
+- **Question:** Yuyang: is the weak overlap due to Perturb-seq, to our shallow binding data, or both? Plan committed before numbers (816d99c); the peak agreement check was added after the ChIP numbers (4feb732).
+- **Perturb-seq:** random control cells of the same number give about 35,000 TF-gene pairs at |z| >= 2, the knockdowns 55,169. 9 of 77 TFs have more than twice chance. 3,850 pairs reproduce in at least 10 of 20 half splits (median 12 genes per TF, 64 % in five TFs).
+- **Own links by knockdown strength (genes at |z| >= 2):** strongest third 11.6 % vs base 10.2 (real / swapped 1.06, p 0.02), middle 5.8 vs 5.7, weakest 2.6 vs 3.1. Gap vs number of changed genes rho 0.48, vs reads 0.18 (p 0.12). On reproducible targets 0.59 vs 0.45 % (swap 1.12, p 0.18).
+- **ChIP-seq as activity:** 6 TFs with reads 7.2 % on ChIP peaks, 7.8 % on our elements, own 6.8, current 6.5; the gain is CTCF (19.6 vs random 12.3; own 11.7). Without CTCF 5.5 and 5.5 vs own 5.8. 14 TFs with peak files only 6.3, own 6.2.
+- **Bulk knockdowns:** RELA siRNA (GSE1676) shares 21 targets with our RELA knockdown, 28.5 expected; ZNF507 knockout (GSE172285) leaves 2 usable targets. Neither can decide.
+- **Read depth:** half the reads keep 60 % of the top 1,000 genes, a quarter 40 % (10 deepest TFs); mean gap 1.43, 1.26, 0.77 points.
+- **Our peaks vs ChIP-seq of the same TF:** 10.1 % of CTCF peaks are in a CTCF ChIP peak (other five TFs 1.4 to 3.6 %). For MAZ, ZBTB7A, ZIC2, ZNF282 and ZNF777 the own peaks are no closer to their own ChIP than the peaks of the other TFs are. Peak calls are weak: CTCF 3,640 peaks at q < 0.05, 417 at q < 0.01.
+- **Ranking:** ranking genes by the plain sum of activity x contact raises the overlap with ChIP (134 to 331 of 1,000, chance 89), but as much for other TFs; precision does not change.
+- **Outcome:** both sides limit the result. No link rule changed.
+- **Files:** regulatome/m85_weak_signal/out/{chip_abc,bulk_knockdowns,gold_standard_checks,thinning,chip_agreement}.xlsx. Jobs 13337717, 13337719, 13337389, 13337390, 13337391, 13338198.
+
+### 2026-12-14 — m84 Figure 5 redone on own-binding links, top 1,000 genes per TF, all-cell knockdowns
+- **Question:** Yuyang: cap each TF at 1,000 genes (RBBP4 reached 100 % recall by linking most genes) and redo Figure 5 on the own-binding ABC links and the all-cell knockdowns (|z| >= 2, 77 TFs, 53 development, 24 test).
+- **Stage 1:** precision 7.0 % vs base 6.4. Changed after knockdown, median TF 5.85 % linked vs 5.70 % random. CV of fold change 0.078 vs 0.077.
+- **Panel gain, mean average precision per TF, test TFs:** all 79 TFs minus one TF -0.050 (-0.113 to 0.008); with partner TFs and coordinated binding +0.126 (0.025 to 0.224), 18 of 24 TFs. No model beats the plain Stage 1 list at its own size.
+- **Direction and matrix:** up or down called right 47 to 52 %; a TF's own knockdown does not stand out (p 0.25).
+- **Files:** regulatome/m84_redo/out/own_top1000, plots/own_top1000; Mac Figure5/redo_own_binding_top1000. Nothing old deleted.
+
 ### 2026-12-14 — m81 Denoised ATAC as ABC activity, per-TF table, and the Hi-C filtered super-enhancer hub
 - **Question:** Yuyang: use denoised ATAC signal instead of ATAC peaks as ABC activity; precision and recall per TF for the new and old links; hub edges without Hi-C support removed, and the ABC overlap checked again.
 - **Denoised ATAC:** pooled cut sites of three HEK293T datasets, MACS2 pileup against local background, 12 versions. 1,012,998 elements, 94 % outside called peaks, but only 2 to 8 % of the links with share >= 0.02 start there.
