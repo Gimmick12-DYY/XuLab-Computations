@@ -14,6 +14,7 @@ def build(c, p, prom):
         x = np.sort(np.maximum(ps[pc == ch], 0))
         if not len(x): continue
         i = np.flatnonzero(np.r_[True, x[1:] > np.maximum.accumulate(x + 500)[:-1]]); mc.append(np.repeat(ch, len(i))); ms.append(x[i]); me.append(np.r_[x[i[1:] - 1], x[-1:]] + 500)
+    if not mc: return None  # no peak left
     mc, ms, me = map(np.concatenate, (mc, ms, me)); g, e, d, h = pairs(mc, (ms + me) / 2); C = contact(g, d, h); slf = (ms[e] - 250 < TS[g]) & (me[e] + 250 > TS[g]); pe = np.zeros(len(mc), bool)
     for ch in CHS: m = np.flatnonzero(mc == ch); x = np.sort(PS[PC == ch]); pe[m] = np.searchsorted(x, me[m], "left") > np.searchsorted(x + 500, ms[m], "right")
     return dict(c=mc, s=ms, e=me, g=g, el=e, C=C, keep=slf | ~pe[e], slf=slf)
@@ -21,8 +22,10 @@ def one(t):
     i = TFS.index(t); f = f"{V}/macs2/TF.{t}/TF.{t}_peaks.narrowPeak"; P = pd.read_csv(f, sep="\t", header=None, usecols=[0, 1, 8, 9], names=["c", "s", "q", "off"]); pc, pp, pq = P.c.values.astype(str), (P.s + P.off).values.astype(np.int64), P.q.values; Y, _ = ends(f"{FR}/TF.{t}.bed.gz"); n = sum(len(v) for v in Y.values()); B, res, info = {}, {}, {}
     for nm, s in ST.items():
         k = (s["q"], s["prom"])
-        if k not in B: q = pq >= -np.log10(s["q"]); E = build(pc[q], pp[q], s["prom"]); B[k] = (E, cnt(Y, E["c"], E["s"], E["e"]).astype(float), int(q.sum()))
-        E, act, npk = B[k]; ln = E["e"] - E["s"]; ok = (act >= s["reads"]) & (act >= s["fold"] * n / EG * ln); N = act[E["el"]] * E["C"]
+        if k not in B: q = pq >= -np.log10(s["q"]); E = build(pc[q], pp[q], s["prom"]); B[k] = (E, cnt(Y, E["c"], E["s"], E["e"]).astype(float) if E else None, int(q.sum()))
+        E, act, npk = B[k]
+        if E is None: res[nm] = (np.zeros(nG, bool), np.zeros(nG, bool)); continue
+        ln = E["e"] - E["s"]; ok = (act >= s["reads"]) & (act >= s["fold"] * n / EG * ln); N = act[E["el"]] * E["C"]
         if s["pct"]: cand = E["keep"] & ok[E["el"]] & (N > 0); L = cand & (N >= np.percentile(N[cand], s["pct"])) if cand.any() else cand; w = N
         else: S = np.bincount(E["g"], N, nG); w = N / np.where(S[E["g"]] > 0, S[E["g"]], 1); L = E["keep"] & ok[E["el"]] & (w >= s["share"])
         a = np.bincount(E["g"][L], w[L], nG); mx = np.zeros(nG); np.maximum.at(mx, E["g"][L], act[E["el"][L]]); A = (a > 0) & OK[i]; gg = np.flatnonzero(A); rng = np.random.default_rng(SEED + i); M = np.zeros(nG, bool); M[gg[np.lexsort((rng.random(len(gg)), -mx[gg], -(a[gg] if s["pct"] else np.round(a[gg], 6))))][:TOPN]] = True; res[nm] = (A, M)
