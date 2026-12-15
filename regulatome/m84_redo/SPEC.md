@@ -141,3 +141,9 @@ The 9 TFs with fewer than 50 targets at |z| >= 2.5 are the 9 with more than one 
 Owner's request: the chr19 hub window without Hi-C map, loops and binding tracks; one row per top TF with its coordinated-binding edges, its ABC links and the knockdown fold change of each gene.
 - Top TFs: the 6 with the most Hi-C supported edges in the hub (ties: more edges with an ABC link of the same TF). Edge red = ABC link of the same TF along it, 5 kb rule. Links: all own-binding links with element and gene start in the window; darker = gene in the TF's top 1,000.
 - Bars at the gene start: log2 fold change, all cells, tested genes only, same scale in every row; full colour at |z| >= 2.5 (current benchmark z). Figure 3 files are only read.
+
+## Single knockdowns (m84_single_kd.py, m84_single_kd_plot.py, 2026-12-15)
+Owner's request: take single perturbed genes and see how the other genes respond.
+- E4F1, NRF1, NME2, CTCF (many targets), MAZ, EZH2, RBBP4 (middle), ZNF768 (few). Cells of all guide pairs of a target pooled, against all controls.
+- References outside the panel: only 9 other targets of the screen are on disk (cohesin genes of m26); the full screen would need a large download. Taken: the 4 with at least 150 cells and the largest SD of log2 fold change over control draws.
+- Per target: other genes, linked genes (top 1,000), 10 control draws with the same cell numbers and lanes; SD, genes beyond 1.25x, |z| >= 2.5 and 4, largest changes at control CP10k >= 1.
