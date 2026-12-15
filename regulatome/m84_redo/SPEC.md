@@ -79,3 +79,6 @@ Written before any number, at the owner's request: a percentile per TF in place 
 - links by share, links by reads x contact: percentile within the TF's links of the current rule (5 reads, share >= 0.02);
 - genes by summed share: the top part of the TF's current gene list.
 Peaks, promoters, contact and the share denominator stay as now. Genes rank by summed share. Values equal to the cutoff are kept. Same readouts as the cutoff sweep, no cap and top 1,000. 16 settings are compared, p values are not corrected.
+
+## Percentile cut by model (m84_percentile_cut.py, 2026-12-15)
+Written before any number. Per TF, rank its linked genes in the uncapped list by the gene score of the final rule (summed ABC share) and keep the top 75, 50, 25, 10, 5 % of that TF's own genes (rounded up) in place of a fixed 1,000. Old ABC, Binding-BC, denoised ATAC-BC on the same 69 TFs; Binding-BC also on all 77; a second Binding-BC ranking by summed reads x contact. The 26 TFs with the most targets separately. Readouts as in the cap table. The final rule stays.

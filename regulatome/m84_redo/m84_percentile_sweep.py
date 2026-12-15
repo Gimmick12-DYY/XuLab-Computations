@@ -1,5 +1,5 @@
 # m84: percentile cutoffs in place of fixed numbers, own-binding ABC model (SPEC.md, "Percentile cutoffs"). Diagnostic, the rule does not change.
-_u = open("/work/users/d/y/dyy12/XuLab/regulatome/m84_redo/m84_activity_sweep.py").read(); exec(_u[:_u.index('if __name__ == "__main__":')])
+_u = open("/work/users/d/y/dyy12/XuLab/regulatome/m84_redo/m84_activity_sweep.py").read(); _i = _u.index('\nif __name__ == "__main__":') + 1; exec(_u[:_i])
 KEEP = [75, 50, 25, 10]; WAY = {"elements by reads": "el", "links by share": "share", "links by reads x contact": "rxc", "genes by summed share": "gene"}; ST = {"current rule": None} | {f"{w}, top {k} %": (v, k) for w, v in WAY.items() for k in KEEP}
 def top(v, k): return v >= np.percentile(v, 100 - k) if len(v) else np.zeros(0, bool)
 def one(t):
@@ -16,4 +16,4 @@ def one(t):
         else: L = base.copy(); j = np.flatnonzero(base); L[j] = top((sh if w == "share" else N)[j], k); A, M, _ = lists(L)
         res[nm] = (A, M)
     return t, res, dict(TF=t, reads=sum(len(v) for v in Y.values()), links_now=int(base.sum()), genes_now=len(O0), median_share=float(np.median(sh[base])) if base.any() else np.nan, **{f"reads_floor_top{k}": v for k, v in floor.items()}, **{f"{n}: genes": int(v[0].sum()) for n, v in res.items()})
-if __name__ == "__main__": m = _u[_u.index('if __name__ == "__main__":'):]; a, b = m.index('    I = pd.DataFrame('), m.index('out = []\n'); m = m[:a] + '    I = pd.DataFrame([RS[t][1] for t in TFS]); print(I.describe().round(2).to_string()); ' + m[b:]; m = m.replace("sweep.csv", "percentile_sweep.csv").replace("current_rule_links.csv", "percentile_per_TF.csv").replace("lists.npz", "percentile_lists.npz").replace('"activity_cutoff_sweep"', '"percentile_cutoff_sweep"').replace('"own_binding_link_make_up"', '"percentile_genes_per_TF"').replace('if __name__ == "__main__":', "if True:"); exec(m)
+if __name__ == "__main__": m = _u[_i:]; a, b = m.index('    I = pd.DataFrame('), m.index('out = []\n'); m = m[:a] + '    I = pd.DataFrame([RS[t][1] for t in TFS]); print(I.describe().round(2).to_string()); ' + m[b:]; m = m.replace("sweep.csv", "percentile_sweep.csv").replace("current_rule_links.csv", "percentile_per_TF.csv").replace("lists.npz", "percentile_lists.npz").replace('"activity_cutoff_sweep"', '"percentile_cutoff_sweep"').replace('"own_binding_link_make_up"', '"percentile_genes_per_TF"').replace('if __name__ == "__main__":', "if True:"); exec(m)
