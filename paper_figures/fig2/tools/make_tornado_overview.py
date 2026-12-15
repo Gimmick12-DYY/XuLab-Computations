@@ -39,6 +39,10 @@ P = [
   "Own-first: raw CTCF 99%, ZNF777 67%, ZNF282 55%, ZIC2 48%, ZBTB7A 14%, MAZ 0%; diagonal p 0.003, without CTCF 0.017. Imputed p 0.75; without CTCF 0.71."),
  ("fig2_tornado_r25_imputeddiff_genome_signal", "18. Round 25 opposite, genome-wide: top 500 1 kb bins per TF from our imputed data only (no ChIP, no peak calls; bins in the top 5% of that TF's signal)",
   "Bulk ChIP does not fit: diagonal p 0.75; without CTCF 0.73. Bulk ChIP is nearly flat at these bins. Our raw and imputed columns are high because our data picked the sites."),
+ ("fig2_r26A_cells", "19. Round 26A: round 11 ChIP-differential sites, our raw data with each cell counted once per site",
+  "Own-first: CTCF 99%, ZNF777 69%, ZNF282 61%, ZIC2 58%, ZBTB7A 32%, MAZ 0%. Diagonal p 0.003; without CTCF 0.017, but 0.092 after removing read-heavy and bursty cells. Held-out sites: p 0.21 without CTCF."),
+ ("fig2_r26B_slope_6x6", "20. Round 26B: does our raw signal rise with bulk ChIP fold change at the matching TF?",
+  "Only CTCF rises (+0.07 log2 per fold-change group). Diagonal p 0.46; without CTCF 0.86."),
 ]
 try:
     F1 = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial Bold.ttf", 34); F2 = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial.ttf", 28)
