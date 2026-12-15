@@ -25,6 +25,14 @@ cluster is the usual cause of "unchanged output."
 
 ## Log (newest first)
 
+### 2026-12-15 — m84 Stage 1 benchmark moved to |z| >= 2.5
+- **Decision (Yuyang):** Stage 1 targets are now |z| >= 2.5 on the all-cell knockdowns. Links unchanged (top 1,000 genes per TF); the list cut is still open; Stage 2 on hold. The |z| >= 2 files stay.
+- **Benchmark:** 20,776 targets over 77 TFs (was 55,169), median 194 per TF, 68 TFs with 50 or more, 2.2x the control-cell count (was 1.6x), 7.9 % repeat in half splits. E4F1, NRF1, NME2, DNMT1 and ZNF746 hold 31 % of the targets.
+- **Three models, 69 TFs, top 1,000, precision / recall %, hits over random, own over swapped TF (p):** old ABC 2.7 / 7.9, 1.02, 1.05 (.19); own binding 2.8 / 9.3, 1.09, 1.04 (.12); denoised ATAC 2.7 / 7.6, 1.01, 1.06 (.17). Top 10 % per TF: 1.02, 1.15, 0.92 over random; own binding then misses all targets for 14 TFs. For own binding about half of the TFs are no better than random at either cut.
+- **ChIP-seq ABC, 19 TFs:** ChIP 2.4 / 9.9, 1.12, 1.12 (.007); own binding 1.03, 0.94 (.84); old ABC 1.03, 1.07 (.19).
+- **Caveat:** 14 target rules were compared before this one was chosen; p values are uncorrected and descriptive.
+- **Files:** regulatome/m84_redo/m84_stage1_z2p5.py; out and plots in stage1_z2p5/. Commit 121a8a3.
+
 ### 2026-12-15 — m84 Stage 1 checks: list length, stricter targets, ChIP-seq inputs in hg38, edges shared by several TFs
 - **Question:** Yuyang: are the lists too long, should the Perturb-seq targets be stricter, are all ChIP-seq inputs hg38, and how much of the coordinated binding does ABC support? Every plan committed before its numbers. All on |z| >= 2 all-cell knockdowns, 69 TFs, unless stated.
 - **Three models, top 1,000 genes, precision / recall %, hits over random:** old ABC 6.9 / 7.8, 1.02; own binding 7.0 / 9.0, 1.06; denoised ATAC 6.9 / 7.6, 1.02. A perfect 1,000-gene list would reach 87 % recall.
