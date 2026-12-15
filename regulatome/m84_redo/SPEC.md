@@ -136,3 +136,8 @@ The 9 TFs with fewer than 50 targets at |z| >= 2.5 are the 9 with more than one 
 - For these TFs: z averaged (now), all cells pooled (the formula of a one-pair TF), each pair alone; targets at |z| >= 2 / 2.5 / 3, the same from 200 control draws built the same way, correlation between pairs, own-gene knockdown. One-pair TFs for comparison. Pooling takes every cell of the TF, also from units under 25 cells.
 - The averaging counts as the cause if the control-draw SD is near 1 / sqrt(k) when averaged and near 1 when pooled.
 - Corrected matrix in a new file; the benchmark file is not changed; three models on both. The p value draws use the pooled z.
+
+## Hub browser, one row per TF (m84_hub_per_tf.py, 2026-12-15)
+Owner's request: the chr19 hub window without Hi-C map, loops and binding tracks; one row per top TF with its coordinated-binding edges, its ABC links and the knockdown fold change of each gene.
+- Top TFs: the 6 with the most Hi-C supported edges in the hub (ties: more edges with an ABC link of the same TF). Edge red = ABC link of the same TF along it, 5 kb rule. Links: all own-binding links with element and gene start in the window; darker = gene in the TF's top 1,000.
+- Bars at the gene start: log2 fold change, all cells, tested genes only, same scale in every row; full colour at |z| >= 2.5 (current benchmark z). Figure 3 files are only read.
