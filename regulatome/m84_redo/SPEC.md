@@ -109,3 +109,10 @@ Owner's decision, 2026-12-15: the Stage 1 target rule is now |z| >= 2.5 on the a
 - Tables: caps 250 to none, top 25 / 10 / 5 % per TF; hits over random; own over swapped TFs (10,000 permutations) for top 1,000 and the percentile cuts; the 26 TFs with the most targets at |z| >= 2, kept the same; ChIP pooled with and without CTCF.
 - Benchmark: targets, control-cell count, share repeating in half splits. Candidate list cuts (top 25 and 10 %) drawn for a decision on the list rule; the cut is not chosen here.
 The rule was chosen after 14 target rules had been compared, so p values are descriptive.
+
+## Fold change distribution (m84_fold_change_noise.py, m84_fold_change.py, 2026-12-15)
+Question (owner): is the fold change distribution so wide that random genes look like the linked ones? Diagnostic, no rule changes.
+- Fold change per TF and gene = (knockdown CP10k + 0.1) / (control CP10k + 0.1), all cells, log2, 77 TFs, tested genes without the TF's own gene.
+- Linked = own binding, top 1,000. Random = not-linked tested genes of the same TF: all of them for the curves, 1,000 draws of equal size for the ranges; a second set of draws with the same expression (20 bins of control CP10k) as a side line, because linked genes may be expressed higher.
+- Control cells only = the 10 draws of control cells with each TF's cell numbers, against the other controls.
+- Mean, SD, percentiles, shares beyond 1.25x, 1.5x, 2x; also for control CP10k >= 1 and < 1, per TF, and for the 26 TFs with the most targets at |z| >= 2.
