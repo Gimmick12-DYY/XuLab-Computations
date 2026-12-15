@@ -158,3 +158,6 @@ Why: own-binding top 1,000 genes had 1.09x the targets of plain random genes, bu
 - Every Stage 1 list (69 TFs: top 1,000, 25, 10, 5 %; 26 TFs: top 1,000, 10 %; 19 / 18 / 11 ChIP-seq TFs: top 1,000), targets |z| >= 2.5 and >= 2. Random = tested genes outside the list, 1,000 draws, plain and matched in 20 bins of control CP10k within the TF. Reported: hits, ratio to the mean of the draws with the range from the 2.5 and 97.5 % draws.
 - Own against swapped lists (10,000 permutations): also with hits divided by the number expected from the expression bins of the knocked-down TF.
 - Added as a sheet to stage1_z2p5.xlsx; nothing else in it changes.
+
+## Corrected matrix from here on (2026-12-15)
+The 9 TFs with several guide pairs had their z averaged over pairs, which makes a fixed cutoff stricter. Single knockdowns, ChIP-seq boxes, hub browser, expression-matched random and p values use out/guide_pooling/benchmark_all_cells_guides_pooled.npz (cells pooled; 22,304 targets at |z| >= 2.5) and pooled_fold_changes.npz (same for fold change, written by m84_single_kd.py). The old matrix is kept; plots already made are not redone.

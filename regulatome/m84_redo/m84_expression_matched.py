@@ -1,5 +1,5 @@
 # m84 (SPEC.md, "Random genes with the same expression, all models"): hits of every Stage 1 list against random tested genes, plain and with the same control expression; own against swapped lists with the same correction.
-s = open("/work/users/d/y/dyy12/XuLab/regulatome/m84_redo/m84_stage1_z2p5.py").read(); exec(s[:s.index("G = {\"69 TFs\"")]); C = D["control"]; ND = 1000; NB = 20; tl = list(TF)
+s = open("/work/users/d/y/dyy12/XuLab/regulatome/m84_redo/m84_stage1_z2p5.py").read(); exec(s[:s.index("G = {\"69 TFs\"")]); M8 = np.load(f"{R}/m84_redo/out/guide_pooling/benchmark_all_cells_guides_pooled.npz", allow_pickle=True); Z = np.where(OK, np.abs(np.nan_to_num(M8["Z"])), 0); T2, T = OK & (Z >= 2), OK & (Z >= ZC); assert T.sum() == 22304; C = np.load(f"{R}/m84_redo/out/guide_pooling/pooled_fold_changes.npz", allow_pickle=True)["control"]; ND = 1000; NB = 20; tl = list(TF)
 L = np.load(f"{R}/m85_weak_signal/out/hg38_fix/chip_abc_lists.npz", allow_pickle=True); CH = {k.split("|")[1]: L[k] for k in L.files if k.startswith(("a3", "b "))}; assert len(CH) == 19; CM = np.zeros_like(OK)
 for t, v in CH.items(): CM[tl.index(t)] = (v > 0) & OK[tl.index(t)]
 BIN = np.full(OK.shape, -1)
