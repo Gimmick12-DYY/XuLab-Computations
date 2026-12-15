@@ -25,10 +25,22 @@ cluster is the usual cause of "unchanged output."
 
 ## Log (newest first)
 
+### 2026-12-15 — m84 Stage 1 checks: list length, stricter targets, ChIP-seq inputs in hg38, edges shared by several TFs
+- **Question:** Yuyang: are the lists too long, should the Perturb-seq targets be stricter, are all ChIP-seq inputs hg38, and how much of the coordinated binding does ABC support? Every plan committed before its numbers. All on |z| >= 2 all-cell knockdowns, 69 TFs, unless stated.
+- **Three models, top 1,000 genes, precision / recall %, hits over random:** old ABC 6.9 / 7.8, 1.02; own binding 7.0 / 9.0, 1.06; denoised ATAC 6.9 / 7.6, 1.02. A perfect 1,000-gene list would reach 87 % recall.
+- **List length:** uncapped lists are no better than random (1.00, median 5,524 genes). Stricter peak, read or share cutoffs do not lift uncapped lists above 1.02. Cutting each own-binding list to its top 10 % gives 1.10 (median 553 genes; swap p 0.034, not corrected). No change of rule yet.
+- **Stricter targets (14 rules):** |log2FC| >= 1.5 leaves 2 targets, 1.5x leaves 799 (median 2 per TF, 1.8 times chance, weakly expressed genes). |z| >= 3 leaves 7,975 (median 49, 38 TFs with 50 or more, 3.8 times chance against 1.6 now). The models do not separate at |z| >= 3 (1.10, 1.09, 1.06). Suggested |z| >= 3; waiting for a decision.
+- **Genome versions:** two ChIP peak files were hg19 (GEO: GRCh37): ZNF282 GSM2466516, peaks called again from the hg38 reads, and ZNF79 GSM2466669, left out. The other 23 peak files and 7 read files are hg38 by repository record, header and peaks past the hg19 chromosome ends. MLX, RELA, PCGF6, HP1, WIZ and ZNF644 ChIP peaks are almost never in HEK293T open chromatin, so those inputs are weak or not comparable.
+- **ChIP-seq as ABC input, 19 TFs, peak signal:** 6.6 / 9.4 %, 1.06 over random, own against swapped TFs 1.06 (p 0.016); own binding 6.4 / 8.1 %, 1.06, swap 0.97 (p 0.79); old ABC 1.01. On the 11 TFs with 25 % or more of their ChIP peaks in ATAC (chosen afterwards): ChIP 1.09, swap 1.08 (p 0.007); own 1.03, 0.98.
+- **chr19 hub, each edge counted once:** 18 of 50 edges (36 %) have an own-binding link of the same TF, 7 with the top 1,000, 0 with old ABC. 41 edges have one TF, 9 have two or more; of those 5 are supported by at least one of their TFs, 2 by all. All hub edges: 801 of 8,017 (10 %). The matched comparison of m81 shows no enrichment. Units: 66 and 9,227 are region pairs, 63 and 8,638 edge-TF pairs.
+- **Decision:** Stage 2 is on hold until Stage 1 is finished; CV of fold change is not a Stage 1 result (Yuyang).
+- **Files:** regulatome/m84_redo/out/three_models, out/target_rules, out/edge_multiplicity; m85_weak_signal/out/hg38_fix, out/build_check. Jobs 13340365, 13341503, 13341769, 13342096, 13342277, 13342278, 13343468, 13343743.
+
 ### 2026-12-15 — m85 Why the Figure 5 signal is weak: ChIP-seq as ABC activity, bulk knockdowns, reproducible targets, read depth
 - **Question:** Yuyang: is the weak overlap due to Perturb-seq, to our shallow binding data, or both? Plan committed before numbers (816d99c); the peak agreement check was added after the ChIP numbers (4feb732).
 - **Perturb-seq:** random control cells of the same number give about 35,000 TF-gene pairs at |z| >= 2, the knockdowns 55,169. 9 of 77 TFs have more than twice chance. 3,850 pairs reproduce in at least 10 of 20 half splits (median 12 genes per TF, 64 % in five TFs).
 - **Own links by knockdown strength (genes at |z| >= 2):** strongest third 11.6 % vs base 10.2 (real / swapped 1.06, p 0.02), middle 5.8 vs 5.7, weakest 2.6 vs 3.1. Gap vs number of changed genes rho 0.48, vs reads 0.18 (p 0.12). On reproducible targets 0.59 vs 0.45 % (swap 1.12, p 0.18).
+- **Correction (same day):** the ZNF282 and ZNF79 ChIP peak files were hg19. The peak-based ChIP numbers below are replaced by the 19-TF numbers in the entry above; read-based numbers on our elements stand.
 - **ChIP-seq as activity:** 6 TFs with reads 7.2 % on ChIP peaks, 7.8 % on our elements, own 6.8, current 6.5; the gain is CTCF (19.6 vs random 12.3; own 11.7). Without CTCF 5.5 and 5.5 vs own 5.8. 14 TFs with peak files only 6.3, own 6.2.
 - **Bulk knockdowns:** RELA siRNA (GSE1676) shares 21 targets with our RELA knockdown, 28.5 expected; ZNF507 knockout (GSE172285) leaves 2 usable targets. Neither can decide.
 - **Read depth:** half the reads keep 60 % of the top 1,000 genes, a quarter 40 % (10 deepest TFs); mean gap 1.43, 1.26, 0.77 points.
