@@ -28,4 +28,16 @@ def counts(q, name):  # target genes of the knockdown over linked genes of the t
         for x, t in zip(ax, ("Perturb-seq\ntarget genes", "Linked genes")): x.set_ylabel(t, fontsize=fs); x.yaxis.set_major_formatter(matplotlib.ticker.StrMethodFormatter("{x:,.0f}")); x.tick_params(axis="y", labelsize=fs * .85, width=.8 * z, length=4 * z); x.tick_params(axis="x", length=0); x.set_xlim(-.7, len(q) - .3); [v.set_linewidth(.8 * z) for v in x.spines.values()]
         ax[1].set_ylim(0, 1000); ax[1].legend(frameon=False, fontsize=fs * .85, loc="lower right", bbox_to_anchor=(1, 1), ncol=3, borderaxespad=.1); ax[1].set_xticks(y, q.TF, rotation=90, fontsize=ft); f.align_ylabels(ax); f.tight_layout(); [f.savefig(f"{PL}/{name}_{mode}.{e}", dpi=200 if mode == "slide" else 600) for e in ("png", "pdf", "svg")]; plt.close(f)
 counts(a, "per_tf_target_gene_counts"); counts(Q, "per_tf_target_gene_counts_all_77_TFs")
+def vert(q, name, left, right, xl, title=None):  # tall and narrow, TFs down the side, three of them fit on one slide; png only
+    f, ax = plt.subplots(1, 2, figsize=(4.4, 7.4), sharey=True); y = np.arange(len(q))
+    for x, bars, t, m in zip(ax, (left, right), *xl):
+        h = .74 / len(bars)
+        for k, (c, col, lb) in enumerate(bars): x.barh(y + (k - (len(bars) - 1) / 2) * h, q[c].fillna(0), h, color=col, lw=0, label=lb)
+        x.set_xlim(0, m); x.set_xlabel(t, fontsize=11); x.tick_params(axis="x", labelsize=9, width=.7, length=3); x.tick_params(axis="y", length=0); [v.set_linewidth(.7) for v in x.spines.values()]; x.xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(4)); x.xaxis.set_major_formatter(matplotlib.ticker.StrMethodFormatter("{x:,.0f}"))
+    ax[0].set_yticks(y, q.TF, fontsize=6.2); ax[0].set_ylim(len(q) - .4, -.6)
+    if title: f.suptitle(title, fontsize=13, y=.995)
+    if len(right) > 1: H, B_ = ax[1].get_legend_handles_labels(); f.legend(H, B_, frameon=False, fontsize=8.5, loc="upper center", ncol=3, columnspacing=1, handlelength=1.2, bbox_to_anchor=(.55, 1.0))
+    f.subplots_adjust(left=.165, right=.97, top=.955, bottom=.075, wspace=.1); f.savefig(f"{PL}/{name}_vertical.png", dpi=300); plt.close(f)
+for m, v in MOD.items(): vert(a, f"per_tf_precision_recall_{m}", [(f"{m} precision %", v[1], None)], [(f"{m} recall %", v[1], None)], (("Precision (%)", "Recall (%)"), (YM["precision"], YM["recall"])), v[2])
+vert(a, "per_tf_target_gene_counts", [("perturbseq_targets", "#C8553D", None)], [(f"{m} list size", v[1], v[2]) for m, v in MOD.items()], (("Perturb-seq\ntarget genes", "Linked genes"), (3400, 1050)))
 pd.set_option("display.width", 250); pd.set_option("display.max_columns", 40); print(S.round(3).to_string(index=False)); print("version", best, "| added TFs", b.TF.tolist(), "| no list", P[~P.TF.isin(a.TF) & ~P.TF.isin(b.TF)].TF.tolist()); print(Q[["TF"] + [f"{m} {k}" for m in MOD for k in ("list size", "precision %", "recall %")]].round(2).to_csv(sep="\t", index=False)); print("done")
