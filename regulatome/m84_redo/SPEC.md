@@ -99,3 +99,6 @@ Written before any number, at the owner's request ("more stringent on the Pertur
 
 ## ChIP-seq ABC per TF (m84_chip_abc_per_tf.py, 2026-12-15)
 Lists of m85 amendment 2 (19 TFs, hg38): ChIP-seq ABC = peak strength of the ChIP peaks as activity for all 19 (variants a3 and b). Per TF precision and recall beside Binding-BC and old ABC, one vertical figure. Pooled, random and swap numbers for all 19, without CTCF, and for the TFs with at least 25 % of their ChIP peaks in HEK293T ATAC peaks (11 TFs, peaks of all files of a TF together). That last split was chosen after the 19-TF result and the genome version check, so it is exploratory. Also the two read-based variants for the six TFs with reads.
+
+## Candidate list rule: top 10 % of each TF's linked genes (m84_candidate_top10.py, 2026-12-15)
+For the owner to look at before choosing a rule; the rule stays top 1,000 genes and |z| >= 2. Own binding, old ABC and denoised ATAC-BC; list = the top 10 % of a TF's linked, tested genes by summed ABC share. Per-TF precision and recall on targets |z| >= 2 and |z| >= 3, 69 TFs in the order of the existing plots, x axes equal across the models. At |z| >= 3 TFs with fewer than 50 targets are drawn lighter. Pooled: top 1,000, top 25 %, top 10 % by |z| >= 2, 2.5, 3. These cells were seen in earlier sweeps of the same day, so this is a display and not a new test.
