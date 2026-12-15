@@ -18,6 +18,7 @@ def prom(t):  # per gene the largest signal of a summit within 1 kb of its start
 M = {k: np.zeros_like(OK) for k in ("ChIP-seq ABC", "Binding-BC", "Old ABC", "ChIP-seq promoter peak, top 200", "All genes with a ChIP-seq promoter peak")}; np_ = {}
 for i in ix:
     t = TF[i]; M["ChIP-seq ABC"][i] = (CH[t] > 0) & OK[i]; M["Binding-BC"][i] = L0[i]; M["Old ABC"][i] = B0[i]; a = np.where(OK[i], prom(t), 0); k = np.flatnonzero(a > 0); np_[t] = len(k); M["All genes with a ChIP-seq promoter peak"][i][k] = True; M["ChIP-seq promoter peak, top 200"][i][k[np.argsort(-a[k], kind="stable")[:200]]] = True
+np.savez_compressed(f"{O}/chip_promoter_sets.npz", tfs=TF, top200=M["ChIP-seq promoter peak, top 200"], any_peak=M["All genes with a ChIP-seq promoter peak"])
 def run(S, ex, seed):  # S linked genes; random genes from OK and not ex
     rng = np.random.default_rng(seed); P, rows, B = {k: [] for k in "x p s zx zp zs".split()}, [], {}
     for i in ix:

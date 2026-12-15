@@ -161,3 +161,7 @@ Why: own-binding top 1,000 genes had 1.09x the targets of plain random genes, bu
 
 ## Corrected matrix from here on (2026-12-15)
 The 9 TFs with several guide pairs had their z averaged over pairs, which makes a fixed cutoff stricter. Single knockdowns, ChIP-seq boxes, hub browser, expression-matched random and p values use out/guide_pooling/benchmark_all_cells_guides_pooled.npz (cells pooled; 22,304 targets at |z| >= 2.5) and pooled_fold_changes.npz (same for fold change, written by m84_single_kd.py). The old matrix is kept; plots already made are not redone.
+
+## More spread measures (m84_spread.py, 2026-12-15)
+- Beside the CV: SD and median absolute deviation of log2 fold change, and mean |z|. Every set against 1,000 random draws with the same control expression (20 bins; the default comparison from now on) and against plain random draws. Corrected matrix.
+- Sets: own binding, old ABC, denoised (top 1,000 and top 10 %; 69 TFs and the 26 with most targets); ChIP-seq ABC, own binding, old ABC on the 19 ChIP-seq TFs; ChIP-seq promoter peaks, top 200.
