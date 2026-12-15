@@ -177,3 +177,6 @@ Links and bars were at the same gene start, but the element end of a link looked
 
 ## Gene start against the main transcript (m84_gene_start.py, 2026-12-15)
 The ABC models use one start per gene (GENCODE 46 gene record). Compared, strand aware, with the MANE Select start in GENCODE 50 (Ensembl canonical where a gene has none): share of genes off by more than 0.5, 1, 5, 20 kb, direction, all ABC genes and tested genes. Then share of such genes in the own-binding top 1,000 lists (69 TFs) and recall / precision at |z| >= 2.5 for genes off by > 1 kb and genes within 500 bp. No links are rebuilt.
+
+## Promoter test with the main transcript start (m84_own_promoter_mane.py, 2026-12-15)
+The promoter test with our own peaks, with the MANE Select start of GENCODE 50 (Ensembl canonical where a gene has none; genes without either left out). All else the same: peak within 1 kb, top 200, corrected matrix, 1,000 matched random draws. Reported next to the first version.
