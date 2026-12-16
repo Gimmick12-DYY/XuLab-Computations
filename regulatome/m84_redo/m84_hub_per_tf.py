@@ -5,13 +5,15 @@ from pathlib import Path
 NT = 6; W0_, W1_ = 430000, 1950000; PLO = f"{R}/m84_redo/plots/own_top1000/hubs"; OD = f"{R}/m84_redo/out/own_top1000/hubs/per_tf"; [os.makedirs(x, exist_ok=True) for x in (PLO, OD)]; F3 = Path(f"{R}/../paper_figures/figure3")
 Z19 = pd.read_csv(f"{OUTD}/chr19_edge_TF.tsv", sep="\t"); SU = "same|own, all links"; Z19 = Z19[Z19[SU].isin([True, False])]; M8 = np.load(f"{R}/m84_redo/out/guide_pooling/benchmark_all_cells_guides_pooled.npz", allow_pickle=True); Q = np.load(f"{R}/m84_redo/out/target_rules/target_rules.npz", allow_pickle=True); T8 = list(M8["tfs"].astype(str)); G8 = M8["genes"].astype(str); assert (G8 == np.array(UG[:len(G8)]).astype(str)).all() and (Q["tfs"].astype(str) == np.array(T8)).all()
 PF = np.load(f"{R}/m84_redo/out/guide_pooling/pooled_fold_changes.npz", allow_pickle=True)["lfc"]; cnt = Z19.groupby("TF").agg(edges=("se", "size"), red=(SU, "sum")).reset_index(); cnt["kd"] = cnt["TF"].isin(T8); cnt = cnt.sort_values(["edges", "red", "TF"], ascending=[False, False, True]); print("@@EDGES"); print(cnt.to_string(index=False)); TOP = list(cnt[:NT].sort_values(["red", "edges", "TF"], ascending=[False, False, True])["TF"]); rk = np.load(f"{R}/m84_redo/out/list_rules/ranks.npz", allow_pickle=True)
+def pull_(t): E = edges(t); return t, links(t)[1]["own, all links"], E[E["se"] >= 0]
 def match_(t):  # the links that make an edge of the same TF matched: element on one end, gene start within 5 kb of the other end (rule of support() in m84_edge_multiplicity.py)
-    g, s_, e_ = links(t)[1]["own, all links"]; E = edges(t); E = E[E["se"] >= 0]; o = []
+    (g, s_, e_), E = DL[t]; o = []
     for q in E.itertuples():
         for (a, b), (c, d) in (((q.s1, q.e1), (q.s2, q.e2)), ((q.s2, q.e2), (q.s1, q.e1))):
             for j in np.flatnonzero((cc[g] == q.c) & (s_ < b) & (e_ > a) & (tp[g] < d + W5) & (tp[g] + 1 > c - W5)): o.append((t, q.se, int(s_[j]), int(e_[j]), int(g[j])))
     return pd.DataFrame(sorted(set(o)), columns=["TF", "se", "s", "e", "g"])
-with Pool(4) as p_: ML = pd.concat(p_.map(match_, sorted(Z19["TF"].unique())), ignore_index=True)
+with Pool(4) as p_: DL = {t: (a, b) for t, a, b in p_.map(pull_, sorted(Z19["TF"].unique()))}
+ML = pd.concat([match_(t) for t in DL], ignore_index=True)
 hv = set(zip(ML["TF"], ML["se"])); assert hv == set(zip(Z19["TF"][Z19[SU]], Z19["se"][Z19[SU]])), "matched edges differ from the overlap table"; print("distinct edges", Z19["se"].nunique(), "matched", len({x for _, x in hv}), "TF-edge pairs", len(Z19), "matched", len(hv)); assert (Z19["se"].nunique(), len({x for _, x in hv})) == (50, 18)
 mid_ = lambda q: sum(map(int, q.split(":")[1].split("-"))) / 2; inw = (cc[:n] == "chr19") & (tp[:n] >= W0_) & (tp[:n] <= W1_); DT, OUTR, GR_ = {}, [], []; RK = {t: {(int(x), int(y), int(j)) for x, y, j in zip(q["s"], q["e"], q["g"])} for t, q in ML.groupby("TF")}
 for t in TOP:
@@ -32,7 +34,7 @@ for t in TOP: print("@@D", t); print(", ".join(f"{g_} {x / 1e3:.1f} {v:+.2f}{'*'
 OUTR = pd.DataFrame(OUTR); GR_ = pd.concat(GR_); print("@@ROWS"); print(OUTR.to_csv(sep="|", index=False)); OUTR.to_csv(f"{OD}/rows.tsv", sep="\t", index=False); GR_.round(4).to_csv(f"{OD}/gene_fold_changes.tsv", sep="\t", index=False)
 J_ = pd.DataFrame(__import__("json").load(open(F3 / "source_data/se_refseq_select.json"))["ncbiRefSeqSelect"]); RT = {x.name2: (x.txStart if x.strand == "+" else x.txEnd) for x in J_.itertuples()}; TE = sorted({(int(a), b) for a, b in zip(GR_["TSS"], GR_["gene"])}); print("@@TSS gene, position used for links and bars, RefSeq Select start, difference"); [print(b, a, RT.get(b), None if b not in RT else a - RT[b]) for a, b in TE if b not in RT or abs(a - RT[b]) > 500]; print("tested genes", len(TE), "closest pairs (bp):", sorted((TE[i + 1][0] - TE[i][0], TE[i][1], TE[i + 1][1]) for i in range(len(TE) - 1))[:8])
 HITG = set(GR_["gene"][GR_["hit"]]); tp_old = tp.copy(); [tp.__setitem__(j, RT[UG[j]]) for j in np.flatnonzero(inw) if UG[j] in RT and abs(tp[j] - RT[UG[j]]) > 500]  # check only: same links, gene starts of this window moved to RefSeq Select
-with Pool(4) as p_: MR = pd.concat(p_.map(match_, sorted(Z19["TF"].unique())), ignore_index=True)
+MR = pd.concat([match_(t) for t in DL], ignore_index=True)
 tp[:] = tp_old; h2 = set(zip(MR["TF"], MR["se"])); print("@@RefSeq starts: edges matched", len({x for _, x in h2}), "of 50; TF-edge pairs", len(h2), "; lost", sorted(hv - h2), "; gained", sorted(h2 - hv)); print(MR[[(a, b) not in hv for a, b in zip(MR["TF"], MR["se"])]].assign(gene=lambda q: [UG[j] for j in q["g"]]).to_string(index=False)); [print("edge", k, SEE.reg_a[k], SEE.reg_b[k]) for k in (0, 49, 52)]
 LIM = max(.5, GR_["lfc"].abs().max() * 1.05); print("largest |log2 fold change|", round(LIM / 1.05, 3), "genes passing in any row", sorted(HITG))
 CT_ = dict(HOXC9="#8C5A2B", ETS2="#B0307A", FLYWCH1="#1F7A8C", ZNF746="#4A4E9E", RBBP4="#2F6B3A"); RED, GREY, BLUE, LB, UP, DN, UPp, DNp = "#C8553D", "#BDBDBD", "#24508F", "#B4C3D6", "#C8553D", "#3B6FB6", "#EBC2B8", "#BBCDE6"
