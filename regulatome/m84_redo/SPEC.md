@@ -224,3 +224,6 @@ Change, 2026-12-16 (Yuyang): matched ABC links blue, edges red, all other links 
 
 ## The 10 usable TFs, one by one (m84_ten_tfs.py, 2026-12-16, written before any number)
 Asked by Yuyang: how do we perform on the 10 TFs with 50 or more FDR 10 % targets? Top 1,000 lists of the three models and the ChIP-seq links (5 of the 10), hits at |z| >= 2.5 and FDR 10 %, against random genes of the same expression (default) and plain, per TF, pooled, and pooled without NRF1; own against swapped lists.
+
+## CV on the 10 usable TFs (m84_ten_tfs_cv.py, 2026-12-16, written before any number)
+Asked by Yuyang. CV (SD / mean, ddof 1) of the fold changes of our top 1,000 and, for the 5 TFs with ChIP-seq, the ChIP-seq links, against 1,000 plain and 1,000 expression-matched random sets of the same size, per TF and pooled. Hits of ChIP-seq against ours directly: Fisher test on the 4 TFs where both lists have 1,000 genes.
