@@ -211,3 +211,11 @@ Addition before any number was read: a box of control cells posing as knockdowns
 
 ## Hub browser, change 2026-12-16 (Yuyang): ABC links matched to the edges highlighted
 Edge and link of the same TF are paired by the rule of the 36 % (one end within 5 kb of the gene start, the linked element on the other end, all Binding-BC links) and share one red; every other link faded, no top 1,000 emphasis. New first row with all 50 edges. Must reproduce 18 of 50 matched edges. Rows ordered by matched edges.
+
+## Boxes with sgRNA dose (m84_dose_fit.py, m84_dose_boxes.py, 2026-12-16, written before any number)
+Asked by Yuyang after Santinha et al. 2023 (Nature): knockdown strength as a continuous value, sgRNA expression as its proxy. Both box plots again with a dose fold change; binary versions stay; the benchmark (|z| >= 2.5, all cells) is not changed.
+Dose d = log((sgRNA UMI of the cell + 1) / total UMI), both sgRNAs of a pair added, minus the median of the control cells of the same lane.
+Own-gene check, 77 TFs: Spearman of d with the own gene (CP10k over control), Poisson slope of the own gene on d (offset total UMI, quasi-Poisson p), its slope in control cells, own gene left in the lowest and highest third of d. If it does not fall with d for most TFs, say so.
+Model per TF and gene: Poisson, offset log total UMI, terms knockdown K, d, K x d. It separates into one fit for knockdown and one for control cells, solved exactly from sums, so all control cells of the same lanes are used (lane weights as in the knockdown) and no sample of 20,000 is needed. Quasi-Poisson dispersion per gene from all cells.
+Readouts: (a) fitted knockdown over fitted control CP10k, both + 0.1, at the 90 % point of d of that TF's cells; (b) z of K x d; (c) the binary fold change as before. Noise: 20 draws of control cells posing as each knockdown (same lanes, same number, own d), same fit.
+Compared: ChIP-seq, ours, plain random (same draws as the binary plot), 19 TFs and the 10 FDR TFs: CV, share beyond 1.25x, share with |z| of K x d >= 2.5. Better means further outside the random range than the binary version, not a wider box.
