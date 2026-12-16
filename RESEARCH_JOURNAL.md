@@ -25,6 +25,14 @@ cluster is the usual cause of "unchanged output."
 
 ## Log (newest first)
 
+### 2026-12-16 — m84 Our promoter signal, cell choice, and boxes of ChIP-seq, ours and random
+- **Promoter signal (19 TFs with ChIP-seq):** 13.0 % of the ChIP-seq top 200 promoter genes have one of our peaks (matched random 10.4 %). Spearman of our reads with ChIP-seq -0.03 to 0.28, about 0 once the reads of the other 78 TFs are accounted for. Median TF 656,351 reads, 2 own reads at the typical promoter, so low depth may hide agreement.
+- **Ranking by own reads over the other TFs or ATAC:** 19 ChIP TFs 0.90x and 1.02x; 10 TFs with FDR targets 1.28x and 1.29x, carried by NRF1 (without it 1.14x, 0.96-1.36). NRF1 alone: 24-29 % respond against 13-15 %. Main transcript (MANE) starts do not change the promoter test.
+- **Cell choice (side test, benchmark unchanged):** controls matched on sgRNA 2.8x targets over control, escapers removed 2.4x, all cells 2.1x (77 TFs). Escaper removal repeats best (26 strong TFs: 28 % of targets in the other half of the cells, 15 % for as many random cells). Mixscape-style call not usable: 5-25 % responders among control cells. Binding-BC top 1,000 stays 0.97-1.05x matched random in every version.
+- **Boxes (asked by Yuyang):** fold change boxes of ChIP-seq, our and random genes look alike; the share of responding genes separates them (promoter peaks 5.1 %, 2.4 %, 2.6 %).
+- **Open:** whether the 10 TFs with FDR targets become the main benchmark.
+- **Files:** regulatome/m84_redo: m84_promoter_signal.py, m84_promoter_signal_loo.py, m84_own_promoter_mane.py, m84_cell_choice.py, m84_cell_choice_lists.py, m84_boxes_chip_ours_random.py.
+
 ### 2026-12-15 — m84 Binding-BC links do no better than random genes of the same expression; ChIP-seq promoter peaks do
 - **Correction:** the 1.09x gain of own binding over random at |z| >= 2.5 (entry below) was expression. Linked genes are more highly expressed, and such genes pass the z cutoff more often. Against random genes with the same control expression (20 bins, 1,000 draws): own binding 0.98x (0.95-1.03), old ABC 0.96x, denoised 0.96x (69 TFs, top 1,000). Best case, 26 TFs and top 10 %: 1.05x (0.99-1.11). Matched random is the default comparison from now on.
 - **Corrected matrix:** the 9 TFs with several guide pairs had their z averaged over pairs, which shrinks the z to 0.7 of its spread and left them 5-16 targets. With cells pooled: 22,304 targets (was 20,776), all 77 TFs with 50 or more. Comparison of the models unchanged. New file out/guide_pooling/benchmark_all_cells_guides_pooled.npz, old one kept. Two pairs of one TF hardly agree (r -0.02 to 0.08).
