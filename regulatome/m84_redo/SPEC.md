@@ -221,3 +221,6 @@ Readouts: (a) fitted knockdown over fitted control CP10k, both + 0.1, at the 90 
 Compared: ChIP-seq, ours, plain random (same draws as the binary plot), 19 TFs and the 10 FDR TFs: CV, share beyond 1.25x, share with |z| of K x d >= 2.5. Better means further outside the random range than the binary version, not a wider box.
 
 Change, 2026-12-16 (Yuyang): matched ABC links blue, edges red, all other links grey and visible, also in the first row.
+
+## The 10 usable TFs, one by one (m84_ten_tfs.py, 2026-12-16, written before any number)
+Asked by Yuyang: how do we perform on the 10 TFs with 50 or more FDR 10 % targets? Top 1,000 lists of the three models and the ChIP-seq links (5 of the 10), hits at |z| >= 2.5 and FDR 10 %, against random genes of the same expression (default) and plain, per TF, pooled, and pooled without NRF1; own against swapped lists.
