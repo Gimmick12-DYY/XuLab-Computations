@@ -203,3 +203,6 @@ Change, 2026-12-16 (Yuyang): promoter-peak boxes and their table removed from th
 Change, 2026-12-16 (Yuyang): the random box is plain random (as many tested genes as our list, in neither list, any expression); random genes of the same expression stay in the table.
 
 Change, 2026-12-16 (Yuyang): TFs along the x axis, CV of each box on top. Numbers unchanged.
+
+## Boxes: all genes per knocked-down TF (m84_boxes_all_genes.py, 2026-12-16)
+Asked by Yuyang: the usual spread of the Perturb-seq data. Fold change of every tested gene (own gene out), one box per TF, 77 TFs, widest CV first, all pooled on the left; CV on top. Same measure, whiskers and matrix as the side by side boxes.
