@@ -227,3 +227,6 @@ Asked by Yuyang: how do we perform on the 10 TFs with 50 or more FDR 10 % target
 
 ## CV on the 10 usable TFs (m84_ten_tfs_cv.py, 2026-12-16, written before any number)
 Asked by Yuyang. CV (SD / mean, ddof 1) of the fold changes of our top 1,000 and, for the 5 TFs with ChIP-seq, the ChIP-seq links, against 1,000 plain and 1,000 expression-matched random sets of the same size, per TF and pooled. Hits of ChIP-seq against ours directly: Fisher test on the 4 TFs where both lists have 1,000 genes.
+
+## Perturb-seq workbook (m84_export_meta.py, m84_export.py, 2026-12-16)
+Asked by Yuyang: the knockdown data as one Excel file. 77 TFs by tested genes, corrected all-cell matrix: fold change (both orientations), log2 fold change, z, FDR, knockdown and control CP10k, per-TF table, notes. Own gene blank in its own column. Export only, no new numbers.
