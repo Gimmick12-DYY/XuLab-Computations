@@ -201,3 +201,5 @@ Asked by Yuyang: boxes with ChIP-seq, our data and random genes side by side. Th
 Change, 2026-12-16 (Yuyang): promoter-peak boxes and their table removed from this figure set; link lists only.
 
 Change, 2026-12-16 (Yuyang): the random box is plain random (as many tested genes as our list, in neither list, any expression); random genes of the same expression stay in the table.
+
+Change, 2026-12-16 (Yuyang): TFs along the x axis, CV of each box on top. Numbers unchanged.
