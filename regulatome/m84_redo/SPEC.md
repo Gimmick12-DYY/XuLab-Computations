@@ -230,3 +230,13 @@ Asked by Yuyang. CV (SD / mean, ddof 1) of the fold changes of our top 1,000 and
 
 ## Perturb-seq workbook (m84_export_meta.py, m84_export.py, 2026-12-16)
 Asked by Yuyang: the knockdown data as one Excel file. 77 TFs by tested genes, corrected all-cell matrix: fold change (both orientations), log2 fold change, z, FDR, knockdown and control CP10k, per-TF table, notes. Own gene blank in its own column. Export only, no new numbers.
+
+## Binding x histone marks (m84_histone_build.py, m84_histone_eval.py, 2026-12-16, written before any number)
+Asked by Yuyang after a question of his PI: multiply the binding data by H3K27ac and by H3K27me3, so that repressive TFs are not missed. Comparison only; benchmark, Binding-BC links and delivered plots stay.
+- Same as Binding-BC in all versions: elements (the TF's q <= 0.05 peaks and all promoters), Hi-C contact, genes and gene starts, share = activity x contact over the sum for the gene, links with share >= 0.02 and >= 5 own reads, top 1,000 genes per TF by summed share (ties by own reads, then random).
+- Activity: Binding-BC = own reads per million. Binding x H3K27ac = sqrt(own x H3K27ac). Binding x H3K27me3 = sqrt(own x H3K27me3). Binding x both marks = sqrt(own x (H3K27ac + f x H3K27me3)), f sets the H3K27me3 total over the union of all TFs' elements equal to the H3K27ac total. Marks = reads overlapping the element, per million; no pseudocount, zero reads give activity 0. Reported: elements and Binding-BC links lost for that reason, peaks with any H3K27me3 read.
+- H3K27ac: SRX18002015/16 as in the ABC. H3K27me3: none on Longleaf; planned GSE293622 (HEK293T wild type, 2 replicates with inputs), same processing. Needs the owner's yes; the H3K27ac version runs first.
+- m81 already had sqrt(own x H3K27ac) (A-ownK27) among its 6 versions, tested at |z| >= 2 with another list size; this run repeats it under the present rules.
+- Tests: |z| >= 2.5, corrected matrix: pairs, hits, precision, recall; plain and expression-matched random genes, 1,000 draws. All TFs with a list, and the 10 TFs on FDR 10 % targets. Genes shared with the Binding-BC list. "Better than Binding-BC" only if the ratio over matched random genes is above 1 beyond the 95 % range AND the hits minus those of Binding-BC are above 0 in a resampling of TFs (2,000, 95 % interval). Three versions are tried, p values are not corrected.
+- Repressive TFs: EZH2, MTF2, PCGF6, RBBP4, RBBP7, SETDB1, HP1, those with a knockdown: linked responding genes going up and down, the same for random genes and for all tested genes, per TF and pooled.
+- ChromHMM class of the elements behind the top 1,000 links (state with the largest overlap): promoter, bivalent, enhancer, Polycomb, heterochromatin (Het, ZNF/Rpts), other.
