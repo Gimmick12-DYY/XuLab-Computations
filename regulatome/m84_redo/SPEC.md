@@ -206,3 +206,5 @@ Change, 2026-12-16 (Yuyang): TFs along the x axis, CV of each box on top. Number
 
 ## Boxes: all genes per knocked-down TF (m84_boxes_all_genes.py, 2026-12-16)
 Asked by Yuyang: the usual spread of the Perturb-seq data. Fold change of every tested gene (own gene out), one box per TF, 77 TFs, widest CV first, all pooled on the left; CV on top. Same measure, whiskers and matrix as the side by side boxes.
+
+Addition before any number was read: a box of control cells posing as knockdowns (same lanes and cell number, one draw pooled over TFs) beside the pooled box, and per TF the CV of 20 such control draws (m84_control_fold_changes.py).
