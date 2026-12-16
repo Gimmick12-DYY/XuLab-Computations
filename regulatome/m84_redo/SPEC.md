@@ -199,3 +199,5 @@ Addition after the first numbers (B above random for the 10 FDR TFs, NRF1 far ab
 Asked by Yuyang: boxes with ChIP-seq, our data and random genes side by side. The 19 TFs with ChIP-seq, one row per TF, all TFs pooled on top. Figure 1: top 1,000 link lists (ChIP-seq ABC, Binding-BC). Figure 2: top 200 genes with a promoter peak (main transcript start). Fold change (knockdown CP10k + 0.1) / (control CP10k + 0.1), all cells pooled, own gene out. Random: as many genes as our list, same expression bins, in neither list; one fixed draw for the box, 1,000 draws for the ranges. Where we have no list (SETDB1 promoter peaks) the random genes match the ChIP-seq list and stay out of the pooled row. Table also: plain random, and random matched to the ChIP-seq list. Box quartiles, whiskers 5 and 95 %; fewer than 10 genes shown as dots.
 
 Change, 2026-12-16 (Yuyang): promoter-peak boxes and their table removed from this figure set; link lists only.
+
+Change, 2026-12-16 (Yuyang): the random box is plain random (as many tested genes as our list, in neither list, any expression); random genes of the same expression stay in the table.
