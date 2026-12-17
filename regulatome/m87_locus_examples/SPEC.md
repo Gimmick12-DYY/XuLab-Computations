@@ -12,3 +12,10 @@ These are picked examples, not a test. The links as a whole hit responding genes
 - Also shown: how many of the 77 knockdowns move the gene, FDR of the response (pooled control draws), fold change, ATAC peak at the site.
 - Chance: the same count after exchanging the knockdown rows between TFs, 1,000 times.
 - Output: top 20 table; top 5 drawn, at most one per TF.
+
+## Amendment 1 (2026-12-17, after the first table was seen)
+The first table was led by sites inside exons of highly expressed genes (the known RNA-derived signal, m80): 78 % of the candidates outside ATAC peaks have most of their reads in exons, 24 % of those inside. The order also ignored how reliable the response is (|z| just over 2.5 often has an FDR near 50 %).
+- Added (m87_select.py): site in a HEK293T ATAC peak; under half of the own reads in an exon; response FDR under 10 % (pooled control draws); within 1 Mb of the gene start.
+- New order: same-TF edge first, then |z|. The edge is also looked for among all significant Cicero edges of the TF (q <= 0.05, over 25 kb), not only the module edges.
+- Shown: whether the TF also has a peak at the gene's own promoter (then the response can come from there), distinct read positions.
+- Top 5 drawn; the limit of one per TF is dropped because only 4 TFs are left.
