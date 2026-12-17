@@ -288,3 +288,6 @@ The top 1,000 by share rule was dropped (Yuyang, 2026-12-17 00:52Z), so the vers
 - Per version: hits, precision, recall, random genes of the same expression from all tested genes (1,000 draws), control cells, own over swapped; all TFs, 10 broad, others, 10 usable (FDR 10 % and |z| >= 2.5), the 7 repressive TFs with genes going up and down apart.
 - "Better than Binding-BC": the ratio over random genes is above 1 beyond the 95 % range AND the precision minus that of Binding-BC is above 0 in a resampling of TFs (2,000, 95 % interval), on all TFs. Groups are side results. Three versions are tried, not corrected.
 - A first run with H3K27ac only, before H3K27me3 is aligned, checks the code; the rule above does not change after it.
+
+## Why the all links lists are long (m84_why_long.py, 2026-12-16, written before any number)
+Yuyang (2026-12-17 03:55Z): "this is too much I guess, why??". Description only, no new list and no knockdown score. Per TF under rule C: links per gene, genes linked through a called peak of the TF and genes linked only through promoters without a peak, own promoter, reads of the strongest element, strongest element beyond 100 kb. ChIP-seq from its gene list table.
