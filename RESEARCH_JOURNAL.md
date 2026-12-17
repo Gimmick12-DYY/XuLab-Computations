@@ -25,6 +25,13 @@ cluster is the usual cause of "unchanged output."
 
 ## Log (newest first)
 
+### 2026-12-17 — m87 Picked examples: one TF at an enhancer, linked to a gene that responds to its knockdown
+- **Question:** Yuyang: more examples like the chr19 super-enhancer plot, with one TF at an enhancer and the gene promoter it regulates.
+- **Screen:** all own-binding links, site over 5 kb from gene starts in a ChromHMM enhancer state, 10+ own reads and 2x the other TFs, |z| >= 2.5. 10,713 TF-gene pairs, 384 respond, 269 expected after exchanging knockdowns between TFs (p 0.08). Pairs with a module edge of the same TF: 7 of 66, 1.6 expected (p 0.004), but 3 of the 5 on a loop are exonic sites.
+- **Exonic sites (changed the filters after the first table):** 78 % of the candidates outside ATAC peaks have over half of their reads in exons (24 % inside), so they are probably RNA-derived; E4F1 at chr11:62,888,623 (EEF1G, z -17.5) is one. Added: ATAC peak, under half of the reads exonic, response FDR < 10 %, within 1 Mb.
+- **Outcome:** 23 examples (E4F1 14, NME2 8, ZNF507 1), 6 drawn: ELOB, UPF1, GTF2H5, UBL7, MYDGF, ATP6V0C. MYDGF is the cleanest (no E4F1 peak at its promoter). Examples only, not validation; most rest on 10-15 reads.
+- **Files:** regulatome/m87_locus_examples (SPEC.md, m87_screen.py, m87_select.py, m87_plot.py).
+
 ### 2026-12-16 — m84 Our promoter signal, cell choice, and boxes of ChIP-seq, ours and random
 - **Promoter signal (19 TFs with ChIP-seq):** 13.0 % of the ChIP-seq top 200 promoter genes have one of our peaks (matched random 10.4 %). Spearman of our reads with ChIP-seq -0.03 to 0.28, about 0 once the reads of the other 78 TFs are accounted for. Median TF 656,351 reads, 2 own reads at the typical promoter, so low depth may hide agreement.
 - **Ranking by own reads over the other TFs or ATAC:** 19 ChIP TFs 0.90x and 1.02x; 10 TFs with FDR targets 1.28x and 1.29x, carried by NRF1 (without it 1.14x, 0.96-1.36). NRF1 alone: 24-29 % respond against 13-15 %. Main transcript (MANE) starts do not change the promoter test.

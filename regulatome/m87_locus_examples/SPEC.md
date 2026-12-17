@@ -19,3 +19,4 @@ The first table was led by sites inside exons of highly expressed genes (the kno
 - New order: same-TF edge first, then |z|. The edge is also looked for among all significant Cicero edges of the TF (q <= 0.05, over 25 kb), not only the module edges.
 - Shown: whether the TF also has a peak at the gene's own promoter (then the response can come from there), distinct read positions.
 - Top 5 drawn; the limit of one per TF is dropped because only 4 TFs are left.
+- Drawn: the 6 rows of the table sent to Yuyang (the two with an edge, then the four largest |z|), m87_plot.py.
