@@ -291,3 +291,10 @@ The top 1,000 by share rule was dropped (Yuyang, 2026-12-17 00:52Z), so the vers
 
 ## Why the all links lists are long (m84_why_long.py, 2026-12-16, written before any number)
 Yuyang (2026-12-17 03:55Z): "this is too much I guess, why??". Description only, no new list and no knockdown score. Per TF under rule C: links per gene, genes linked through a called peak of the TF and genes linked only through promoters without a peak, own promoter, reads of the strongest element, strongest element beyond 100 kb. ChIP-seq from its gene list table.
+
+## Side test: what makes the all links lists long (m84_why_links_build.py, m84_why_links.py, 2026-12-16, written before any number below; the counts of m84_why_long.py were already seen)
+Yuyang (2026-12-17 03:55Z): "this is too much I guess, why??". Nothing is replaced.
+- Class of every gene of rule C by its link with the largest share: own promoter (element edge within 1 kb of the start) with a peak, own promoter without a peak, distal by distance of the element centre: within 20 kb, 20 to 100 kb, 100 kb to 1 Mb, beyond 1 Mb. Genes with links beyond 100 kb only, usable elements, links, genes per element, elements per gene, genes with one dominant element (share 1, above 0.5). Ours per TF and pooled; ChIP-seq (19 TFs) the same.
+- Settings: share 0.02 (now), 0.1, 0.2, 0.5; distance none (now), 1 Mb, 100 kb, 20 kb; elements peaks and promoters (now) or peaks only (promoters without a peak leave the sum as well); reads 5 (now), 10, 20. One at a time and all 96 combinations. Distance and read limits remove links, the sum for the gene stays.
+- Per setting: list sizes (smallest, median, largest TF, the 10 broad, the 10 usable), hits over random genes of the same expression from all tested genes (1,000 draws, 95 % range), all TFs at |z| >= 2.5 and the 10 usable TFs at FDR 10 %. One-change settings also with control cells and swapped lists.
+- 96 settings on one benchmark: the best one is optimistic and is not a result. A setting "moves the benchmark" only if its range is above 1 in both groups. The setting 0.02, none, peaks and promoters, 5 must equal rule C.
