@@ -1,0 +1,28 @@
+# m84 (SPEC.md, "Milder link cutoffs"): precision and recall of every setting already scored, and the two milder settings picked on ChIP-seq by recall, with each ChIP TF left out, then used on our data.
+g_ = open("/work/users/d/y/dyy12/XuLab/regulatome/m84_redo/m84_link_grid.py").read(); exec(g_[:g_.index("def jobs(a):")]); np.seterr(all="ignore"); XL = f"{OD}/why_so_many_links.xlsx"; ZP = "19 ChIP TFs, |z| >= 2.5"; inv = {v: k for k, v in dn.items()}
+DR_ = [draws(cl(j), ix, T, 20265000 + 100 * j) for j in range(len(CGR))]; chg = np.array([sum(x != y for x, y in zip(g, (.02, np.inf, 5))) for g in CGR])
+def ends_(keep): return np.array([H[keep].sum() / max(np.percentile(S[keep].sum(0), 97.5), 1e-9) for H, S, _ in DR_]), np.array([H[keep].sum() for H, _, _ in DR_])
+def pick(keep, c):  # most hits among the settings with the lower end of the range above c; ties: fewer changes
+    lo, h = ends_(keep); ok = np.flatnonzero(lo > c); return int(ok[np.lexsort((chg[ok], -h[ok]))[0]]) if len(ok) else None
+TC = pd.read_excel(XL, sheet_name="grid_ChIP_seq"); TO = pd.read_excel(XL, sheet_name="grid_ours"); lo0, h0 = ends_(np.ones(len(ix), bool)); assert np.allclose(lo0, TC.score_for_choice, atol=1e-3) and (h0 == TC[f"{ZP} | hits"]).all(); print("@@CHECK grid reproduced")
+C1 = TC[["share", "distance", "reads"]].assign(listed_genes=TC.genes, median_list=TC["median"], TFs_under_50=19 - TC.TFs_with_50_genes, hits=TC[f"{ZP} | hits"], precision_pct=TC[f"{ZP} | precision_pct"], recall_pct=TC[f"{ZP} | recall_pct"], ratio=TC[f"{ZP} | over_same_expression"], low=TC[f"{ZP} | low"], high=TC[f"{ZP} | high"])
+A_, U_ = "all TFs, |z| >= 2.5", "10 usable TFs, FDR 10 %"; C2 = TO[["share", "distance", "elements", "reads"]].assign(listed_genes=TO.genes, median_list=TO["median"], TFs_under_50=77 - TO.TFs_with_50_genes, **{f"{p}{n}": TO[f"{k} | {c}"] for p, k in (("", A_), ("FDR10_", U_)) for n, c in (("genes", "genes"), ("hits", "hits"), ("precision_pct", "precision_pct"), ("recall_pct", "recall_pct"), ("ratio", "over_same_expression"), ("low", "low"), ("high", "high"))}).drop(columns="genes")
+P0 = pd.read_excel(f"{R}/m84_redo/out/rule_options/list_rule_options_strength_vs_share.xlsx", sheet_name="pooled"); P0 = P0[P0.rule.str.contains("strength, top|ABC links")][["source", "TFs", "targets", "rule", "TFs_with_list", "genes", "median_genes", "TFs_under_50", "hits", "precision_pct", "recall_pct", "over_same_expression", "low", "high"]]
+MK, LO, AP, PE = [], [], [], []; full1 = np.ones(len(ix), bool); fo = lambda a, b, e, f: int(np.flatnonzero((GR == (a, b, e, f)).all(1))[0])
+for q, c in enumerate((1., 1.2)):
+    J = pick(full1, c); a, b, f = CGR[J]; MK.append(dict(lower_end_above=c, setting=nm_(a, b, f), settings_passing=int((lo0 > c).sum()), **C1.iloc[J].to_dict())); hh, ss, fd, none = 0, np.zeros(ND), [], []
+    for k in range(len(ix)):
+        v = full1.copy(); v[k] = False; j = pick(v, c)
+        if j is None: none.append(TF[ix[k]]); continue
+        H, S, n = DR_[j]; hh += H[k]; ss += S[k]; fd.append(nm_(*CGR[j]))
+    LO.append(dict(lower_end_above=c, setting=nm_(a, b, f), hits=int(hh), ratio=hh / ss.mean(), low=hh / np.percentile(ss, 97.5), high=hh / np.percentile(ss, 2.5), settings_picked=str(pd.Series(fd).value_counts().to_dict()), TFs_without_a_setting=",".join(none)))
+    for e in (0, 1):
+        M = lst(fo(a, b, e, f))
+        for n, (g, u, X, xn) in enumerate((("all TFs", ua, T, "|z| >= 2.5"), ("10 broad TFs", BR, T, "|z| >= 2.5"), ("other TFs", ~BR, T, "|z| >= 2.5"), ("10 usable TFs", u10, FD, "FDR 10 %"), ("19 ChIP TFs", u19, T, "|z| >= 2.5"))): r = full(M, u, X, 20270000 + 100 * q + 10 * e + n); AP.append(dict(setting=nm_(a, b, f, e), TFs=g, targets=xn, **{x: r[x] for x in ("TFs_with_list", "genes", "median_genes", "TFs_under_50", "hits", "precision_pct", "recall_pct", "over_same_expression", "low", "high", "own_over_swapped", "swap_p")}))
+    H, S, n = DR_[J]; PE += [dict(setting=nm_(a, b, f), TF=TF[i], targets=int(T[i].sum()), genes=int(n[k]), hits=int(H[k]), precision_pct=100 * H[k] / n[k] if n[k] else np.nan, recall_pct=100 * H[k] / T[i].sum(), random_median=np.median(S[k]), low=np.percentile(S[k], 2.5), high=np.percentile(S[k], 97.5)) for k, i in enumerate(ix)]
+MK, LO, AP, PE = map(pd.DataFrame, (MK, LO, AP, PE)); PE = PE.sort_values(["setting", "targets"], ascending=[True, False])
+for n, D in (("GRID_CHIP", C1), ("GRID_OURS", C2), ("REFERENCE", P0), ("MARKED", MK), ("LEFT_OUT", LO), ("ON_OURS", AP), ("PER_TF_CHIP", PE)): print(f"@@{n}"); print(D.round(2 if n.startswith("GRID") else 3).to_csv(sep="|", index=False))
+note = pd.DataFrame(dict(note=["Precision = hits over listed genes, recall = hits over all knockdown targets with |z| of 2.5 or more (5,158 for the 19 ChIP TFs). Ratio: hits over random genes of the same expression from all tested genes, 1,000 draws, 95 % range.", "picked: the setting with the most hits among those whose lower end of the range is above 1, and above 1.2, on ChIP-seq. The grid had been seen before this rule was written.", "left_out: each ChIP TF scored with the setting picked on the other 18."]))
+with pd.ExcelWriter(f"{OD}/precision_recall_all_settings.xlsx", engine="openpyxl") as w:
+    for n, D in (("notes", note), ("ChIP_seq", C1), ("ours", C2), ("strength_and_all_links", P0), ("picked", MK), ("left_out", LO), ("picked_on_ours", AP), ("picked_ChIP_per_TF", PE)): D.replace([np.inf, -np.inf], np.nan).round(4).to_excel(w, sheet_name=n, index=False); ws = w.sheets[n]; ws.freeze_panes = "A2"; [setattr(ws.column_dimensions[x[0].column_letter], "width", 130 if n == "notes" else 44 if x[0].value in ("setting", "rule", "settings_picked") else 15) for x in ws.columns]
+print("done")

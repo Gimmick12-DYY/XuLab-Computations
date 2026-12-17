@@ -322,3 +322,10 @@ Question: if the sites of each TF are called against the pooled reads of our oth
 - Lists: strength within 100 kb, top 1,000, elements with a site only; own reads or every site equal. Same two arms with the lab sites (added), since the current lists also use promoters without a site.
 - Scores: hits at |z| >= 2.5 over random genes of the same expression from all tested genes (1,000 draws, 95 % range); all TFs, 10 broad, others, 10 usable at FDR 10 %, 19 ChIP TFs, and only the TFs whose new list has 50 genes or more, all arms on the same TFs. Own over lists exchanged between TFs (10,000). Ratio over the ratio of the current lists, range from drawing TFs 10,000 times.
 - Reading, fixed now: "works" = range above 1 and exchange p < 0.05 on all TFs. "Better than now" = ratio over the current lists with a range above 1. An arm with fewer than 10 hits expected or a median list under 50 genes is too few to read.
+
+## Milder link cutoffs (m84_milder_cutoffs.py, 2026-12-17, written before the left-out numbers; the grid itself was already seen)
+The setting picked before (share 0.5, 20 kb, 10 reads) keeps only 3 % of the targets on ChIP-seq, because the rule looked at the ratio alone.
+- Table: precision, recall and ratio for all 48 ChIP-seq and 96 own settings (read from the grid, not scored again), with all links and strength top 200, 500, 1,000, 2,000. Same random genes for all: same expression, all tested genes.
+- Two settings marked on ChIP-seq, 19 TFs, |z| >= 2.5: the most hits among the settings with the lower end of the 95 % range above 1, and above 1.2; ties go to fewer changes. No limit on list size.
+- Each ChIP TF scored with the setting picked by the same rule on the other 18. Both settings used unchanged on our data: all TFs, 10 broad, others, 10 usable at FDR 10 %, 19 ChIP TFs, with and without promoters that have no peak.
+- A setting with a lower end just above 1 and thousands of genes per TF is not a useful list; it is shown as the outer end of the trade.
