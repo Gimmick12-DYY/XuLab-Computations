@@ -22,6 +22,12 @@ PT = pd.DataFrame([dict(TF=t, model=NM[v], list_genes=int(RK[v][i].sum()), targe
 print("@@SHARED median genes shared with Binding-BC", PT[PT.list_genes > 0].groupby("model").shared_with_Binding_BC.median().to_dict(), "list size", PT[PT.list_genes > 0].groupby("model").list_genes.median().to_dict())
 rng = np.random.default_rng(20262600); w = rng.integers(0, len(tl), (2000, len(tl))); h0, n0 = (K0 & T).sum(1), K0.sum(1); print("@@AGAINST Binding-BC, resampling TFs: difference in precision (points), low, high")
 DF = []
+PR = []  # every TF against its own random genes
+for i, t in enumerate(tl):
+    for j, v in enumerate(VS):
+        if RK[v][i].any(): r = row("z2.5", T, t, mk([t]), v, 20262800 + 10 * i + j); PR.append({k: r[k] for k in ("TFs", "model", "list_genes", "targets_total", "hits", "same_expression_median", "same_expression_low", "same_expression_high", "over_same", "same_p", "plain_median", "plain_low", "plain_high", "over_plain")})
+PR = pd.DataFrame(PR); print("@@PERTF"); [print(f"{q.TFs}|{q.model}|{q.list_genes}|{q.hits}|{q.same_expression_median:g} ({q.same_expression_low:g}-{q.same_expression_high:g})") for q in PR.itertuples()]; print("@@PERTF_END")
+for v in VS: q = PR[PR.model == NM[v]]; print("above the matched random range:", NM[v], int((q.hits > q.same_expression_high).sum()), "below:", int((q.hits < q.same_expression_low).sum()), "of", len(q))
 for v in VS[1:]: h, n = (RK[v] & T).sum(1), RK[v].sum(1); b = 100 * (h[w].sum(1) / n[w].sum(1) - h0[w].sum(1) / n0[w].sum(1)); DF.append(dict(model=NM[v], precision_difference=100 * (h.sum() / n.sum() - h0.sum() / n0.sum()), low=np.percentile(b, 2.5), high=np.percentile(b, 97.5), hits_difference=int(h.sum() - h0.sum()), TFs_more_hits=int((h > h0).sum()), TFs_fewer_hits=int((h < h0).sum()))); print(DF[-1])
 UD = []; rng = np.random.default_rng(20262700); UP, DN = T & (ZS > 0), T & (ZS < 0); pool = {}
 for t in [t for t in REP if t in tl]:
@@ -53,5 +59,5 @@ for v in VS:
 CM_ = pd.DataFrame(CM_); print("@@CHROMHMM"); print(CM_.round(1).to_csv(sep="|", index=False)); BC = pd.read_csv(f"{H_}/build_counts.tsv", sep="\t"); BC = BC[BC.TF.isin(tl)]; print("@@COUNTS median over TFs"); print(BC.median(numeric_only=True).round(1).to_string()); print("@@COUNTS sum"); print(BC.sum(numeric_only=True).round(1).to_string())
 W = f"{H_}/binding_times_histone_marks_{'all' if len(VS) == 4 else 'H3K27ac_only'}.xlsx"
 with pd.ExcelWriter(W, engine="openpyxl") as w:
-    for d, n in ((D[D.targets == "z2.5"], "z_2p5_targets"), (D[D.targets == "FDR10"], "FDR_10pct_targets"), (pd.DataFrame(DF), "against_Binding_BC"), (PT, "per_TF"), (UD, "repressive_TFs_up_down"), (CM_, "ChromHMM_of_linked_elements"), (BC, "dropped_elements")): d.replace([np.inf, -np.inf], np.nan).round(4).to_excel(w, sheet_name=n, index=False)
+    for d, n in ((D[D.targets == "z2.5"], "z_2p5_targets"), (D[D.targets == "FDR10"], "FDR_10pct_targets"), (pd.DataFrame(DF), "against_Binding_BC"), (PT, "per_TF"), (PR, "per_TF_against_random"), (UD, "repressive_TFs_up_down"), (CM_, "ChromHMM_of_linked_elements"), (BC, "dropped_elements")): d.replace([np.inf, -np.inf], np.nan).round(4).to_excel(w, sheet_name=n, index=False)
 PT.to_csv(f"{H_}/per_tf.tsv", sep="\t", index=False); UD.to_csv(f"{H_}/up_down.tsv", sep="\t", index=False); print("done", W)
