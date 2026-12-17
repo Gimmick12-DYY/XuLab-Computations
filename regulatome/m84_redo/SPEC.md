@@ -363,3 +363,10 @@ Asked by the user (2026-12-17 19:39Z): how can a repressor be knocked down and t
 - The baseline of a knockdown is the median of all its tested genes, not 1. Linked genes count as shifted up or down only outside the range of the matched random genes.
 - Among the genes with |z| >= 2.5: share that goes up, linked against all tested genes of the knockdown. Per class: pooled counts and the mean over TFs of the shift in log2, range from drawing TFs (10,000).
 - Why a median can sit off 1 without any effect: median fold change of all tested genes per fifth of control expression, knockdown and control cells.
+
+## Up- and down-regulated genes in separate boxes (m84_up_down_boxes.py, 2026-12-17, written before the figures)
+Asked by the user (2026-12-17 20:30Z): "Also do some plots for up-regulation only and down-regulation only boxes". Strength top 2,000, ChIP-seq, raw Binding-BC, imputed unmasked, 19 TFs, same TF order, same two boxes per TF (listed genes in the knockdown; as many random tested genes in non-targeting control cells, draw 1 of 20).
+- Fold changes are divided by the median of all tested genes of the same knockdown (of the same control draw for the open box), so 1 is the middle of each experiment.
+- Version 1, all genes: up = above 1, down = below 1, the same split in both boxes. CV on top.
+- Version 2, responding genes: z >= 2.5 is up, z <= -2.5 is down, the same cutoff in both boxes. Number of genes on top; a box needs 5 genes. The size of the change is set by the cutoff here, so the number of genes is what counts.
+- Workbook: both versions, counts in the control cells over 20 draws.
