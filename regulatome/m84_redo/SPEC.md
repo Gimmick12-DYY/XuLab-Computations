@@ -370,3 +370,4 @@ Asked by the user (2026-12-17 20:30Z): "Also do some plots for up-regulation onl
 - Version 1, all genes: up = above 1, down = below 1, the same split in both boxes. CV on top.
 - Version 2, responding genes: z >= 2.5 is up, z <= -2.5 is down, the same cutoff in both boxes. Number of genes on top; a box needs 5 genes. The size of the change is set by the cutoff here, so the number of genes is what counts.
 - Workbook: both versions, counts in the control cells over 20 draws.
+- Changed before any number (the first run, 13582771, stopped on an error): only one version, split at a fold change of 1 as in the earlier plots, no division by the knockdown median, no z version. Up only = fold change above 1, down only = below 1, the same split in both boxes. Three figures per direction, as for the strength top 2,000. One workbook.
