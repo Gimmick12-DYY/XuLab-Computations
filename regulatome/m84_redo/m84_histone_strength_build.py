@@ -1,6 +1,6 @@
 # m84 (SPEC.md, "Histone marks under the strength rule"), step 1: rule A gene lists (strength within 100 kb, top 1,000) with own reads, own x H3K27ac, own x H3K27me3 and own x both as the activity. H3K27me3 only when its tagAlign and the scale of m84_histone_build.py exist.
 s1_ = open("/work/users/d/y/dyy12/XuLab/regulatome/m84_redo/m84_strength_build.py").read(); exec(s1_[:s1_.index("def lists(")]); hb_ = open(f"{R}/m84_redo/m84_histone_build.py").read(); CHS = [f"chr{i}" for i in range(1, 23)] + ["chrX"]
-H_ = f"{R}/m84_redo/out/histone_variants"; OD = f"{R}/m84_redo/out/histone_variants_strength"; os.makedirs(OD, exist_ok=True); FAC, FME, FQ = f"{R}/m2b_abc_k27ac/inputs/h3k27ac_hek293t_srx18002015_16.tagAlign.gz", f"{H_}/inputs/h3k27me3_hek293t_gse293622.tagAlign.gz", f"{H_}/build_counts.tsv"; ME = os.path.exists(FME)
+HVD = f"{R}/m84_redo/out/histone_variants"; OD = f"{R}/m84_redo/out/histone_variants_strength"; os.makedirs(OD, exist_ok=True); FAC, FME, FQ = f"{R}/m2b_abc_k27ac/inputs/h3k27ac_hek293t_srx18002015_16.tagAlign.gz", f"{HVD}/inputs/h3k27me3_hek293t_gse293622.tagAlign.gz", f"{HVD}/build_counts.tsv"; ME = os.path.exists(FME)
 exec(hb_[hb_.index("def marks(f):"):hb_.index("def elements(t):")])
 def runh(t):
     i = TFS.index(t); f = f"{V}/macs2/TF.{t}/TF.{t}_peaks.narrowPeak"; c, p = np.array([], str), np.array([], np.int64)
