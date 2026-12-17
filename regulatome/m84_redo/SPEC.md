@@ -281,3 +281,10 @@ Yuyang (2026-12-17 00:56Z) picked two of the three options: rank by strength and
 - Lists: TF, gene, score, rank, strongest element (largest contribution) and its distance.
 - Benchmark |z| >= 2.5, corrected all-cell matrix (the figures of 2026-12-15 used the older one for 9 TFs, so the old rule is scored again). Per TF: list size, hits, precision, recall, random genes plain and of the same expression (1,000 draws from all tested genes, the same reference for both rules), control cells posing as the knockdown (20 draws). Pooled: all TFs, the 10 broad TFs, the others, the 10 usable TFs (FDR 10 %), ChIP TFs; own over swapped lists.
 - Figures, PNG: per rule targets, linked genes, precision and recall per TF, TFs ordered by number of targets, lighter bars for lists under 50 genes; per rule ChIP-seq next to ours; one comparison of the old rule, A and C (ratio over random genes of the same expression).
+
+## Histone marks under the strength rule (m84_histone_strength_build.py, m84_histone_strength.py, 2026-12-16, written before any number)
+The top 1,000 by share rule was dropped (Yuyang, 2026-12-17 00:52Z), so the versions of "Binding x histone marks" are scored under rule A as well. Comparison only.
+- Same elements, 5-read floor, contact, starts and 100 kb limit as rule A; only the activity changes: own reads per million, sqrt(own x H3K27ac), sqrt(own x H3K27me3), sqrt(own x (H3K27ac + f x H3K27me3)), f as in m84_histone_build.py. Top 1,000 genes per TF. The Binding-BC lists must equal rule A.
+- Per version: hits, precision, recall, random genes of the same expression from all tested genes (1,000 draws), control cells, own over swapped; all TFs, 10 broad, others, 10 usable (FDR 10 % and |z| >= 2.5), the 7 repressive TFs with genes going up and down apart.
+- "Better than Binding-BC": the ratio over random genes is above 1 beyond the 95 % range AND the precision minus that of Binding-BC is above 0 in a resampling of TFs (2,000, 95 % interval), on all TFs. Groups are side results. Three versions are tried, not corrected.
+- A first run with H3K27ac only, before H3K27me3 is aligned, checks the code; the rule above does not change after it.
