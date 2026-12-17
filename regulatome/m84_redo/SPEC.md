@@ -329,3 +329,11 @@ The setting picked before (share 0.5, 20 kb, 10 reads) keeps only 3 % of the tar
 - Two settings marked on ChIP-seq, 19 TFs, |z| >= 2.5: the most hits among the settings with the lower end of the 95 % range above 1, and above 1.2; ties go to fewer changes. No limit on list size.
 - Each ChIP TF scored with the setting picked by the same rule on the other 18. Both settings used unchanged on our data: all TFs, 10 broad, others, 10 usable at FDR 10 %, 19 ChIP TFs, with and without promoters that have no peak.
 - A setting with a lower end just above 1 and thousands of genes per TF is not a useful list; it is shown as the outer end of the trade.
+
+## Genes linked by many TFs (m84_common_genes.py, 2026-12-17, written before any number)
+Lists: all links, ours (76 TFs with a list) and ChIP-seq (19). Are there genes that sit in the lists of many TFs, and should they be removed?
+- Count per tested gene how many TFs link it; same without the 10 broad TFs, and for ChIP-seq. Beside it: the same list lengths filled with random genes.
+- Common against rare genes: share that respond (|z| >= 2.5) per TF, linked and not linked; median control CP10k; share of links whose strongest element is at the promoter of the gene.
+- Remove the genes linked by more than 90, 75, 50 and 25 % of the TFs (ChIP-seq: of its 19) from the lists, the targets and the random genes alike. Then genes removed, median list, precision, recall (of all targets and of those left), hits over random genes of the same expression (1,000 draws, 95 % range), own over exchanged lists.
+- Groups: all TFs, 10 broad, others, 10 usable at FDR 10 %; ChIP-seq 19 TFs, and 5 usable at FDR 10 %.
+- Reading, fixed now: removing the common genes helps if the range of the ratio on all TFs is above 1 after removal while it is not before.
