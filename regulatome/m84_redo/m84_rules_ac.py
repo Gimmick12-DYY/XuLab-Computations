@@ -22,7 +22,7 @@ def panel(x, q, cols, lab, lim, fs):  # cols: (values, colour, light colour)
     h = .76 / len(cols); y = np.arange(len(q))
     for k, (v, a, b) in enumerate(cols):
         v = np.nan_to_num(np.asarray(v, float)); yy = y + (k - (len(cols) - 1) / 2) * h; x.barh(yy, np.minimum(v, lim), h, color=np.where(q.genes.values < 50, b, a) if b else a, lw=0); [x.text(lim * .985, yy[i], f"{v[i]:.0f}", ha="right", va="center", fontsize=fs) for i in np.flatnonzero(v > lim)]
-    x.set_xlim(0, lim); x.set_xlabel(lab, fontsize=11); x.tick_params(axis="x", labelsize=9, width=.7, length=3); x.tick_params(axis="y", length=0); [z.set_linewidth(.7) for z in x.spines.values()]; x.xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(3)); x.xaxis.set_major_formatter(matplotlib.ticker.StrMethodFormatter("{x:,.0f}"))
+    x.set_xlim(0, lim); x.set_xlabel(lab, fontsize=11); x.tick_params(axis="x", labelsize=9, width=.7, length=3); x.tick_params(axis="y", length=0); [z.set_linewidth(.7) for z in x.spines.values()]; x.xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(3)); x.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f}" if abs(v - round(v)) < 1e-9 else f"{v:g}"))
 OR, OL, GN, GL, RD = "#D98C1F", "#F0D1A5", "#2E7D5B", "#ABCBBD", "#C8553D"; big = lambda q, c: 1.06 * q.loc[q.genes >= 50, c].max()
 for r, d in DR.items():
     q = PT["own", r].set_index("TF").loc[[TF[i] for i in od]].reset_index(); f, ax = plt.subplots(1, 4, figsize=(8.2, 8.6), sharey=True); lg = 1050 if r == "A" else 11500
