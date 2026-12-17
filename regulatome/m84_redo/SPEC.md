@@ -337,3 +337,14 @@ Lists: all links, ours (76 TFs with a list) and ChIP-seq (19). Are there genes t
 - Remove the genes linked by more than 90, 75, 50 and 25 % of the TFs (ChIP-seq: of its 19) from the lists, the targets and the random genes alike. Then genes removed, median list, precision, recall (of all targets and of those left), hits over random genes of the same expression (1,000 draws, 95 % range), own over exchanged lists.
 - Groups: all TFs, 10 broad, others, 10 usable at FDR 10 %; ChIP-seq 19 TFs, and 5 usable at FDR 10 %.
 - Reading, fixed now: removing the common genes helps if the range of the ratio on all TFs is above 1 after removal while it is not before.
+
+## Imputed binding as the binding input (m84_imputed_build.py, m84_imputed.py, 2026-12-17, written before any number)
+Binding-BC with the imputed calls of the unified model in place of the raw reads. Promoters, Hi-C contact, link rules and genes as in Binding-BC; no gene is removed.
+- Versions: unmasked (unified/work/<tf>/impute/matrix_csr.npz.pre_openmask, main), ATAC_mask (impute/matrix_csr.npz), accessibility_mask (impute_atac_cpm_drop5/matrix_csr.npz). hg38, 1 kb bins x cells, 0/1, raw calls always kept. ZNF768 has no unmasked version and is left out of every pooled comparison, raw and ChIP-seq included.
+- Signal: cells with a call in the bin, per million calls of the TF.
+- Elements: mappable 1 kb bins (chr1-22, chrX, no ENCODE blacklist) with more cells than the background of the TF (Poisson, mean of the unmasked calls over the mappable bins, Benjamini-Hochberg 5 %) and at least 5 cells, plus the bins that hold a gene start. The cell cutoff is set on the unmasked version and used for the two masked ones, so only the mask differs. Usable for links: at least 5 cells (in place of 5 reads).
+- Lists: all links (share >= 0.02 of the gene, the starting point now) and strength top 1,000 (within 100 kb).
+- Check: the same code on the raw reads gives back the saved lists of both rules.
+- Scores: hits over random genes of the same expression from all tested genes (1,000 draws, 95 % range), precision, recall, list size, own over exchanged lists (10,000), and the ratio over the raw ratio (TFs drawn with replacement). Groups: all TFs, 10 broad, others, 10 usable at FDR 10 %, 19 ChIP TFs, 5 usable with ChIP-seq at FDR 10 %; ChIP-seq on its 19.
+- Sites, 19 ChIP TFs: share of the sites inside the ChIP-seq peaks of the same TF, against the median over the ChIP-seq peaks of the other 18 TFs, and against the sites of the other 18 TFs in the same ChIP-seq peaks. Raw lab peaks beside it, as they are and as 1 kb bins; all sites and the top 5,000 of each.
+- Reading, fixed now: the imputed input does better than raw if the range of its ratio over the raw ratio is above 1 on all TFs, for the same rule. It carries signal of the TF itself only if the own lists also beat the exchanged lists (p < 0.05). The unmasked version is the main one; the masks are side versions.
