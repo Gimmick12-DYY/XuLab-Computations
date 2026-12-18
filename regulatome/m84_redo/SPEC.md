@@ -563,3 +563,7 @@ The user, 2026-12-18 20:58Z: 40 % of the ChIP-seq peaks with 2 or more genes mus
 
 ### Added: the three missing ENCODE files (2026-12-18)
 The user's yes of 20:59Z: ENCFF921GNM and ENCFF589XGU (ZNF768) and ENCFF029VLD (SETDB1 control) from encodeproject.org, 16.5 GB (m84_chip_recall_fetch.sh, md5 checked). Then ZNF768 and SETDB1 are called as the other five, and table, lists and scores are made again with all 7 (seven_recalled).
+
+### Added: a peak keeps the genes nearly as strong as its best one (m84_relative_links.py, 2026-12-18, written before any number of it)
+The user, 21:03Z: only super-enhancer peaks with several genes "look weird", too much information given. So one rule for every peak without any label: its strongest gene, and every other passing gene with at least 0.5 (or 0.25) of that strength. Share 0.02 stays on top, all peaks, 100 kb. 0.5 and 0.25 are fixed here, not picked by the result.
+- Rows: every gene, relative 0.25, relative 0.5, SEdb super-enhancer rule, one gene. ChIP-seq (19 TFs), ours q < 0.05 (19 and 77). Columns as before plus the share of linking peaks with 2 or more genes. For peaks that keep 2 at 0.5: distance to the first and second gene. Test only.
