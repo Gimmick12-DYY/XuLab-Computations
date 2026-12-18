@@ -11,7 +11,7 @@ if BIND:
         for k in ks: L = z[f"{k}|ac|{H_}"].copy(); L[ir] = z[f"{k}|me3|{H_}"][ir]; D_[f"{k}P2|P"] = L
 tl = list(TF); ALL = "All 19 TFs"; x = np.r_[0, np.arange(19) + 1.35]; GY, GT = "#9A9A9A", "#5E5E5E"; CNT = pd.read_csv(f"{OB}/counts_original_abc_P2_imputed_unmasked.tsv", sep="\t").set_index(["source", "TF"]); rec, cvs = [], {}; num = lambda v: "–" if v is None else f"{v:,}"; cvt = lambda v: f"{cv(v):.3f}"[1:] if len(v) >= 5 else "–"; GL = lambda L, t: F[tl.index(t), np.flatnonzero(L[tl.index(t)])]
 c0 = {t: (-cv(GL(P["chipP2|P"] & OK, t)) if (P["chipP2|P"] & OK)[tl.index(t)].sum() >= 5 else 9) for t in o19}; OD = sorted(o19, key=c0.get); T_ = [ALL] + OD; print("TF order", OD)
-LBL = {t: t for t in T_}; SUF = "_H3K27me3_for_repressors" if ME3 else ""; BASE = "fold_change_boxes_binding_times_histone_mark_own_peaks_100kb_with_imputed" if BIND else f"fold_change_boxes_published_ABC_score_own_peaks_added_with_imputed{SUF}"
+LBL = {t: t for t in T_}; SUF = "_H3K27me3_for_repressors" if ME3 else ""; BASE = "fold_change_boxes_binding_times_H3K27ac_or_H3K27me3_own_peaks_100kb_with_imputed" if BIND else f"fold_change_boxes_published_ABC_score_own_peaks_added_with_imputed{SUF}"
 if BIND:
     CNT = pd.concat([pd.read_csv(f"{OB}/binding_mark_100kb_peaks_with_a_link_{m}.tsv", sep="\t") for m in ("raw", "imp")]); CNT = CNT[CNT.mark == np.where(CNT.TF.isin(RP), "me3", "ac")]; CNT["source"] += "P2"; CNT = CNT.set_index(["source", "TF"]); LBL.update({t: f"{t} (me3)" for t in RP})
 elif ME3:
