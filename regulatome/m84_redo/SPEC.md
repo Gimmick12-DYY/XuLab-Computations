@@ -457,3 +457,11 @@ Asked for on 2026-12-18 18:13Z: 2 Mb, since links can span 1 to 2 Mb, and an upd
 
 ### Added: own peaks as the only regions, up to 500 kb (m84_peak_regions_500kb.py, m84_peak_regions_imputed_500kb.py, 2026-12-18, written before any number)
 Picked on a card on 2026-12-18 18:26Z ("Try 500 kb as well"). The same builds as for 100 kb and 2 Mb with a limit of 500 kb for the sum and the links: ChIP-seq, ours at both peak cutoffs, imputed unmasked on current and standard sites, x H3K27ac, x H3K27me3 for the repressors. First reported: list sizes at the three distances side by side. Rows go into binding_times_histone_all_links.xlsx. No figures until a distance is chosen. Check: for each TF the genes with any active region lie between those at 100 kb and at 2 Mb.
+
+### Added: how much of the own-peak links comes from promoter peaks (m84_promoter_links_imputed.py, m84_promoter_share.py, 2026-12-18, written before any number)
+After the remark of 2026-12-18 18:27Z that every read on a promoter is treated as a good one. A count on the peaks-only lists, no new links. x H3K27ac, 100 kb, 500 kb, 2 Mb.
+- Own promoter: the region lies within 250 bp of the start of the gene (overlaps start +/- 250 bp). A region on the promoter of another gene cannot link to this gene, so all other links are through sites outside promoters.
+- C1 per TF: linked genes whose best link (highest share, then nearest) is on the own promoter; genes linked only through the own promoter, only through other sites, through both; list size if own promoters may not link. They stay in the sum, so the other shares do not change.
+- C2 sharing: for each promoter (start +/- 250 bp, identical ones once) with a peak in at least one TF, the share of the TFs that have a peak on it. The same for sites outside promoters: peak middles of all TFs taken left to right, one 500 bp window per group, a TF counts if a region of it overlaps the window. Median, and how many are in at least half and at least 90 % of the TFs with any peak.
+- C3, ours: share of the reads of a TF in its peaks that lie in peaks on a promoter.
+- Checks: list sizes must equal the saved ones.
