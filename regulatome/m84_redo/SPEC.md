@@ -522,3 +522,10 @@ The user on 2026-12-18 20:09Z, after hearing that the published score has ATAC x
 ### Added: recall and precision of binding x histone mark (m84_binding_mark_recall_precision.py, 2026-12-18, written before any number of it)
 Asked by the user 2026-12-18 20:19Z. The lists of the last box plot, |z| >= 2.5: hits over linked genes (precision) and over knockdown genes (recall), pooled and per TF, next to the mean of 1,000 draws of random tested genes of the same expression. 19 ChIP TFs and 77 TFs; five sources. A TF without a list counts in the recall. Table only; it picks no cutoff.
 - Same table for the published ABC score lists (P2, H3K27me3 for the repressors), asked by the coordinator; both as new sheets in the box plot workbook (argument published).
+
+### Added: ChIP-seq cutoff sweep (m84_chip_sweep_build.py, m84_chip_sweep.py, 2026-12-18, written before any number of it)
+The user, 2026-12-18 20:34Z: ChIP-seq should look clearly better than our raw data; adjust all the cutoffs on ChIP-seq first. This step tunes on the knockdowns, on the user's word, on ChIP-seq only (19 TFs); our data and imputed are left out. Current lists and figures stay.
+- Links: binding x mark as now. Baseline: all peaks, 100 kb, share 0.02, no strength cutoff, |z| >= 2.5.
+- S1, one at a time: distance 2, 5, 10, 20, 50, 100 kb; strongest peaks per TF all, 50, 25, 10 %; link strength above the 50th, 75th, 90th, 95th percentile of the baseline links, one value for all TFs; share 0.02, 0.1, 0.3, 0.5; |z| 2, 2.5, 3, 4, 5.
+- S2: 600 settings (distance x peaks x strength x |z|, share 0.02). Chosen on genes of odd chromosomes by the ratio over random genes of the same expression, median list of 100 genes or more; the 10 best are scored on the even chromosomes and X. The even numbers count. All 600 are kept in the table.
+- Baseline and the 3 best: own over swapped lists, rows per TF. The baseline lists must equal the saved ones.
