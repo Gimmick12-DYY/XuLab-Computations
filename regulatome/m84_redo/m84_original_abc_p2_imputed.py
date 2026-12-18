@@ -12,18 +12,6 @@ def pk_count(pc, ps, pe, c, s, e, lk):  # peaks put in, overlapping ones merged;
         if not len(q): continue
         q = q[np.argsort(ps[q], kind="stable")]; a = ps[q][np.r_[True, ps[q][1:] >= np.maximum.accumulate(pe[q])[:-1]]]; m = np.flatnonzero(c == ch); m = m[np.argsort(s[m])]; x = m[np.searchsorted(s[m], a, "right") - 1]; assert (e[x] > a).all(); n += len(a); h += int(on[x].sum())
     return dict(peaks=n, peaks_with_a_link=h)
-if __name__ == "__main__":\n'); head = src_p2[:i_m]; a_ = '"std": "ours, p 1e-5 and q 1e-2"}'; assert head.count(a_) == 1; b_ = '**{"P|links": int(k.sum()),'; assert head.count(b_) == 1; exec(head.replace(a_, a_[:-1] + ', "impstd": "imputed unmasked, p 1e-5 and q 1e-2", "impq": "imputed unmasked, q 0.05"}').replace(b_, "**pk_count(pc, ps, pe, c, s, e, np.unique(j[k & OK[i][g]])), " + b_))
-peaks_raw = peaks_of
-def peaks_of(t, src):
-    if src != "impstd": return peaks_raw(t, src)
-    if f"impstd|{t}" not in SB: return np.array([], str), np.array([], np.int64), np.array([], np.int64)
-    b = SB[f"impstd|{t}"]; return BC_[b], BS_[b], BS_[b] + 1000
-def regions(a_):  # peaks on the chromosomes used, overlapping ones merged
-    t, src = a_; c, s, e = peaks_of(t, src); n = 0
-    for ch in CHS:
-        q = np.flatnonzero(c == ch)
-        if len(q): q = q[np.argsort(s[q], kind="stable")]; n += 1 + int((s[q][1:] >= np.maximum.accumulate(e[q])[:-1]).sum())
-    return dict(TF=t, source=src, peaks=n)
 if __name__ == "__main__":
     m_ = open(f"{R}/m46_stage1_imputed/m46_masks.py").read(); ns_ = {}; exec(m_[:m_.index("MAP = chrom_ok")], ns_); MAP_ = ns_["chrom_ok"] & ~ns_["bl"]; z_ = np.load(f"{OB}/imputed_site_bins.npz", allow_pickle=True); BC_, BS_ = z_["BC"].astype(str), z_["BS"]; assert len(MAP_) == len(BC_); SB = {}
     for t in os.listdir(f"{OB}/imputed_sites_signal"):
