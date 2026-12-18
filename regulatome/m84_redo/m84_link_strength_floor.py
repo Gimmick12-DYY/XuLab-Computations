@@ -3,7 +3,7 @@ import sys; LS_MODE = sys.argv[1]; assert LS_MODE in ("raw", "imp", "mix"); B_ =
 if LS_MODE == "mix": src_h = open(f"{B_}/m84_imputed_histone_build.py").read(); exec(src_h[:src_h.index("\ndef job(t):")]); src_p = open(f"{B_}/m84_peak_regions_100kb.py").read(); exec(src_p[:src_p.index("def one(a_):")].replace("LIM = 1e5", "LIM = 2e6")); SRC = {"ownI": "raw peaks, imputed signal, q 0.05", "stdI": "raw peaks, imputed signal, p 1e-5 and q 1e-2"}; OF = {c: int(np.flatnonzero(BC == c)[0]) for c in np.unique(BC)}; NB = {c: int((BC == c).sum()) for c in OF}
 elif LS_MODE == "raw": src_p = open(f"{B_}/m84_peak_regions_100kb.py").read(); exec(src_p[:src_p.index("def one(a_):")].replace("LIM = 1e5", "LIM = 2e6")); SRC = {"chip": "ChIP-seq", "own": "raw, q 0.05", "std": "raw, p 1e-5 and q 1e-2"}
 else: src_h = open(f"{B_}/m84_imputed_histone_build.py").read(); exec(src_h[:src_h.index("\ndef job(t):")]); SRC = {"impq": "imputed unmasked, q 0.05", "impstd": "imputed unmasked, p 1e-5 and q 1e-2"}
-FL = {"20 kb": 20000, "50 kb": 50000, "100 kb": 100000, "250 kb": 250000}; MN = {"ac": "x H3K27ac", "me3": "x H3K27me3"}
+FL = {"5 kb": 5000, "10 kb": 10000, "20 kb": 20000, "50 kb": 50000, "100 kb": 100000, "250 kb": 250000}; MN = {"ac": "x H3K27ac", "me3": "x H3K27me3"}
 def imputed_at(t, E):  # cells with an imputed call (unmasked) in the 1 kb bins that the region touches, the highest bin, over the median of the regions with a call
     f = f"{UW}/{t.lower()}/{VER['unmasked']}"
     if not os.path.exists(f): return None
@@ -38,7 +38,7 @@ if __name__ == "__main__":
         gi = np.tile(np.arange(nG), 2); mid = np.r_[TS + D_, TS - D_].astype(float); y = np.flatnonzero(mid > 0); g, e, d, h = pairs(np.asarray(CH).astype(str)[gi[y]], mid[y]); m = g == gi[y][e]; assert np.allclose(np.abs(d[m]), D_, atol=1); CD[n] = float(np.median(contact(g[m], d[m], h[m])))
     print("median contact at distance", {k: round(v, 5) for k, v in CD.items()}, flush=True); JB = [(t, s) for s in SRC for t in (CT if s == "chip" else TFS)]
     with Pool(min(NC, 20)) as p: RS = [r for r in p.imap_unordered(job, JB, chunksize=1) if r[2] is not None]
-    out, rows, FT = {}, [], []; RF = pd.read_csv(f"{OB}/link_strength_floors_raw.tsv", sep="\t").set_index(["source", "mark"]).typical_peak_activity if LS_MODE == "mix" else None; RN = {"ownI": "raw, q 0.05", "stdI": "raw, p 1e-5 and q 1e-2"}
+    out, rows, FT = {}, [], []; RF = pd.read_csv(f"{OB}/link_strength_six_floors_raw.tsv", sep="\t").set_index(["source", "mark"]).typical_peak_activity if LS_MODE == "mix" else None; RN = {"ownI": "raw, q 0.05", "stdI": "raw, p 1e-5 and q 1e-2"}
     for s in SRC:
         for v in MN:
             X = sorted([(t, o[v]) for t, s_, o in RS if s_ == s], key=lambda x: TFS.index(x[0])); ty = float(np.median(np.concatenate([x[1][0] for x in X]))); own_ty = ty; ty = float(RF.loc[(RN[s], MN[v])]) if LS_MODE == "mix" else ty; fl = {"hard 100 kb, share 0.02": None, **{n: ty * CD[n] for n in FL}}; FT.append(dict(source=SRC[s], mark=MN[v], typical_peak_activity=ty, typical_peak_of_this_source=own_ty, **{f"floor {n}": fl[n] for n in FL}))
@@ -51,7 +51,7 @@ if __name__ == "__main__":
     if LS_MODE == "raw":
         A1 = np.load(f"{OB}/lists_peak_strength.npz", allow_pickle=True); A2 = np.load(f"{OB}/lists_peak_regions_100kb.npz", allow_pickle=True); df = {f"{s}|{v}": int((out[f"{s}|{v}|hard 100 kb, share 0.02"] != ((A2[f"chip|{v}"] if s == "chip" else A1[f"{s}|{v}|100 kb"]) & OK)).sum()) for s in SRC for v in MN}
     elif LS_MODE == "mix":
-        A1 = np.load(f"{OB}/lists_link_strength_raw.npz", allow_pickle=True); w_ = np.array(TFS) != "ZNF768"; df = "none saved"; print("@@DIFF, 76 TFs: source|mark|rule|pairs raw strength|pairs imputed signal|only raw|only imputed signal")
+        A1 = np.load(f"{OB}/lists_link_strength_six_raw.npz", allow_pickle=True); w_ = np.array(TFS) != "ZNF768"; df = "none saved"; print("@@DIFF, 76 TFs: source|mark|rule|pairs raw strength|pairs imputed signal|only raw|only imputed signal")
         for k, L in out.items(): s, v, n = k.split("|"); a, b = A1[f"{s[:-1]}|{v}|{n}"] & w_[:, None], L & w_[:, None]; print(f"{SRC[s]}|{v}|{n}|{a.sum()}|{b.sum()}|{(a & ~b).sum()}|{(b & ~a).sum()}")
     else: A1 = np.load(f"{OB}/lists_imputed_peak_strength.npz", allow_pickle=True); df = {f"{s}|{v}": int((out[f"{s}|{v}|hard 100 kb, share 0.02"] != (A1[f"{s}|{v}|100 kb"] & OK)).sum()) for s in SRC for v in MN}
-    print("check, TF-gene pairs of the hard 100 kb lists that differ from the saved ones", df); np.savez_compressed(f"{OB}/lists_link_strength_{LS_MODE}.npz", tfs=np.array(TFS), genes=np.array(UG).astype(str), **out); pd.DataFrame(rows).round(3).to_csv(f"{OB}/link_strength_per_TF_{LS_MODE}.tsv", sep="\t", index=False); FT = pd.DataFrame(FT); FT.to_csv(f"{OB}/link_strength_floors_{LS_MODE}.tsv", sep="\t", index=False); print(FT.round(5).to_csv(sep="|", index=False)); print("done")
+    print("check, TF-gene pairs of the hard 100 kb lists that differ from the saved ones", df); np.savez_compressed(f"{OB}/lists_link_strength_six_{LS_MODE}.npz", tfs=np.array(TFS), genes=np.array(UG).astype(str), **out); pd.DataFrame(rows).round(3).to_csv(f"{OB}/link_strength_six_per_TF_{LS_MODE}.tsv", sep="\t", index=False); FT = pd.DataFrame(FT); FT.to_csv(f"{OB}/link_strength_six_floors_{LS_MODE}.tsv", sep="\t", index=False); print(FT.round(5).to_csv(sep="|", index=False)); print("done")
