@@ -380,3 +380,16 @@ Asked by the user (2026-12-17 20:50Z): "Get me these six TF's Raw, Imputed, and 
 
 ## The same boxes for all 19 TFs with ChIP-seq (m84_chip_tfs.py, 2026-12-17, written before the figure)
 Asked by the user (2026-12-17 21:22Z): "Can we do exactly the same for all the TFs with ChIP-seq?", with the six-TF picture of the strength top 2,000. Same lists (strength top 2,000, all genes with any signal if fewer), same four boxes (all tested genes, ChIP-seq, raw, imputed unmasked), same look as the picture: white median, mean as a cross, whiskers to 1.5 x box height, every gene beyond as a dot, number of genes under each label, own y axis per TF. 19 panels. Fewer than 5 genes: dots, no box. ZNF768 has no unmasked imputed version. One gene is taken off the axis and marked with an arrow if its fold change minus 1 is more than twice that of the next gene. Workbook with one sheet per TF. No tests.
+
+## Peak cutoff check (m84_peak_cutoffs.py, 2026-12-18, written before any number)
+Asked by the user (2026-12-18 16:47Z): "also for the ChIP-seq peaks, check if they follow our standard of p<10^-5 and q<10^-2, also check our binding peaks". A count only, nothing is filtered or rebuilt.
+- ChIP-seq: every peak file behind the ChIP-seq ABC of the 19 TFs (m85_abc.py with the hg38 ZNF282 peaks). Per file: source, cell line, caller, peaks, whether narrowPeak columns 8 (-log10 p) and 9 (-log10 q) hold values or -1, the smallest of each, peaks with column 8 above 5, column 9 above 2, and both. Verdict: follows (all peaks pass both), does not, or cannot be checked (a column is missing).
+- Ours: the lab MACS2 narrowPeak of each TF: peaks, peaks with q <= 0.05 (the current rule), peaks with p < 1e-5 and q < 1e-2, elements (peaks plus promoters), elements with 5 reads or more, all and those with a peak. Median, range, TFs under 100 peaks on the standard.
+
+## Binding x histone marks, all links, no top-gene cut (m84_binding_histone_build.py, m84_binding_histone.py, 2026-12-18, written before any number)
+Asked by the user (2026-12-18 16:47Z): no filtering by top genes; ChIP-seq x H3K27ac and our data x H3K27ac, and the trimethylation for repressors. List = every gene with a link (share >= 0.02).
+- Ours: the saved links of m84_histone_build.py (activity sqrt(own x mark), q 0.05 peaks plus promoters, 5 own reads, links to 5 Mb, no pseudocount).
+- ChIP-seq: the ChIP-seq ABC of m85 (peaks plus promoters, activity = peak signal scaled to the sample median, an element needs a peak) with activity sqrt(ChIP signal x mark reads per million). The version without a mark must give the saved all-links ChIP-seq lists.
+- Marks: H3K27ac SRX18002015/16; H3K27me3 GSE293622. H3K27me3 is computed for all TFs, reported for EZH2, MTF2, PCGF6, RBBP4, RBBP7, SETDB1, HP1 (ChIP-seq: EZH2, PCGF6, SETDB1, HP1).
+- Against the knockdowns: |z| >= 2.5, precision, recall, ratio over random tested genes of the same expression (1,000 draws, 95 % range), own over swapped lists. Groups: 19 ChIP TFs, all 77 TFs, repressive TFs.
+- Boxes: linked genes in the knockdown, and as many random tested genes in non-targeting control cells (draw 1 of 20), CV on top.
