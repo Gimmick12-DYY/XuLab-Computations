@@ -478,3 +478,11 @@ Asked for on 2026-12-18 18:34Z. Imputed, unmasked, 76 TFs (no file for ZNF768). 
 - Reported: list sizes next to the same regions with cell counts, and how many genes differ.
 - Added before any number of the peak strength lists was made: the usual columns for both peak strength versions, raw and imputed (m84_peak_strength_table.py): list sizes, sharing between TFs, and apart from them the comparison with the knockdowns, next to the read and cell count versions.
 - Found on the way: MACS2 places the summit of a flat-topped peak at a different base of the same plateau from run to run (0 to 1 % of the peaks); chromosome, p and q are the same, in the same order. The first summits stay in use and only take over the signal value.
+
+### Added: links by their own strength instead of the share (m84_link_strength_floor.py, m84_link_strength_table.py, 2026-12-18, written before any number)
+Why: with only the peaks of one TF, a lone peak has a share of 1 at any distance, so the distance limit does all the work.
+- Link strength = sqrt(peak strength x mark) x Hi-C contact, as in the peak strength lists; links up to 2 Mb; no share. A peak on the promoter of another gene still cannot link.
+- Floors per source and mark: the strength of a typical peak at 20, 50, 100 and 250 kb. Typical peak = median activity over all accepted peaks of all TFs of the source. Contact at a distance = median over all genes of the contact between the gene start and the points exactly that far up and downstream. A link counts at or above the floor.
+- Sources: ChIP-seq (19 TFs), ours at q 0.05 and at p < 1e-5 and q < 1e-2, imputed unmasked at the same two cutoffs; x H3K27ac, x H3K27me3 for the 7 repressors.
+- Next to the hard 100 kb list with a share of 0.02 or more: list sizes, sharing between TFs, best link over 100 and 500 kb, share of the hard 100 kb links that stay. Apart from them the knockdown comparison.
+- All four floors are reported. None is picked by the knockdown result.
