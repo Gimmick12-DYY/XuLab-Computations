@@ -490,3 +490,7 @@ Why: with only the peaks of one TF, a lone peak has a share of 1 at any distance
 - Signal step, fix: MACS2 lists some sub-peaks of one interval in another order between runs, so sub-peaks are paired by p and q inside the interval, not by row. Intervals, p and q must still equal the first call.
 - Signal step, second fix: in 2 to 7 peaks per TF (5 TFs checked) MACS2 reports the other summit of the interval between runs, with another p. First call stays; the signal of these peaks is the median signal of the 51 peaks nearest in p. At most 10 peaks or 1 in 10,000 per TF, else the job stops.
 - Two stricter floors added before their numbers (the owner chose link strength as the rule on 2026-12-18): a typical peak at 5 and at 10 kb, same definition, so six floors for every source. New files with "six" in the name. Also the spread of list sizes at 5, 10 and 20 kb and the three longest lists with their peak numbers. The choice of the floor is the owner's, not the knockdown result's.
+
+### Added: the 19-TF figure with a minimum link strength (m84_link_strength_tf_panels.py, 2026-12-18, written before any number)
+- The figure the owner asked for at 18:13Z, for the lists with floors of a typical peak at 5, 10 and 20 kb: all tested genes, ChIP-seq, raw, imputed (p < 1e-5 and q < 1e-2), x H3K27ac, all linked genes, one file per floor. The four earlier figures stay.
+- Box lines for these and for the q 0.05 peaks and the raw peaks with imputed signal, and one workbook with all genes. No floor is chosen here.
