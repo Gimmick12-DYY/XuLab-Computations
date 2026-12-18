@@ -404,3 +404,13 @@ The user on the stricter peaks and the histone marks: "especially for imputed da
 - Technical check on CTCF and ADNP before the rest: the summit bin must be the highest bin of its direct neighbours for at least 90 % of the kept summits. If not, the plan is changed here before any list is made.
 - Lists: both site rules; elements = sites plus bins with a gene start, 5 cells or more; activity = cells per million, sqrt(x H3K27ac), sqrt(x H3K27me3); all links, share >= 0.02. Binding only with the current sites must give the saved lists.
 - Tables: added to the pooled and per-TF sheets, with the share of genes that two TFs' lists have in common (median Jaccard, lists of 50 genes or more). Groups without ZNF768 for the imputed rows. Boxes: one figure per mark for the imputed data.
+
+### Why the ChIP-seq lists stay long (m84_share_check.py, 2026-12-18, written before any number)
+The user: "Why is ChIP-seq lists stay that high?" Answer given before this check: the share is relative to the total of the gene, so with few elements per gene nearly every one passes 0.02, and H3K27ac hardly moves the shares. This count tests it. No list is changed; the saved link files hold only the links, not the totals, so the totals are computed again with the same code and must give back the saved lists.
+- Versions: ChIP-seq (19 TFs) and ours at q 0.05 (the 19, and all 77), binding only and x H3K27ac. Tested genes only.
+- C1: elements with activity above 0 within 5 Mb, per gene: quartiles, % of genes with none, 1 to 49, 50 or more; for ours also the elements with 5 reads or more, and the part of the total held by elements under the floor.
+- C2: share of the best element that may link (promoter keep rule and floor): median, % of genes at 0.02, 0.05, 0.1, 0.2, 0.5 or more.
+- C3: distance of the best linked element: under 1 kb, 1 to 100 kb, over 100 kb.
+- C4: genes linked by binding only and not with H3K27ac: all their linking elements have no H3K27ac read, or the share fell under 0.02.
+- C5: per ChIP TF: peaks, elements with a link, linked genes, median elements per gene.
+- Support for the answer: long lists at few elements per gene, with best shares far above 0.02. Against it: many elements per gene, or best shares close to 0.02.

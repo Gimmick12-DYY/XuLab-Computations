@@ -1,0 +1,29 @@
+# m84 (SPEC.md, "Why the ChIP-seq lists stay long"): elements per gene, best share, distance of the links and why links are lost with H3K27ac; ChIP-seq and ours at q 0.05.
+src_sb = open("/work/users/d/y/dyy12/XuLab/regulatome/m84_redo/m84_strength_build.py").read(); exec(src_sb[:src_sb.index("def lists(")]); src_hb = open(f"{R}/m84_redo/m84_histone_build.py").read(); exec(src_hb[src_hb.index("def marks(f):"):src_hb.index("def elements(t):")])
+OB = f"{R}/m84_redo/out/binding_histone"; SV = np.load(f"{OB}/lists.npz", allow_pickle=True); CU = (.02, .05, .1, .2, .5); LAB = {"chip": "ChIP-seq", "own": "ours, q 0.05"}; SV = {k: SV[k] for k in SV.files if k.split("|")[-1] in ("only", "ac")}
+def one(a_):
+    t, src = a_; i = TFS.index(t)
+    if src == "chip": fs, kd = ([GA_[t][1]], GA_[t][2]) if t in GA_ else (GB_[t][0], "narrow"); S = [peaks(f, kd) for f in fs]; npk = sum(len(x[0]) for x in S); E = el(np.concatenate([x[0] for x in S]), np.concatenate([x[1] for x in S])); a = peak_activity(E, S); ok = a > 0
+    else:
+        f = f"{V}/macs2/TF.{t}/TF.{t}_peaks.narrowPeak"; c, p = np.array([], str), np.array([], np.int64)
+        if os.path.exists(f) and os.path.getsize(f): P = pd.read_csv(f, sep="\t", header=None, usecols=[0, 1, 8, 9]); P = P[P[8] >= -np.log10(.05)]; c, p = P[0].values.astype(str), (P[1] + P[9]).values
+        npk = len(c); E = el(c, p); X, n = ends(f"{FR}/TF.{t}.bed.gz"); r = cnt(X, E["c"], E["s"], E["e"]); a = r / n * 1e6; ok = r >= 5
+    g, e, T_ = E["g"], E["el"], OK[i]; K = rpm("ac", E["c"], E["s"], E["e"]); rows, L0 = [], None; N_ = T_.sum()
+    for v in ("only", "ac"):
+        act = a if v == "only" else np.sqrt(a * K); w = act[e] * E["C"]; S = np.bincount(g, w, nG); sh = w / np.where(S[g] > 0, S[g], 1); cand = E["keep"] & ok[e] & (w > 0); k = cand & (sh >= .02); M = np.zeros(nG, bool); M[g[k]] = True; assert ((M & T_) == SV[f"{src}|{v}"][i]).all(), (t, src, v)
+        ne = np.bincount(g, w > 0, nG)[T_]; nf = np.bincount(g, (w > 0) & ok[e], nG)[T_]; top = np.zeros(nG); np.maximum.at(top, g[cand], sh[cand]); tt = top[T_]; un = np.bincount(g, np.where(ok[e], 0, sh), nG)[T_ & (S > 0)]; o = np.flatnonzero(k); o = o[np.lexsort((-sh[o], g[o]))]; b = o[np.r_[True, g[o][1:] != g[o][:-1]]] if len(o) else o; b = b[T_[g[b]]]; d = E["d"][b]; nl = len(b); q = np.percentile(ne, (25, 50, 75)); z = max(nl, 1)
+        rows.append(dict(TF=t, source=LAB[src], version="binding only" if v == "only" else "x H3K27ac", peaks=npk, tested=int(N_), linked_genes=nl, elements_with_a_link=len(np.unique(e[k & T_[g]])), elements_per_gene_Q1=q[0], elements_per_gene_median=q[1], elements_per_gene_Q3=q[2], usable_elements_per_gene_median=np.median(nf), genes_no_element_pct=100 * (ne == 0).mean(), genes_1_to_49_pct=100 * ((ne > 0) & (ne < 50)).mean(), genes_50_or_more_pct=100 * (ne >= 50).mean(), total_held_under_floor_median_pct=100 * np.median(un) if len(un) else np.nan, best_share_median=np.median(tt), **{f"best_share_{c_}_pct": 100 * (tt >= c_).mean() for c_ in CU}, best_link_under_1kb_pct=100 * (d < 1e3).sum() / z, best_link_1_to_100kb_pct=100 * ((d >= 1e3) & (d <= 1e5)).sum() / z, best_link_over_100kb_pct=100 * (d > 1e5).sum() / z))
+        if v == "only": L0 = k; M0 = M & T_
+        else: lost = M0 & ~M; lv = np.bincount(g, L0 & (act[e] > 0), nG) > 0; rows[-1].update(lost_genes=int(lost.sum()), lost_all_links_without_mark=int((lost & ~lv).sum()), lost_share_under_cutoff=int((lost & lv).sum()))
+    print(t, src, flush=True); return rows
+if __name__ == "__main__":
+    setup(); MK = {"ac": marks(f"{R}/m2b_abc_k27ac/inputs/h3k27ac_hek293t_srx18002015_16.tagAlign.gz")}
+    with Pool(min(NC, 10)) as p: D = pd.DataFrame([r for x in p.map(one, [(t, "chip") for t in CT] + [(t, "own") for t in TFS], chunksize=1) for r in x])
+    num = [c for c in D.columns if c not in ("TF", "source", "version")]; PO = []
+    for n, s, ts in (("19 ChIP TFs", "ChIP-seq", CT), ("19 ChIP TFs", "ours, q 0.05", CT), ("77 TFs", "ours, q 0.05", TFS)):
+        for v in ("binding only", "x H3K27ac"): q = D[(D.source == s) & (D.version == v) & D.TF.isin(ts)]; m = q[num].median(); w = q.linked_genes / q.linked_genes.sum(); m = m.to_dict(); m.update({c: (q[c] * w).sum() for c in num if c.startswith("best_link")}); m.update({c: q[c].sum() for c in num if c.startswith("lost")}); PO.append(dict(TFs=n, source=s, version=v, **m))
+    PO = pd.DataFrame(PO); print("@@POOLED"); print(PO.round(3).T.to_csv(sep="|", header=False)); print("@@CHIP"); q = D[D.source == "ChIP-seq"]; print(q[["TF", "version", "peaks", "elements_with_a_link", "linked_genes", "elements_per_gene_median", "best_share_median", "best_link_under_1kb_pct", "best_link_1_to_100kb_pct", "best_link_over_100kb_pct"]].round(3).to_csv(sep="|", index=False))
+    note = pd.DataFrame(dict(note=["Elements in the total of a gene: every element within 5 Mb with a signal above 0. ChIP-seq: merged peaks; a promoter without a peak has no signal. Ours: peaks and promoters with 1 read or more, so elements under the 5-read floor count in the total but cannot link.", "A gene's own promoter can link it. Promoters of other genes count in the total but cannot link.", "pooled: median over TFs of the per-TF value; best_link columns are over all linked genes of the group, lost columns are sums.", "best_share: share of the best element that may link the gene, 0 if there is none. lost: linked by binding only, not with H3K27ac.", "Computed with the code of the lists; it gives back the saved lists for every TF."]))
+    with pd.ExcelWriter(f"{OB}/why_chip_lists_stay_long_share_check.xlsx", engine="openpyxl") as w:
+        for n, d in (("notes", note), ("pooled", PO), ("per_TF", D)): d.round(4).to_excel(w, sheet_name=n, index=False); ws = w.sheets[n]; ws.freeze_panes = "A2"; [setattr(ws.column_dimensions[y[0].column_letter], "width", 130 if n == "notes" else 17) for y in ws.columns]
+    print("done")
