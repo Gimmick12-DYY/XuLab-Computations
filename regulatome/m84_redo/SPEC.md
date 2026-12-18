@@ -560,3 +560,6 @@ The user, 2026-12-18 20:58Z: 40 % of the ChIP-seq peaks with 2 or more genes mus
 - The build scripts stopped on a name set twice (H_); renamed, nothing else changed. No number had come out.
 - A genome-wide HEK293T list is already here and becomes the main one: SEdb SE_02_1951, hg38, 342 super-enhancers (results_3d_model/se_sedb). Our own ROSE-like call stays as a second version.
 - Rule (b): in a super-enhancer every passing gene, every other peak only its strongest gene (one_SE). The version with shared promoters stays as an extra row. Added: share of all peaks in a super-enhancer, and of pairs linked only from beyond 20 kb. Extra links alone are counted over one gene per peak.
+
+### Added: the three missing ENCODE files (2026-12-18)
+The user's yes of 20:59Z: ENCFF921GNM and ENCFF589XGU (ZNF768) and ENCFF029VLD (SETDB1 control) from encodeproject.org, 16.5 GB (m84_chip_recall_fetch.sh, md5 checked). Then ZNF768 and SETDB1 are called as the other five, and table, lists and scores are made again with all 7 (seven_recalled).
