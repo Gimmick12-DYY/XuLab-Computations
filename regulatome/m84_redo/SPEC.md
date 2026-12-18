@@ -477,3 +477,4 @@ Asked for on 2026-12-18 18:34Z. Imputed, unmasked, 76 TFs (no file for ZNF768). 
 - Binding signal: the MACS2 signal column (highest of the bin, scaled to the median of the TF), no cell counts. Activity sqrt(signal x mark), H3K27ac, and H3K27me3 for the repressors; 100 kb, 500 kb, 2 Mb; share of 0.02 or more.
 - Reported: list sizes next to the same regions with cell counts, and how many genes differ.
 - Added before any number of the peak strength lists was made: the usual columns for both peak strength versions, raw and imputed (m84_peak_strength_table.py): list sizes, sharing between TFs, and apart from them the comparison with the knockdowns, next to the read and cell count versions.
+- Found on the way: MACS2 places the summit of a flat-topped peak at a different base of the same plateau from run to run (0 to 1 % of the peaks); chromosome, p and q are the same, in the same order. The first summits stay in use and only take over the signal value.
