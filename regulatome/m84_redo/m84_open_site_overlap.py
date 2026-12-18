@@ -32,7 +32,7 @@ def one(a_):
     rows = []
     for k in (("chip",) if src == "chip" else ("own", "std")):
         c, s, e = get(t, k); h = np.isin(c, CHS); c, s, e = c[h], s[h], e[h]; on = touch(c, s, e, ME); q = dict(TF=t, peaks_from={"chip": "ChIP-seq", "own": "ours, q 0.05", "std": "ours, p 1e-5 and q 1e-2"}[k], peaks=len(c), on_candidate_elements=int(on.sum()), off_candidate_elements=int((~on).sum()), on_pct=100 * on.mean() if len(c) else np.nan, reads_in_peaks=np.nan, reads_on_elements_pct=np.nan)
-        if X is not None: m = merged(c, s, e); n1 = n2 = 0; n1, n2 = (sum(x) for x in zip(*[((y := inside(m, ch, X[ch])).sum(), (y & inside(ME, ch, X[ch])).sum()) for ch in CHS])); q.update(reads_in_peaks=int(n1), reads_on_elements_pct=100 * n2 / n1 if n1 else np.nan)
+        if X is not None: m = merged(c, s, e); Y = [(inside(m, ch, X[ch]), inside(ME, ch, X[ch])) for ch in CHS]; n1, n2 = sum(int(y.sum()) for y, _ in Y), sum(int((y & o_).sum()) for y, o_ in Y); q.update(reads_in_peaks=int(n1), reads_on_elements_pct=100 * n2 / n1 if n1 else np.nan)
         rows.append(q)
     return rows
 if __name__ == "__main__":
