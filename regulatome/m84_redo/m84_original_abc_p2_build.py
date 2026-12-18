@@ -1,7 +1,7 @@
 # m84 (SPEC.md, "Added: P2"): published ABC activity over candidate elements and the peaks of the TF; links only through elements with a peak.
 src_o = open("/work/users/d/y/dyy12/XuLab/regulatome/m84_redo/m84_original_abc_build.py").read(); exec(src_o[:src_o.index("def act_(a_):")]); FM = {"ac": FM["ac"], "atac": f"{R}/m2_abc/inputs/omniatac_merged.tn5.tagAlign.gz"}
 def one(a_):
-    t, src = a_; i = TFS.index(t); pc, ps, pe = peaks_of(t, src) if t else (np.array([], str), np.array([], np.int64), np.array([], np.int64)); h = np.isin(pc, CHS); pc, ps, pe = pc[h], ps[h], pe[h]
+    t, src = a_; i = TFS.index(t) if t else None; pc, ps, pe = peaks_of(t, src) if t else (np.array([], str), np.array([], np.int64), np.array([], np.int64)); h = np.isin(pc, CHS); pc, ps, pe = pc[h], ps[h], pe[h]
     c, s, e, pr = union(pc, ps, pe); n = len(c); cand, peak, same = np.zeros(n, bool), np.zeros(n, bool), np.full(n, -1)
     for ch in CHS:
         m = np.flatnonzero(c == ch)
