@@ -555,3 +555,8 @@ Test only, no main list or figure changes. Binding x mark, H3K27me3 for the 7 re
 The user, 2026-12-18 20:58Z: 40 % of the ChIP-seq peaks with 2 or more genes must be wrong, they can't all be super-enhancers; but one gene per peak rules a super-enhancer out. So: a peak links its strongest passing gene; every gene whose own promoter it sits on; and all passing genes only if it lies in a super-enhancer.
 - Super-enhancers as ROSE does: H3K27ac of HEK293T (SRX18002015/16), MACS2 q 0.01 (no input here), peaks within 2.5 kb of a gene start left out, stitched within 12.5 kb, ranked by reads, cut at slope 1.
 - Counts: peaks with 2 or more genes that lie in a super-enhancer, on a shared promoter, or neither. Scores as before for: every gene, one, one + promoter, one + promoter + super-enhancer; and the extra links alone, in and outside super-enhancers. ChIP-seq (19) and ours q < 0.05 (19 and 77). Test only, no peaks dropped, 100 kb.
+
+### Amended: several genes per peak only with evidence (2026-12-18, before any number of it)
+- The build scripts stopped on a name set twice (H_); renamed, nothing else changed. No number had come out.
+- A genome-wide HEK293T list is already here and becomes the main one: SEdb SE_02_1951, hg38, 342 super-enhancers (results_3d_model/se_sedb). Our own ROSE-like call stays as a second version.
+- Rule (b): in a super-enhancer every passing gene, every other peak only its strongest gene (one_SE). The version with shared promoters stays as an extra row. Added: share of all peaks in a super-enhancer, and of pairs linked only from beyond 20 kb. Extra links alone are counted over one gene per peak.
