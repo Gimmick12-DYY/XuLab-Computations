@@ -465,3 +465,8 @@ After the remark of 2026-12-18 18:27Z that every read on a promoter is treated a
 - C2 sharing: for each promoter (start +/- 250 bp, identical ones once) with a peak in at least one TF, the share of the TFs that have a peak on it. The same for sites outside promoters: peak middles of all TFs taken left to right, one 500 bp window per group, a TF counts if a region of it overlaps the window. Median, and how many are in at least half and at least 90 % of the TFs with any peak.
 - C3, ours: share of the reads of a TF in its peaks that lie in peaks on a promoter.
 - Checks: list sizes must equal the saved ones.
+
+### Added: our peaks, not reads, as the binding signal (m84_peak_strength_activity.py, 2026-12-18, written before any number)
+Asked for on 2026-12-18 18:31Z: peaks as the input, not reads. In the peaks-only lists the regions are already peaks, but the binding part of the activity of our data was still the reads in the region. Here it is the strength of the peak (signal column of the MACS2 file, scaled to the median of the TF), as for ChIP-seq. No read counts of ours are used.
+- Ours, q 0.05 and p < 1e-5 and q < 1e-2, 77 TFs; activity sqrt(peak strength x mark), H3K27ac, and H3K27me3 for the repressors; 100 kb, 500 kb, 2 Mb; share of 0.02 or more as before.
+- Reported: list sizes next to the lists with reads, and how many genes differ. Expected before the run: little change in size, since a gene with a single peak has a share of 1 with either signal.
