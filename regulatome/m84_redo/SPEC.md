@@ -521,3 +521,4 @@ The user on 2026-12-18 20:09Z, after hearing that the published score has ATAC x
 
 ### Added: recall and precision of binding x histone mark (m84_binding_mark_recall_precision.py, 2026-12-18, written before any number of it)
 Asked by the user 2026-12-18 20:19Z. The lists of the last box plot, |z| >= 2.5: hits over linked genes (precision) and over knockdown genes (recall), pooled and per TF, next to the mean of 1,000 draws of random tested genes of the same expression. 19 ChIP TFs and 77 TFs; five sources. A TF without a list counts in the recall. Table only; it picks no cutoff.
+- Same table for the published ABC score lists (P2, H3K27me3 for the repressors), asked by the coordinator; both as new sheets in the box plot workbook (argument published).
