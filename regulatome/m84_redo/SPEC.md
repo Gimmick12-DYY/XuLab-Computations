@@ -514,3 +514,7 @@ The user's rule (2026-12-18 16:47Z, again 19:27Z): H3K27me3 for the repressors. 
 
 ### Added: ZBTB7A with H3K27me3 (m84_original_abc_p2_me3_zbtb7a.py, 2026-12-18, written before any number)
 The user asked on 2026-12-18 20:00Z whether ZBTB7A is not repressive too. A side look: ZBTB7A alone, same code and rules as for the 7 repressors, all sources; table with both marks and box lines, no figure. The group of 7 stays as it is; ZBTB7A stays on H3K27ac in all current lists until the user decides.
+
+### Added: the box plot with binding x histone mark (m84_binding_mark_peak_counts.py, m84_original_abc_p2_boxes_with_controls.py bind, 2026-12-18, written before any number of it)
+The user on 2026-12-18 20:09Z, after hearing that the published score has ATAC x mark: "let's still use binding x ac/me". From here the lists are: own peaks as the only sites, activity sqrt(peak strength x H3K27ac), x H3K27me3 for the 7 repressors, Hi-C contact, 100 kb, share 0.02. These lists exist (link_strength_six, the rows "hard 100 kb"); nothing is linked again. The published ABC lists stay on disk.
+- Figure as before: ChIP-seq, ours, imputed unmasked, random genes in control cells; both peak cutoffs; CV, peaks used, genes; TFs sorted by the CV of these ChIP-seq lists; box lines, workbook, summary rows. New count: peaks that make a link. Check: the saved lists must come back.

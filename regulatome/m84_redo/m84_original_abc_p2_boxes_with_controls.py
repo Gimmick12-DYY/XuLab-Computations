@@ -1,13 +1,20 @@
 # m84 (SPEC.md, "Added: ChIP-seq, raw, imputed and random genes in one box plot"), step 2: fold change boxes of the 19 TFs; random genes are measured in non-targeting control cells; CV, peaks used and genes linked above the boxes.
-import sys; ME3 = "me3" in sys.argv[1:]  # me3: the 7 repressors with their H3K27me3 lists
+import sys; BIND = "bind" in sys.argv[1:]; ME3 = BIND or "me3" in sys.argv[1:]  # bind: peak strength x mark, own peaks within 100 kb, instead of the published ABC score  # me3: the 7 repressors with their H3K27me3 lists
 src_q = open("/work/users/d/y/dyy12/XuLab/regulatome/m84_redo/m84_original_abc_p2_tf_panels.py").read(); exec(src_q[:src_q.index("SRCS = [(")]); from matplotlib import font_manager; import glob; [font_manager.fontManager.addfont(x) for x in glob.glob("/work/users/d/y/dyy12/fonts/arial/*.ttf")]; plt.rcParams["font.family"] = "Arial"
 exec(next(l for l in s7_.split("\n") if l.startswith("RG = ")).split("; st = ")[0])
 P = np.load(f"{OB}/lists_original_abc_P2.npz", allow_pickle=True); Q = np.load(f"{OB}/lists_original_abc_P2_imputed_unmasked.npz", allow_pickle=True)
 for z in (P, Q): assert (z["tfs"].astype(str) == np.array(TF)).all() and (z["genes"].astype(str) == GEN).all()
+if BIND:
+    H_ = "hard 100 kb, share 0.02"; z1, z2 = (np.load(f"{OB}/lists_link_strength_six_{m}.npz", allow_pickle=True) for m in ("raw", "imp")); RP = ["EZH2", "MTF2", "PCGF6", "RBBP4", "RBBP7", "SETDB1", "HP1"]; ir = [list(TF).index(t) for t in RP]; P, Q = {}, {}
+    for z in (z1, z2): assert (z["tfs"].astype(str) == np.array(TF)).all() and (z["genes"].astype(str) == GEN).all()
+    for z, D_, ks in ((z1, P, ("chip", "std", "own")), (z2, Q, ("impstd", "impq"))):
+        for k in ks: L = z[f"{k}|ac|{H_}"].copy(); L[ir] = z[f"{k}|me3|{H_}"][ir]; D_[f"{k}P2|P"] = L
 tl = list(TF); ALL = "All 19 TFs"; x = np.r_[0, np.arange(19) + 1.35]; GY, GT = "#9A9A9A", "#5E5E5E"; CNT = pd.read_csv(f"{OB}/counts_original_abc_P2_imputed_unmasked.tsv", sep="\t").set_index(["source", "TF"]); rec, cvs = [], {}; num = lambda v: "–" if v is None else f"{v:,}"; cvt = lambda v: f"{cv(v):.3f}"[1:] if len(v) >= 5 else "–"; GL = lambda L, t: F[tl.index(t), np.flatnonzero(L[tl.index(t)])]
 c0 = {t: (-cv(GL(P["chipP2|P"] & OK, t)) if (P["chipP2|P"] & OK)[tl.index(t)].sum() >= 5 else 9) for t in o19}; OD = sorted(o19, key=c0.get); T_ = [ALL] + OD; print("TF order", OD)
-LBL = {t: t for t in T_}; SUF = "_H3K27me3_for_repressors" if ME3 else ""
-if ME3:
+LBL = {t: t for t in T_}; SUF = "_H3K27me3_for_repressors" if ME3 else ""; BASE = "fold_change_boxes_binding_times_histone_mark_own_peaks_100kb_with_imputed" if BIND else f"fold_change_boxes_published_ABC_score_own_peaks_added_with_imputed{SUF}"
+if BIND:
+    CNT = pd.concat([pd.read_csv(f"{OB}/binding_mark_100kb_peaks_with_a_link_{m}.tsv", sep="\t") for m in ("raw", "imp")]); CNT = CNT[CNT.mark == np.where(CNT.TF.isin(RP), "me3", "ac")]; CNT["source"] += "P2"; CNT = CNT.set_index(["source", "TF"]); LBL.update({t: f"{t} (me3)" for t in RP})
+elif ME3:
     z = np.load(f"{OB}/lists_original_abc_P2_repressors_H3K27me3.npz", allow_pickle=True); assert (z["tfs"].astype(str) == np.array(TF)).all() and (z["genes"].astype(str) == GEN).all(); RP = list(z["repressors"].astype(str)); ir = [tl.index(t) for t in RP]; P, Q = ({k: q[k].copy() for k in q.files if k.endswith("P2|P")} for q in (P, Q))
     for q in (P, Q):
         for k in q: q[k][ir] = z[k[:-1] + "me3"][ir]
@@ -34,7 +41,7 @@ for CUT, r_, i_, FC in (("standard", "std", "impstd", "standard_peaks"), ("q 0.0
             a.text(-.68, y, f"{h}, {n[0].lower() + n[1:] if n != 'ChIP-seq' else n}", transform=tr, ha="right", va="center", fontsize=12.5, color=d); [a.text(u, y, g(t), transform=tr, ha="center", va="center", fontsize=12.5, color=d, fontweight="bold" if t == ALL else "normal") for t, u in zip(T_, x)]; y += .042
         y += .018
     f.legend([plt.Rectangle((0, 0), 1, 1, color=c) for _, c, _ in A], ["ChIP-seq", "Our data", "Imputed", "Random genes, control cells"], frameon=False, ncol=4, loc="lower center", fontsize=15, bbox_to_anchor=(.55, .005), columnspacing=2.5, handlelength=2.2)
-    FN = f"fold_change_boxes_published_ABC_score_own_peaks_added_with_imputed{SUF}_{FC}"; f.savefig(f"{PI}/{FN}.png", dpi=200); plt.close(f)
+    FN = f"{BASE}_{FC}"; f.savefig(f"{PI}/{FN}.png", dpi=200); plt.close(f)
     for n, _, _ in A:
         for t in T_: v = B[n, t]; w = np.percentile(v, (5, 25, 50, 75, 95)) if len(v) else [np.nan] * 5; q = dict(peak_cutoff=CUT, box=n, TF=t, genes=len(v), peaks=K.get((n, t)), peaks_with_a_link=KL.get((n, t)), CV=cv(v) if len(v) >= 2 else np.nan, **dict(zip(("whisker_low", "Q1", "median", "Q3", "whisker_high"), w)), no_data=n == "Imputed" and t == "ZNF768"); cs = [cv(y_) for y_ in R20[t]]; q.update(CV_lowest_of_20_draws=min(cs), CV_highest_of_20_draws=max(cs)) if n == "Random genes" else None; rec.append(q)
 D = pd.DataFrame(rec); print("@@LINES whiskers 5 and 95 %")
@@ -47,6 +54,7 @@ for j, (g, u, n, L) in enumerate((("19 ChIP TFs", u19, "ChIP-seq", P["chipP2|P"]
     L = L & OK; q = full(L, u, T77, 20295000 + j); SM.append(dict(TFs=g, source=n, TFs_with_a_list=q["TFs_with_list"], median_genes=q["median_genes"], smallest=q["smallest"], largest=q["largest"], tested_pct=100 * np.median([L[i].sum() / OK[i].sum() for i in np.flatnonzero(u & L.any(1))]), shared_by_two_TFs_pct=jac(L, u), ratio=q["over_same_expression"], low=q["low"], high=q["high"], p=q["p"], own_over_swapped=q["own_over_swapped"], swap_p=q["swap_p"]))
 SM = pd.DataFrame(SM); print("@@SUMMARY"); print(SM.round(4).to_csv(sep="|", index=False))
 note = pd.DataFrame(dict(note=["Links: published ABC score of 0.02 or more; sites = the 142,706 candidate elements plus the TF's own peaks; a link needs a peak of the TF in the site.", "Standard = p < 1e-5 and q < 1e-2, for our data and the imputed data. ChIP-seq peaks as published. Imputed = the unmasked version, 1 kb peaks; no file for ZNF768.", "peaks = peaks put into the score, overlapping ones merged. peaks_with_a_link = those in a site that links at least one tested gene.", "Random genes: as many random tested genes as our raw list has (as the ChIP-seq list where raw has none), fold change in as many non-targeting control cells as the knockdown has, same lanes, against the remaining control cells. Draw 1 of 20 in the plot.", "Boxes: quartiles, whiskers 5 to 95 %. CV = SD / mean. Under 5 genes: dots in the plot, no CV there. All 19 TFs pools the genes of all TFs and adds up the peaks.", "list_sizes: ratio = knockdown genes over random genes of the same expression."] + (["EZH2, MTF2, PCGF6, RBBP4, RBBP7, SETDB1 and HP1: activity sqrt(ATAC x H3K27me3). All other TFs: sqrt(ATAC x H3K27ac). TF order as in the figure with H3K27ac for all."] if ME3 else [])))
-with pd.ExcelWriter(f"{OB}/fold_change_boxes_published_ABC_score_own_peaks_added_with_imputed{SUF}.xlsx", engine="openpyxl") as w:
+if BIND: note.loc[0, "note"] = "Links: sites = the TF's own peaks only, within 100 kb of the gene start. Activity = sqrt(peak strength x H3K27ac), for EZH2, MTF2, PCGF6, RBBP4, RBBP7, SETDB1 and HP1 sqrt(peak strength x H3K27me3); times Hi-C contact; score = share of the TF's own sites near the gene, 0.02 or more. A peak on another gene's promoter does not link."; note.loc[2, "note"] = "peaks = peaks used as sites, overlapping ones merged (500 bp around the summit, 1 kb for imputed). peaks_with_a_link = those that link at least one tested gene."; note = note[~note.note.str.startswith("EZH2, MTF2")]
+with pd.ExcelWriter(f"{OB}/{BASE}.xlsx", engine="openpyxl") as w:
     for n, d in (("notes", note), ("boxes", D), ("list_sizes", SM)): d.round(4).to_excel(w, sheet_name=n, index=False); ws = w.sheets[n]; ws.freeze_panes = "A2"; [setattr(ws.column_dimensions[c[0].column_letter], "width", 150 if n == "notes" else 18) for c in ws.iter_cols(max_row=1)]
 print("done")
