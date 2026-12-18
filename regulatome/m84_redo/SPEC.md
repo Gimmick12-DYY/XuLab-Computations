@@ -511,3 +511,6 @@ The user's rule (2026-12-18 16:47Z, again 19:27Z): H3K27me3 for the repressors. 
 - EZH2, MTF2, PCGF6, RBBP4, RBBP7, SETDB1, HP1: activity sqrt(ATAC x H3K27me3) on all elements, the 142,706 and the own peaks. Contact, 5 Mb, share over all elements, 0.02, link only through an element with a peak: unchanged. So is the rule that a peak on the own promoter always links; those genes cannot change with the mark and are counted. H3K27me3 (GSE293622) has no published reference scale: reads per million as they are; ATAC on the published scale.
 - Sources: ChIP-seq (EZH2, PCGF6, SETDB1, HP1), ours and imputed unmasked at both cutoffs. The H3K27ac lists stay. Check: the same code gives them back.
 - Table per TF and source: peaks, peaks with a link, genes with each mark, genes in both, knockdown ratios apart. Figure with the H3K27me3 lists for the repressors, marked on the label, TF order as before.
+
+### Added: ZBTB7A with H3K27me3 (m84_original_abc_p2_me3_zbtb7a.py, 2026-12-18, written before any number)
+The user asked on 2026-12-18 20:00Z whether ZBTB7A is not repressive too. A side look: ZBTB7A alone, same code and rules as for the 7 repressors, all sources; table with both marks and box lines, no figure. The group of 7 stays as it is; ZBTB7A stays on H3K27ac in all current lists until the user decides.
