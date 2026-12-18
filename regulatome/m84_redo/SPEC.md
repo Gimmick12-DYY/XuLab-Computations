@@ -536,3 +536,6 @@ The user, 2026-12-18 20:47Z: 20 kb removes longer distal enhancer links. So the 
 
 ### Added: near and distal links of four 100 kb settings (m84_chip_sweep_distal2.py, 2026-12-18, written before any number of it)
 ChIP-seq only, 19 TFs, share 0.02, |z| >= 2.5, all at 100 kb: all peaks; strongest 50 %; minimum link strength above the pooled 50th percentile; both. Share of links, and of pairs by their nearest linking peak, beyond 20 and 50 kb. Pairs with a linking peak within 20 kb against pairs linked only from beyond: hits over 1,000 draws of the same expression. Nothing is built for our data or imputed.
+
+### Added: fewer genes per peak (m84_chip_sweep_per_peak.py, 2026-12-18, written before any number of it)
+The user, 2026-12-18 20:48Z: the problem is that we model too many links to the genes. Counts on ChIP-seq (baseline): genes per linking peak, peaks per linked gene, TFs per gene. Then a peak links only its 3, 2 or 1 strongest genes (strength x mark x contact) instead of every gene that passes, 100 kb, share 0.02, all peaks and the strongest 50 %. No distance rule is added. |z| 2.5, odd and even halves, |z| 4, distal-only pairs. All eight settings are printed.
