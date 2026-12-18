@@ -20,7 +20,7 @@ for CUT, r_, i_, FC in (("standard", "std", "impstd", "standard_peaks"), ("q 0.0
         B[n, ALL] = np.concatenate([B[n, t] for t in OD]); K[n, ALL], KL[n, ALL] = (sum(q[n, t] or 0 for t in OD) for q in (K, KL))
     NR = {t: len(B["Our data", t]) or len(B["ChIP-seq", t]) for t in OD}; R20 = {t: [FK[d, tl.index(t), RG[d, tl.index(t)][:NR[t]]] for d in range(20)] for t in OD}; R20[ALL] = [np.concatenate([R20[t][d] for t in OD]) for d in range(20)]; B.update({("Random genes", t): R20[t][0] for t in T_}); assert all(len(R20[t][0]) == NR[t] and np.isfinite(R20[t]).all() for t in OD)
     A = [(n, c, d) for n, _, _, c, d in S] + [("Random genes", GY, GT)]
-    f, a = plt.subplots(figsize=(19, 10)); f.subplots_adjust(left=.118, right=.993, top=.655, bottom=.15); tr = a.get_xaxis_transform(); lo, hi = [], []
+    f, a = plt.subplots(figsize=(19, 10)); f.subplots_adjust(left=.118, right=.993, top=.655, bottom=.19 if ME3 else .15); tr = a.get_xaxis_transform(); lo, hi = [], []
     for j, (n, c, d) in enumerate(A):
         for t, u in zip(T_, x):
             v, u = B[n, t], u + (j - 1.5) * .215
