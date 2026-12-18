@@ -498,3 +498,9 @@ Why: with only the peaks of one TF, a lone peak has a share of 1 at any distance
 ### Added: the 19-TF figure with the published ABC score (m84_original_abc_p2_tf_panels.py, 2026-12-18, written before any number)
 - On 2026-12-18 19:13Z the owner chose the published ABC score at 0.02 as the test for a link (P2 lists: own peaks added as sites), and did not like the floors of a typical peak at a set distance. The floor lists stay on disk and are not used further.
 - Figure: all tested genes, ChIP-seq, raw; all linked genes; one file for the standard peaks and one for q 0.05. No imputed box, its use is open. Box lines and a workbook with every gene. Check: list sizes equal the saved P2 counts.
+
+### Added: ChIP-seq, raw, imputed and random genes in one box plot (m84_original_abc_p2_imputed.py, m84_original_abc_p2_boxes_with_controls.py, 2026-12-18, written before any number)
+Asked by the user on 2026-12-18 19:18Z, with their earlier 19-TF box plot: add the imputed data, write the number of peaks used and genes linked for each box, random genes with the control cell setting of 2026-12-17.
+- Links: published ABC score at 0.02, own peaks added as sites (P2). Imputed: the unmasked version, its standard peaks (1 kb bins) enter as sites in the same way; no imputed signal in the score. Standard peaks (p < 1e-5, q < 1e-2) for ours and imputed. Check: two saved lists must come back.
+- Random box: 1,000 random tested genes per TF in as many non-targeting control cells as the knockdown has, same lanes, against the remaining controls; draw 1 of 20 in the plot. One random box per TF, so a fixed number of genes, since the three lists differ in length.
+- Boxes: quartiles, whiskers 5 to 95 %, TF order of the earlier plot. Above: CV, peaks put in (overlapping ones merged), linked genes.
