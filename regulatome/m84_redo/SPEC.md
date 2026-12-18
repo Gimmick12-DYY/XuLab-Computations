@@ -470,3 +470,9 @@ After the remark of 2026-12-18 18:27Z that every read on a promoter is treated a
 Asked for on 2026-12-18 18:31Z: peaks as the input, not reads. In the peaks-only lists the regions are already peaks, but the binding part of the activity of our data was still the reads in the region. Here it is the strength of the peak (signal column of the MACS2 file, scaled to the median of the TF), as for ChIP-seq. No read counts of ours are used.
 - Ours, q 0.05 and p < 1e-5 and q < 1e-2, 77 TFs; activity sqrt(peak strength x mark), H3K27ac, and H3K27me3 for the repressors; 100 kb, 500 kb, 2 Mb; share of 0.02 or more as before.
 - Reported: list sizes next to the lists with reads, and how many genes differ. Expected before the run: little change in size, since a gene with a single peak has a share of 1 with either signal.
+
+### Added: the same for the imputed data, peak strength as the signal (m84_imputed_peak_signal.py, m84_imputed_peak_strength.py, 2026-12-18, written before any number)
+Asked for on 2026-12-18 18:34Z. Imputed, unmasked, 76 TFs (no file for ZNF768). The MACS2 signal column was not kept when the imputed sites were called, so the same call is run again and must give the same peaks, p and q.
+- Regions: MACS2 peaks of the imputed calls only, 1 kb bins of the summits, at q 0.05 and at p < 1e-5 and q < 1e-2. The "current sites" (a cutoff on the number of cells) are not peaks and are left out here.
+- Binding signal: the MACS2 signal column (highest of the bin, scaled to the median of the TF), no cell counts. Activity sqrt(signal x mark), H3K27ac, and H3K27me3 for the repressors; 100 kb, 500 kb, 2 Mb; share of 0.02 or more.
+- Reported: list sizes next to the same regions with cell counts, and how many genes differ.

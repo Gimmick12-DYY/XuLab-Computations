@@ -1,0 +1,4 @@
+# m84 (SPEC.md, "Added: the same for the imputed data, peak strength as the signal"), step 1: the MACS2 call of m84_imputed_sites.py again, keeping the signal column. usage: TF name or index.
+src_s = open("/work/users/d/y/dyy12/XuLab/regulatome/m84_redo/m84_imputed_sites.py").read()
+for a_s, b_s in (('/imputed_sites"; os', '/imputed_sites_signal"; os'), ("p=P[7], q=P[8]))", "p=P[7], q=P[8], signal=P[6]))"), ('P.to_csv(f"{O}/{t}.summits.tsv.gz"', 'old = pd.read_csv(f"{O[:-7]}/{t}.summits.tsv.gz", sep="\\t"); assert len(old) == len(P) and (old.summit.values == P.summit.values).all() and (old.c.values == P.c.values).all() and np.allclose(old.p, P.p) and np.allclose(old.q, P.q); P.to_csv(f"{O}/{t}.summits.tsv.gz"')): assert src_s.count(a_s) == 1, a_s; src_s = src_s.replace(a_s, b_s)
+exec(src_s)
