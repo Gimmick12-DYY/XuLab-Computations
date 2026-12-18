@@ -393,3 +393,6 @@ Asked by the user (2026-12-18 16:47Z): no filtering by top genes; ChIP-seq x H3K
 - Marks: H3K27ac SRX18002015/16; H3K27me3 GSE293622. H3K27me3 is computed for all TFs, reported for EZH2, MTF2, PCGF6, RBBP4, RBBP7, SETDB1, HP1 (ChIP-seq: EZH2, PCGF6, SETDB1, HP1).
 - Against the knockdowns: |z| >= 2.5, precision, recall, ratio over random tested genes of the same expression (1,000 draws, 95 % range), own over swapped lists. Groups: 19 ChIP TFs, all 77 TFs, repressive TFs.
 - Boxes: linked genes in the knockdown, and as many random tested genes in non-targeting control cells (draw 1 of 20), CV on top.
+
+### Added: our peaks at p < 1e-5 and q < 1e-2 (m84_standard_peaks_build.py, 2026-12-18, written before any number of this version)
+The user calls p < 1e-5 and q < 1e-2 the standard and wants fewer linked genes; our links use q <= 0.05. Our lists are built once more from the peaks that pass both (narrowPeak column 8 above 5, column 9 above 2). Unchanged: promoters kept as elements, 5 own reads, Hi-C contact, links to 5 Mb, share >= 0.02, all links. Activities: binding only, x H3K27ac, x H3K27me3. The q 0.05 versions stay; both peak rules go side by side in the tables, and the boxes get a row for the standard peaks. The ENCODE ChIP-seq peak sets are not changed. Code check: with the q 0.05 rule the same code must give the saved links.
