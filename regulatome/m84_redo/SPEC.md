@@ -494,3 +494,7 @@ Why: with only the peaks of one TF, a lone peak has a share of 1 at any distance
 ### Added: the 19-TF figure with a minimum link strength (m84_link_strength_tf_panels.py, 2026-12-18, written before any number)
 - The figure the owner asked for at 18:13Z, for the lists with floors of a typical peak at 5, 10 and 20 kb: all tested genes, ChIP-seq, raw, imputed (p < 1e-5 and q < 1e-2), x H3K27ac, all linked genes, one file per floor. The four earlier figures stay.
 - Box lines for these and for the q 0.05 peaks and the raw peaks with imputed signal, and one workbook with all genes. No floor is chosen here.
+
+### Added: the 19-TF figure with the published ABC score (m84_original_abc_p2_tf_panels.py, 2026-12-18, written before any number)
+- On 2026-12-18 19:13Z the owner chose the published ABC score at 0.02 as the test for a link (P2 lists: own peaks added as sites), and did not like the floors of a typical peak at a set distance. The floor lists stay on disk and are not used further.
+- Figure: all tested genes, ChIP-seq, raw; all linked genes; one file for the standard peaks and one for q 0.05. No imputed box, its use is open. Box lines and a workbook with every gene. Check: list sizes equal the saved P2 counts.
