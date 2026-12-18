@@ -1,5 +1,5 @@
 # m84 (SPEC.md, "Added: own peaks as the only regions, up to 2 Mb, and the imputed data"): unmasked imputed sites as the only regions, activity sqrt(imputed signal x mark), 100 kb and 2 Mb.
-src_h = open("/work/users/d/y/dyy12/XuLab/regulatome/m84_redo/m84_imputed_histone_build.py").read(); exec(src_h[:src_h.index("def job(t):")]); REP = ["EZH2", "MTF2", "PCGF6", "RBBP4", "RBBP7", "SETDB1", "HP1"]; DI = {"100 kb": 1e5, "2 Mb": 2e6}; SN = {"imp": "imputed unmasked, current sites", "impstd": "imputed unmasked, p 1e-5 and q 1e-2"}; VN = {"ac": "x H3K27ac", "me3": "x H3K27me3"}
+src_h = open("/work/users/d/y/dyy12/XuLab/regulatome/m84_redo/m84_imputed_histone_build.py").read(); exec(src_h[:src_h.index("\ndef job(t):")]); REP = ["EZH2", "MTF2", "PCGF6", "RBBP4", "RBBP7", "SETDB1", "HP1"]; DI = {"100 kb": 1e5, "2 Mb": 2e6}; SN = {"imp": "imputed unmasked, current sites", "impstd": "imputed unmasked, p 1e-5 and q 1e-2"}; VN = {"ac": "x H3K27ac", "me3": "x H3K27me3"}
 def job(t):
     f = f"{UW}/{t.lower()}/{VER['unmasked']}"
     if not os.path.exists(f): return t, {}, []
