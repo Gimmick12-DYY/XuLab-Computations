@@ -1,0 +1,10 @@
+# m84 (SPEC.md, the two "peak strength" sections): sizes, sharing between TFs and the knockdown comparison for the peak strength lists, next to the read and cell count versions.
+src_t = open("/work/users/d/y/dyy12/XuLab/regulatome/m84_redo/m84_binding_histone.py").read(); exec(src_t[:src_t.index("\nfor g, u, ks in G:")]); A1, A2 = (np.load(f"{OB}/{f}.npz", allow_pickle=True) for f in ("lists_peak_strength", "lists_imputed_peak_strength")); assert all((z["tfs"].astype(str) == np.array(TF)).all() and (z["genes"].astype(str) == M8["genes"].astype(str)).all() for z in (A1, A2)); R_ = []
+VS = [("raw, q 0.05", A1, "own", "own", "reads"), ("raw, p 1e-5 and q 1e-2", A1, "std", "std", "reads"), ("imputed unmasked, q 0.05", A2, "impq", None, ""), ("imputed unmasked, p 1e-5 and q 1e-2", A2, "impstd", "impstd", "cell counts"), ("imputed unmasked, current sites", None, None, "imp", "cell counts")]
+for g, u, v in (("all TFs", ua_, "ac"), ("ChIP TFs", u19, "ac"), ("7 repressive TFs", ur, "me3")):
+    for nm, A, k, old, cn in VS:
+        for d, x in (("100 kb", "R"), ("500 kb", "H"), ("2 Mb", "M")):
+            for sig, l in (("peak strength", A[f"{k}|{v}|{d}"] & OK if A is not None else None), (cn, L[f"{old}{x}|{v}"] if old else None)):
+                if l is None: continue
+                uu = u & NOI if nm.startswith("imputed") else u; f = full(l, uu, T, 20295000 + len(R_)); R_.append(dict(TFs=g, peaks=nm, mark={"ac": "H3K27ac", "me3": "H3K27me3"}[v], distance=d, signal=sig, TFs_with_list=f["TFs_with_list"], median_genes=f["median_genes"], smallest=f["smallest"], largest=f["largest"], tested_linked_median_pct=100 * np.median([l[i].sum() / OK[i].sum() for i in np.flatnonzero(uu & l.any(1))]), shared_by_two_TFs_pct=jac(l, uu), precision_pct=f["precision_pct"], recall_pct=f["recall_pct"], ratio=f["over_same_expression"], low=f["low"], high=f["high"], own_over_swapped=f["own_over_swapped"]))
+R_ = pd.DataFrame(R_); R_.to_csv(f"{OB}/peak_strength_table.tsv", sep="\t", index=False); print("@@TABLE"); print(R_.round(3).to_csv(sep="|", index=False)); print("done")

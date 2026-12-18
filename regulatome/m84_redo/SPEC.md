@@ -476,3 +476,4 @@ Asked for on 2026-12-18 18:34Z. Imputed, unmasked, 76 TFs (no file for ZNF768). 
 - Regions: MACS2 peaks of the imputed calls only, 1 kb bins of the summits, at q 0.05 and at p < 1e-5 and q < 1e-2. The "current sites" (a cutoff on the number of cells) are not peaks and are left out here.
 - Binding signal: the MACS2 signal column (highest of the bin, scaled to the median of the TF), no cell counts. Activity sqrt(signal x mark), H3K27ac, and H3K27me3 for the repressors; 100 kb, 500 kb, 2 Mb; share of 0.02 or more.
 - Reported: list sizes next to the same regions with cell counts, and how many genes differ.
+- Added before any number of the peak strength lists was made: the usual columns for both peak strength versions, raw and imputed (m84_peak_strength_table.py): list sizes, sharing between TFs, and apart from them the comparison with the knockdowns, next to the read and cell count versions.
