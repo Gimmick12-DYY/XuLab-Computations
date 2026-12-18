@@ -438,3 +438,11 @@ Today's lists replace the accessibility by the TF signal and divide only by the 
 - Score = activity x contact over the sum over all elements within 5 Mb. TF to gene only through an element with a peak of the TF, at 0.02 or more; the own promoter is always linked when it has a peak and promoters of other genes do not link, as in P.
 - Also: added low-accessibility sites (no candidate element touched) per TF, how many reach 0.02 for any gene, and tested genes linked only through such sites.
 - Checks: without peaks the code gives back the published links; normalised ATAC x H3K27ac gives the published activity.
+
+### Added: links from the TF's own peaks within 100 kb (m84_peak_regions_100kb.py, 2026-12-18, written before any number)
+Asked for on 2026-12-18 18:09Z: the binding selects the candidate regions, the same binding times H3K27ac or H3K27me3 is the activity, 100 kb instead of 5 Mb. The Perturb-seq lists are left out for now: no scoring.
+- Candidate regions: only the peaks of the TF, summit +/- 250 bp, overlapping ones merged. No promoters without a peak, no ATAC sites. ChIP-seq (19 TFs), ours at q 0.05 and at p < 1e-5 and q < 1e-2 (77 TFs).
+- Activity: sqrt(binding x mark), reads per million of the mark in the region; binding = ChIP-seq peak strength or our reads per million. No 5-read floor, the peak call takes its place. H3K27ac for all TFs, H3K27me3 for the seven repressive TFs. No mark reads, no activity.
+- Share = activity x Hi-C contact over the sum over the regions of the TF with the middle within 100 kb of the gene start. Link at 0.02 or more. A peak in a promoter links that gene only, as before.
+- Difference from the 100 kb lists of earlier today: those also took every promoter as a region in our data, with the 5-read floor. For ChIP-seq nothing changes, since a region already needed a peak; check: the ChIP-seq lists must be the same.
+- Reported: regions, links, linked genes (of the tested genes), overlap between TFs, linked genes with a single region, and how many more genes have any region with activity within 100 kb, to show what the 0.02 does.
