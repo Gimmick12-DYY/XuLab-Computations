@@ -1,0 +1,4 @@
+# m84 (SPEC.md, "Added: links from the TF's own peaks within 100 kb"): the two box plot figures with the lists from own peaks only.
+src_hx = open("/work/users/d/y/dyy12/XuLab/regulatome/m84_redo/m84_binding_histone_boxes.py").read(); i0_, i1_ = src_hx.index("Z3 = np.load("), src_hx.index('D = pd.DataFrame(OUT); D["binding"]'); src_hx = src_hx[:i0_] + src_hx[i1_:]
+for a_, b_n, n_ in (("/lists.npz", "/lists_peak_regions_100kb.npz", 1), ("/lists_standard_peaks.npz", "/lists_peak_regions_100kb.npz", 1), ("fold_change_boxes_all_links_", "fold_change_boxes_own_peaks_only_100kb_", 2), ('"ChIP-seq × H3K27ac"', '"ChIP-seq × H3K27ac, 100 kb"', 1), ('"ChIP-seq × H3K27me3"', '"ChIP-seq × H3K27me3, 100 kb"', 1), ("q 0.05 peaks", "q 0.05, 100 kb", 2), ("standard peaks", "standard, 100 kb", 2), ("/boxes.tsv", "/boxes_peak_regions_100kb.tsv", 1)): assert src_hx.count(a_) == n_, (a_, src_hx.count(a_)); src_hx = src_hx.replace(a_, b_n)
+exec(src_hx)
