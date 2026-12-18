@@ -1,5 +1,5 @@
 # m84 (SPEC.md, "Added: a peak keeps the genes nearly as strong as its best one"). usage: build | score chip | score ours
-import sys; AV = sys.argv[:]; WH = AV[1]; BD = "/work/users/d/y/dyy12/XuLab/regulatome/m84_redo"; RP_ = ["EZH2", "MTF2", "PCGF6", "RBBP4", "RBBP7", "SETDB1", "HP1"]; RULE_ = "hard 100 kb, share 0.02"; RL = ("every", "relative_0.25", "relative_0.5", "one_SE", "one"); NM = f"{BD}/out/binding_histone/lists_relative_links.npz"; TC = f"{BD}/out/binding_histone/relative_links_counts.tsv"
+import sys; AV = sys.argv[:]; WH = AV[1]; BD = "/work/users/d/y/dyy12/XuLab/regulatome/m84_redo"; RP_ = ["EZH2", "MTF2", "PCGF6", "RBBP4", "RBBP7", "SETDB1", "HP1"]; RULE_ = "hard 100 kb, share 0.02"; RL = ("every", "relative_0.25", "relative_0.5", "one_SE", "one"); LNK_ = f"{BD}/out/binding_histone/lists_relative_links.npz"; TC = f"{BD}/out/binding_histone/relative_links_counts.tsv"
 if WH == "build":
     sys.argv = ["x", "raw"]; s_ = open(f"{BD}/m84_link_strength_floor.py").read(); exec(s_[:s_.index('\nif __name__ == "__main__":') + 1]); SE = pd.read_csv("/work/users/d/y/dyy12/XuLab/results_3d_model/se_sedb/HEK293T_WT_SEdb_SE_02_1951_hg38.bed", sep="\t", header=None).iloc[:, :3]; SE.columns = ["chrom", "start", "end"]
     def inside(E, n):
@@ -24,10 +24,10 @@ if WH == "build":
     for (t, s), (_, L, _) in zip(JB, RS):
         i = TFS.index(t); assert (L["every"] == Z[f"{s}|{'me3' if t in RP_ else 'ac'}|{RULE_}"][i]).all(), (t, s)
         for k, l in L.items(): out.setdefault(f"{s}|{k}", np.zeros((len(TFS), nG), bool))[i] = l
-    np.savez_compressed(NM, tfs=np.array(TFS), genes=np.array(UG).astype(str), **out); pd.DataFrame([r[0] for r in RS]).fillna(0).to_csv(TC, sep="\t", index=False); print("every-gene lists equal the saved ones", len(JB))
+    np.savez_compressed(LNK_, tfs=np.array(TFS), genes=np.array(UG).astype(str), **out); pd.DataFrame([r[0] for r in RS]).fillna(0).to_csv(TC, sep="\t", index=False); print("every-gene lists equal the saved ones", len(JB))
     for n, s, w in (("ChIP-seq 19", "chip", CT), ("ours 19", "own", CT), ("ours 77", "own", TFS)): x = np.concatenate([r[2] for (t, u), r in zip(JB, RS) if u == s and t in w]); print(f"@@H3 {n} | peaks with 2 or more genes under relative 0.5: {len(x)} | median distance to the strongest gene {np.median(x[:, 0]):.0f} bp, to the second {np.median(x[:, 1]):.0f} bp | both within 1 kb {100 * (x.max(1) <= 1000).mean():.1f} %")
 else:
-    MD = AV[2]; c_ = open(f"{BD}/m84_chip_sites.py").read(); exec(c_[:c_.index("D = {}; G = [")]); Z = np.load(NM, allow_pickle=True); assert (Z["tfs"].astype(str) == np.array(TF)).all() and (Z["genes"].astype(str) == M8["genes"].astype(str)).all(); s = {"chip": "chip", "ours": "own"}[MD]; C = pd.read_csv(TC, sep="\t"); C = C[C.source == s].set_index("TF"); T0 = T & OK; n_ = 0
+    MD = AV[2]; c_ = open(f"{BD}/m84_chip_sites.py").read(); exec(c_[:c_.index("D = {}; G = [")]); Z = np.load(LNK_, allow_pickle=True); assert (Z["tfs"].astype(str) == np.array(TF)).all() and (Z["genes"].astype(str) == M8["genes"].astype(str)).all(); s = {"chip": "chip", "ours": "own"}[MD]; C = pd.read_csv(TC, sep="\t"); C = C[C.source == s].set_index("TF"); T0 = T & OK; n_ = 0
     for g, u in (("19 ChIP TFs", u19), ("77 TFs", np.ones(len(TF), bool))):
         if s == "chip" and g[0] == "7": continue
         ID = np.flatnonzero(u); c = C.reindex([TF[i] for i in ID]).fillna(0).sum(numeric_only=True)
