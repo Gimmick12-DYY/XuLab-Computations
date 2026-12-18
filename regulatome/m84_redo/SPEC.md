@@ -447,3 +447,10 @@ Asked for on 2026-12-18 18:09Z: the binding selects the candidate regions, the s
 - Difference from the 100 kb lists of earlier today: those also took every promoter as a region in our data, with the 5-read floor. For ChIP-seq nothing changes, since a region already needed a peak; check: the ChIP-seq lists must be the same.
 - Reported: regions, links, linked genes (of the tested genes), overlap between TFs, linked genes with a single region, and how many more genes have any region with activity within 100 kb, to show what the 0.02 does.
 - Added after the request for the same rows as before (m84_peak_regions_100kb_boxes.py, before any score was made): rows in binding_times_histone_all_links.xlsx with the usual columns against the knockdowns, and the two box plot figures. List sizes lead the report; the knockdown columns stand apart.
+
+### Added: own peaks as the only regions, up to 2 Mb, and the imputed data (m84_peak_regions_2mb.py, m84_peak_regions_imputed.py, m84_peak_regions_tf_panels.py, 2026-12-18, written before any number)
+Asked for on 2026-12-18 18:13Z: 2 Mb, since links can span 1 to 2 Mb, and an updated version of the 19-TF knockdown figure.
+- The build of the 100 kb section with a 2 Mb limit (sum and links), next to 100 kb: ChIP-seq, ours at both peak cutoffs, x H3K27ac, x H3K27me3 for the repressors.
+- Imputed (unmasked, no file for ZNF768), same rule: regions = the imputed sites of the TF only (1 kb bins), current sites and standard sites (MACS2, p < 1e-5 and q < 1e-2); activity sqrt(imputed cells with a call per million x mark); no read floor, no promoter bins without a site; 100 kb and 2 Mb.
+- For 2 Mb also: linked genes whose best link (highest share) is more than 100 kb away.
+- Rows in binding_times_histone_all_links.xlsx as before. Figure: one panel per ChIP TF, fold change after the knockdown of all tested genes and of ALL linked genes of the ChIP-seq, raw and imputed lists (x H3K27ac). Four copies: 100 kb and 2 Mb, each with q 0.05 peaks and current imputed sites, and with standard peaks and standard imputed sites.
