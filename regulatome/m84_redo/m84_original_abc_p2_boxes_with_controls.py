@@ -1,5 +1,6 @@
 # m84 (SPEC.md, "Added: ChIP-seq, raw, imputed and random genes in one box plot"), step 2: fold change boxes of the 19 TFs; random genes are measured in non-targeting control cells; CV, peaks used and genes linked above the boxes.
 src_q = open("/work/users/d/y/dyy12/XuLab/regulatome/m84_redo/m84_original_abc_p2_tf_panels.py").read(); exec(src_q[:src_q.index("SRCS = [(")]); from matplotlib import font_manager; import glob; [font_manager.fontManager.addfont(x) for x in glob.glob("/work/users/d/y/dyy12/fonts/arial/*.ttf")]; plt.rcParams["font.family"] = "Arial"
+exec(next(l for l in s7_.split("\n") if l.startswith("RG = ")).split("; st = ")[0])
 P = np.load(f"{OB}/lists_original_abc_P2.npz", allow_pickle=True); Q = np.load(f"{OB}/lists_original_abc_P2_imputed_unmasked.npz", allow_pickle=True)
 for z in (P, Q): assert (z["tfs"].astype(str) == np.array(TF)).all() and (z["genes"].astype(str) == GEN).all()
 tl = list(TF); ALL = "All 19 TFs"; x = np.r_[0, np.arange(19) + 1.35]; GY, GT = "#9A9A9A", "#5E5E5E"; CNT = pd.read_csv(f"{OB}/counts_original_abc_P2_imputed_unmasked.tsv", sep="\t").set_index(["source", "TF"]); rec, cvs = [], {}; num = lambda v: "–" if v is None else f"{v:,}"; cvt = lambda v: f"{cv(v):.3f}"[1:] if len(v) >= 5 else "–"; GL = lambda L, t: F[tl.index(t), np.flatnonzero(L[tl.index(t)])]
