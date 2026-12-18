@@ -414,3 +414,10 @@ The user: "Why is ChIP-seq lists stay that high?" Answer given before this check
 - C4: genes linked by binding only and not with H3K27ac: all their linking elements have no H3K27ac read, or the share fell under 0.02.
 - C5: per ChIP TF: peaks, elements with a link, linked genes, median elements per gene.
 - Support for the answer: long lists at few elements per gene, with best shares far above 0.02. Against it: many elements per gene, or best shares close to 0.02.
+
+### Added: links up to 100 kb next to 5 Mb (m84_100kb_build.py, m84_100kb_boxes.py, 2026-12-18, written before any number)
+The lists stay long because weak elements far away reach 0.02 of a relative total. Second version with a distance limit, side by side; the 5 Mb lists stay.
+- Only elements within 100 kb of the gene start (element middle) count, in the total and as links. share >= 0.02 of that total. All else unchanged, no top-N.
+- ChIP-seq, ours at q 0.05, ours at p < 1e-5 and q < 1e-2; binding only, x H3K27ac, x H3K27me3 (H3K27me3 reported for the repressors). Not for the imputed data.
+- Check: the same code with 5 Mb gives back the saved lists of all three sources.
+- Tables: rows added to the pooled and per-TF sheets. Boxes: the two figures of the 5 Mb lists, redrawn with the 100 kb lists.
