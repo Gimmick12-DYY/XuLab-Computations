@@ -1,0 +1,13 @@
+# m84 (SPEC.md, "Added: the same for the imputed data"), step 1: MACS2 without control on the pooled unmasked imputed calls of one TF, lab settings, 1 kb reads at bin centres. usage: m84_imputed_sites.py <TF name or index in the 77>
+import sys, os, subprocess, shutil; import numpy as np, pandas as pd, scipy.sparse as sp
+X = "/work/users/d/y/dyy12/XuLab"; R = f"{X}/regulatome"; TFS = list(np.load(f"{R}/m82_all_cell_benchmark/out/benchmark_all_cells.npz", allow_pickle=True)["tfs"].astype(str)); a = sys.argv[1]; t = TFS[int(a)] if a.isdigit() else a; f = f"{X}/unified/work/{t.lower()}/impute/matrix_csr.npz.pre_openmask"
+O = f"{R}/m84_redo/out/binding_histone/imputed_sites"; os.makedirs(O, exist_ok=True); W = f"{O}/tmp_{t}"
+if not os.path.exists(f): print(t, "no unmasked imputed file"); sys.exit(0)
+reg = [l.strip() for l in open(f"{X}/unified/work/nfya/impute/regions.tsv")]; own = [l.strip() for l in open(f"{X}/unified/work/{t.lower()}/impute/regions.tsv")]; assert own == reg; c = np.array([r.split(":")[0] for r in reg]); s = np.array([int(r.split(":")[1].split("-")[0]) for r in reg], np.int64)
+m = sp.load_npz(f).tocsr(); assert m.shape[0] == len(s) and (m.data > 0).all(); r = np.diff(m.indptr).astype(np.int64); del m; os.makedirs(W, exist_ok=True)
+with open(f"{W}/reads.bed", "w") as h:
+    for i in np.flatnonzero(r): h.write(f"{c[i]}\t{s[i] + 500}\t{s[i] + 502}\n" * r[i])
+subprocess.run(f"env -u PYTHONPATH PATH=/work/users/d/y/dyy12/conda/envs/atac/bin:$PATH TMPDIR={W} macs2 callpeak -t {W}/reads.bed -f BED -n {t} -g hs -p 0.01 --nomodel --shift -500 --extsize 1000 --keep-dup all --call-summits --outdir {W} > {O}/{t}.log 2>&1", shell=True, check=True)
+P = pd.read_csv(f"{W}/{t}_peaks.narrowPeak", sep="\t", header=None); P = pd.DataFrame(dict(c=P[0].astype(str), start=P[1], end=P[2], summit=P[1] + P[9], p=P[7], q=P[8])); off = {k: np.flatnonzero(c == k)[0] for k in np.unique(c)}; n_ = {k: int((c == k).sum()) for k in off}; ok = P.c.isin(off) & (P.summit // 1000 < P.c.map(n_)); P = P[ok]; P["bin"] = P.c.map(off).astype(int) + P.summit // 1000; assert (s[P.bin.values] == P.summit.values // 1000 * 1000).all()
+P["cells"] = r[P.bin.values]; nb = np.maximum(r[np.maximum(P.bin.values - 1, 0)], r[np.minimum(P.bin.values + 1, len(r) - 1)]); P["top"] = P.cells.values >= nb; K = P[(P.p > 5) & (P.q > 2)]; P.to_csv(f"{O}/{t}.summits.tsv.gz", sep="\t", index=False); shutil.rmtree(W)
+print(f"@@{t}|calls {r.sum()}|summits {len(P)}|pass p {(P.p > 5).sum()}|pass q {(P.q > 2).sum()}|pass both {len(K)}|bins {K.bin.nunique()}|summit bin highest of its neighbours {100 * K.top.mean():.1f} %|cells in kept bins, min {K.cells.min()}, median {K.cells.median()}")
