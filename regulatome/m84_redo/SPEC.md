@@ -607,3 +607,6 @@ The user, 2026-12-20 01:49Z: "let each TF be one individual plot". The same boxe
 
 ### Added: is the shift of the boxes special to the linked genes (m84_median_shift_linked_and_not.py now | contact, 2026-12-20, written before its numbers)
 The user, 2026-12-20 03:15Z, sees a good trend in the plots. Per TF and list: median fold change of the linked and of the not linked tested genes, knockdown and 20 control draws; the difference linked minus not linked, and the CV of linked over not linked, each against the same in the 20 control draws. A shift or a wider box that the not linked genes share is an effect of the knockdown, not of the links.
+
+### Added: all tested genes as another box (m84_contact_rules_one_plot_per_tf_all_genes.py now | contact, 2026-12-20)
+The user, 2026-12-20 03:16Z, from the PI: another box for each TF, the distribution of all genes as before. All tested genes of the TF, linked or not, after its knockdown (grey), beside the six boxes of the plots per TF. New folders, nothing else changed.
