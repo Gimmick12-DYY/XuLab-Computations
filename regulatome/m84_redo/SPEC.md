@@ -604,3 +604,6 @@ The user, 2026-12-20 01:34Z (asked by the PI): the negative control must be the 
 
 ### Added: one plot per TF (m84_contact_rules_one_plot_per_tf.py now | contact, 2026-12-20)
 The user, 2026-12-20 01:49Z: "let each TF be one individual plot". The same boxes and numbers as the two figures with the same genes in control cells, one PNG per TF and one for all 19, each with its own y axis range. No new numbers.
+
+### Added: is the shift of the boxes special to the linked genes (m84_median_shift_linked_and_not.py now | contact, 2026-12-20, written before its numbers)
+The user, 2026-12-20 03:15Z, sees a good trend in the plots. Per TF and list: median fold change of the linked and of the not linked tested genes, knockdown and 20 control draws; the difference linked minus not linked, and the CV of linked over not linked, each against the same in the 20 control draws. A shift or a wider box that the not linked genes share is an effect of the knockdown, not of the links.
