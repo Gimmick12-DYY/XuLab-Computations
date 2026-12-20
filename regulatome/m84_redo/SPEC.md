@@ -567,3 +567,8 @@ The user's yes of 20:59Z: ENCFF921GNM and ENCFF589XGU (ZNF768) and ENCFF029VLD (
 ### Added: a peak keeps the genes nearly as strong as its best one (m84_relative_links.py, 2026-12-18, written before any number of it)
 The user, 21:03Z: only super-enhancer peaks with several genes "look weird", too much information given. So one rule for every peak without any label: its strongest gene, and every other passing gene with at least 0.5 (or 0.25) of that strength. Share 0.02 stays on top, all peaks, 100 kb. 0.5 and 0.25 are fixed here, not picked by the result.
 - Rows: every gene, relative 0.25, relative 0.5, SEdb super-enhancer rule, one gene. ChIP-seq (19 TFs), ours q < 0.05 (19 and 77). Columns as before plus the share of linking peaks with 2 or more genes. For peaks that keep 2 at 0.5: distance to the first and second gene. Test only.
+
+### Added: best gene plus half as strong, with the re-called ChIP-seq peaks (m84_best_gene_half.py, m84_best_gene_half_boxes.py, 2026-12-20, written before any number on the re-called peaks or the imputed data)
+A peak links to its strongest gene and to every other passing gene with at least half of that strength; everything else as now (binding x H3K27ac, H3K27me3 for the 7 repressors, x contact, 100 kb, share 0.02, all peaks). The user agreed to this rule as a test (2026-12-18 21:05Z); every-gene lists and figures stay.
+- ChIP-seq 19 TFs with the 7 ENCODE sets re-called, our raw q < 0.05 peaks (77 TFs), imputed unmasked q < 0.05 (76 TFs). The every-gene lists must equal the saved ones, ours the earlier relative 0.5 lists.
+- Rows as before, every gene next to the new rule, |z| >= 2.5; per TF for the 19. Box plot and workbook as new files.
