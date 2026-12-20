@@ -10,6 +10,7 @@ if CB_W == "links":
         if o is not None: L[0, TFS.index(t)], L[1, TFS.index(t)] = o["all"], o["2"]
     assert (L[0] == np.load(f"{WY_O}/lists_imp_atac.npz")["impq|6a"]).all(); np.savez_compressed(f"{CB_D}/{CB_N}_lists_combination.npz", tfs=np.array(TFS), genes=np.array(UG).astype(str), **{"impq|6a over ATAC and only beyond the neighbouring bin": L[1]}); print("row 6a equals the saved lists")
 elif CB_W == "chip":
+    setup()
     n18 = [t for t in CT if t != "ZNF768"]; CI = {t: merged(*(lambda E: (E["c"], E["s"], E["e"]))(sites(t, "chip")[0])) for t in n18}
     for v in ("6a", "6b"):
         H = np.full((18, 18), np.nan)
