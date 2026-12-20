@@ -1,0 +1,5 @@
+# m84 (SPEC.md, "Added: why the imputed data link so many genes"), step 2: the MACS2 call of m84_imputed_sites.py with the ATAC control. usage: a | b, then TF name or index in the 77
+import sys; import numpy as np; AC_V = sys.argv[1]; assert AC_V in "ab"; sys.argv = ["x", sys.argv[2]]; AC_R = "/work/users/d/y/dyy12/XuLab/regulatome/m84_redo"; AC_O = f"{AC_R}/out/imputed_why"; src_s = open(f"{AC_R}/m84_imputed_sites.py").read(); AC_Z = np.load(f"{AC_O}/bins.npz"); AC_T = list(AC_Z["tfs"].astype(str)); AC_K = AC_Z["open"] & AC_Z["map"]; AC_C = AC_Z["control"][AC_K].sum(); AC_I = AC_Z["imp"]
+def ac_opt(t): return f"-c {AC_O}/atac_control.bed" + (f" --ratio {AC_I[AC_T.index(t)][AC_K].sum() / AC_C:.6f}" if AC_V == "b" else "")
+for a_s, b_s in (('O = f"{R}/m84_redo/out/binding_histone/imputed_sites"', f'O = "{AC_O}/sites_over_ATAC_6{AC_V}"'), ("macs2 callpeak -t {W}/reads.bed", "macs2 callpeak -t {W}/reads.bed {ac_opt(t)}"), ("p=P[7], q=P[8]))", "p=P[7], q=P[8], signal=P[6]))")): assert src_s.count(a_s) == 1, a_s; src_s = src_s.replace(a_s, b_s)
+exec(src_s); print(f"@@6{AC_V} {t}|summits at q 0.05 {(P.q >= -np.log10(.05)).sum()}|{ac_opt(t)}")
