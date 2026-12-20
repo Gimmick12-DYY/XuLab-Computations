@@ -27,7 +27,7 @@ if CR_AV[1] == "build":
         if E is None or a is None: return t, src, None, [dict(rule=r, TF=t, peaks=0, peaks_with_a_link=0, links=0, links_over_20kb=0, peaks_with_2_or_more_genes=0) for r in rs]
         k = np.flatnonzero(np.abs(E["d"]) <= 2e6); g, e, d = E["g"][k], E["el"][k], np.abs(E["d"][k]); act = np.sqrt(a * rpm("me3" if t in CR_RP else "ac", E["c"], E["s"], E["e"]))[e]; ok = E["keep"][k] & OK[i][g]; h1 = d <= 1e5; b = np.floor((E["s"] + E["e"]) / 2 / RES).astype(np.int64)[e] - TS[g] // RES; nb = np.abs(b) <= 1
         sh = lambda w: ok & (w > 0) & (w >= .02 * np.bincount(g, w, nG)[g]); h = np.zeros(len(g)); h[h1] = np.nan_to_num(HIC[g[h1], b[h1] + HW]); oe = np.zeros(len(g)); oe[h1] = h[h1] / EXP[np.abs(b[h1])]; F = {"now": sh(np.where(h1, act * E["C"][k], 0)), CR_C: sh(act * h * plw(d, GREF, SREF) / plw(d, GAM, SCA) * h1) & (nb | (oe >= 1.5))}
-        if src != "impq": lp = on(PP, g, E["s"][e], E["e"][e]); assert not (lp & nb).any(); F.update(zip(CR_L, (sh(act * (lp & h1)), sh(act * ((lp & h1) | (nb & h1))), sh(act * (lp | (nb & h1))))))
+        if src != "impq": lp = on(PP, g.astype(np.int64), E["s"][e].astype(np.int64), E["e"][e].astype(np.int64)); assert not (lp & nb).any(); F.update(zip(CR_L, (sh(act * (lp & h1)), sh(act * ((lp & h1) | (nb & h1))), sh(act * (lp | (nb & h1))))))
         o, rw = {}, []
         for r, f in F.items():
             m, n = np.zeros(nG, bool), np.zeros(nG, bool); m[g[f]] = True; n[g[f & (d <= 20000)]] = True; o[r] = (m, n); u = np.bincount(e[f], minlength=len(a))
