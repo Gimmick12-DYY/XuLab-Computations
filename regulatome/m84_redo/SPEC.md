@@ -610,3 +610,4 @@ The user, 2026-12-20 03:15Z, sees a good trend in the plots. Per TF and list: me
 
 ### Added: all tested genes as another box (m84_contact_rules_one_plot_per_tf_all_genes.py now | contact, 2026-12-20)
 The user, 2026-12-20 03:16Z, from the PI: another box for each TF, the distribution of all genes as before. All tested genes of the TF, linked or not, after its knockdown (grey), beside the six boxes of the plots per TF. New folders, nothing else changed.
+- Changed the same day, before any number was read: all tested genes as a pair, after the knockdown and in control cells (draw 1 of 20, CV of all 20), first pair of each TF, in the big figures and the plots per TF (m84_all_genes_box.py, m84_all_genes_box_one_plot_per_tf.py; now | contact). The contact rule of at least 1.5 times typical is the main rule since 2026-12-20 01:49Z (the user's pick). Check: the six other boxes print the same lines as before.
