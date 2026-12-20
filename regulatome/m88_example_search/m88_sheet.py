@@ -1,0 +1,25 @@
+# m88: picked examples, workbook and one simple sketch. Runs on examples_checked.tsv
+import sys, pandas as pd, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+from matplotlib.patches import FancyArrowPatch, Rectangle, Ellipse
+plt.rcParams.update({"font.family": "Arial", "font.size": 8, "svg.fonttype": "none", "pdf.fonttype": 42}); C = pd.read_csv(sys.argv[1], sep="\t"); O = sys.argv[2]
+P = [("ZBTB7A", "PLPPR3", "ChIP-seq peak, own motif and a super-enhancer. ZBTB7A is a known repressor and the gene goes up.", "5 reads from 3 cells. PTBP1 is closer to the site."), ("CTCF", "UBL3", "ChIP-seq peak and a strong CTCF motif. UBL3 is the only gene tested within 300 kb.", "3 reads. No called Hi-C loop."), ("E4F1", "MYDGF", "10 reads, the gene is the closest one, and no other gene within 300 kb responds.", "Short distance. No E4F1 motif at the site. E4F1 knockdown changes many genes."), ("ZNF507", "GNPTG", "Most reads of the list (16, from 13 cells), ZNF507 motif, large response.", "Short distance. Two neighbours, CLCN7 and CRAMP1, also go up. Open site with reads of many TFs."), ("E4F1", "GTPBP3", "Super-enhancer joined to the gene by a Hi-C loop. 12 reads from 8 cells.", "8 tested genes lie closer. MRPL34 next to it also goes down."), ("NME2", "ZNF608", "Joined to the gene by a Hi-C loop. ZNF608 is the only gene tested within 300 kb.", "7 reads. No known NME2 motif."), ("MAZ", "TMEM14A", "The only enhancer where two TFs (MAZ and E4F1) bind and both knockdowns lower the gene.", "4 MAZ reads, and the MAZ ChIP-seq has no peak here. E4F1: see the next row."), ("E4F1", "TMEM14A", "Second TF of the same enhancer, with an E4F1 motif (p 7e-5). E4F1 knockdown also lowers the gene.", "See the row above."), ("CTCF", "UBQLN4", "ChIP-seq peak and the strongest CTCF motif of the list. 5 reads from 5 cells.", "3 tested genes lie closer. No called Hi-C loop.")]
+B = [("E4F1", "DDIT4"), ("E4F1", "ID1"), ("E4F1", "DAD1"), ("E4F1", "CLEC11A"), ("RBPJ", "TSC22D3"), ("NRF1", "NAA25"), ("AKAP8L", "MGAT4A"), ("ZNF746", "C1orf159")]
+R = []; get = lambda t, g: C[(C.TF == t) & (C.gene == g)].iloc[0]
+for k, L in (("pick", P), ("backup", [(*b, "", "") for b in B])):
+    for t, g, y, n in L: r = get(t, g); R.append(dict(group=k, TF=t, gene=g, enhancer=f"{r.chrom}:{r.start}-{r.end}", gene_start=f"{r.chrom}:{int(r.refseq_start)}", distance_kb=round(abs(r.refseq_start - r.mid) / 1000, 1), gene_change_after_knockdown_pct=round(100 * (r.fold_change - 1)), z=round(r.z, 1), FDR="<0.001" if r.q < .001 else round(r.q, 3), own_reads=r.own_reads, cells=r.cells, chip_seq_peak_same_TF={True: "yes", False: "no"}[bool(r.chip_peak)] if r.has_chip else "no data", own_motif_p=r.motif, hic_loop="yes" if r.loop else "no", super_enhancer="yes" if r.super_enhancer else "no", closer_tested_genes=r.closer_tested_genes, other_genes_responding_within_300kb=r.others_moving if isinstance(r.others_moving, str) else "", why=y, weak_point=n))
+R = pd.DataFrame(R); W = C.drop(columns=["az", "from_own_peak", "hit", "has_chip"], errors="ignore")
+with pd.ExcelWriter(f"{O}/genome_wide_examples.xlsx", engine="openpyxl") as w:
+    R.to_excel(w, sheet_name="picked", index=False); W.to_excel(w, sheet_name="all_181", index=False)
+    for s in w.sheets.values():
+        s.freeze_panes = "D2"
+        for c in s.columns: s.column_dimensions[c[0].column_letter].width = min(60, max(len(str(x.value or "")) for x in c[:40]) + 2)
+S = [p for p in P if p[:2] != ("E4F1", "TMEM14A")]; f, A = plt.subplots(4, 2, figsize=(7.2, 6.0)); f.subplots_adjust(left=.02, right=.98, top=.98, bottom=.01, hspace=.12, wspace=.06)
+for a, (t, g, _, _) in zip(A.flat, S):
+    r = get(t, g); a.set_xlim(0, 10); a.set_ylim(-1.35, 3.1); a.axis("off"); a.plot([.4, 9.6], [0, 0], color="0.45", lw=1.2, zorder=0); fl = r.refseq_start < r.mid; e, p = (7.6, 2.2) if fl else (2.4, 7.0)
+    a.add_patch(Rectangle((e - .75, -.2), 1.5, .4, fc="#E9A13B", ec="none")); a.text(e, -.42, "super-enhancer" if r.super_enhancer else "enhancer", ha="center", va="top"); a.add_patch(Rectangle((p, -.2), 1.8, .4, fc="0.35", ec="none")); a.text(p + .9, -.42, g, ha="center", va="top", style="italic")
+    ts = ["MAZ", "E4F1"] if g == "TMEM14A" else [t]
+    for j, u in enumerate(ts): x = e + (j - (len(ts) - 1) / 2) * 1.35; a.add_patch(Ellipse((x, .55), 1.3, .62, fc="#4C78A8", ec="none")); a.text(x, .53, u, ha="center", va="center", color="white", fontsize=6.5)
+    q = p + .1 if not fl else p + 1.7; a.add_patch(FancyArrowPatch((e, .95), (q, .3), connectionstyle=f"arc3,rad={.45 if fl else -.45}", arrowstyle="-|>", mutation_scale=9, lw=1.2, color="0.2")); a.text((e + q) / 2, 2.12, f"{abs(r.refseq_start - r.mid) / 1000:.0f} kb", ha="center", va="bottom")
+    s = ", ".join(f"{u} knockdown {100 * (get(u, g).fold_change - 1):+.0f}%" for u in ts).replace("-", "\u2212"); a.text(5, -1.0, s, ha="center", va="top", color="0.25")
+for x in ("png", "pdf", "svg"): f.savefig(f"{O}/genome_wide_examples_sketch.{x}", dpi=200)
+print(R.drop(columns=["why", "weak_point"]).to_csv(sep="|", index=False))

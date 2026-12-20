@@ -25,6 +25,12 @@ cluster is the usual cause of "unchanged output."
 
 ## Log (newest first)
 
+### 2026-12-19: genome-wide search for enhancer to gene examples (m88)
+- All 77 TFs, current 100 kb links of our q 0.05 peaks, loop-joined links up to 1 Mb, and ChIP-seq peaks with 5 own reads. Needed: enhancer state, ATAC peak, under half exonic, |z| >= 2.5 with FDR < 10 %. 181 TF-gene pairs, 15 TFs (E4F1 117, NME2 37).
+- Chance (knockdowns exchanged between TFs): 181 against 137, p 0.22; without E4F1 64 against 123. So picked examples, not evidence for the links as a whole.
+- Picked after a look at motif, reads, cells and neighbouring genes: ZBTB7A-PLPPR3, CTCF-UBL3, E4F1-MYDGF, ZNF507-GNPTG, E4F1-GTPBP3, NME2-ZNF608, MAZ and E4F1-TMEM14A, CTCF-UBQLN4; 8 backups. Own reads are few (3 to 16).
+- Files: regulatome/m88_example_search; Mac Figure5/genome_wide_examples (workbook, one sketch).
+
 ### 2026-12-17 — m87 Picked examples: one TF at an enhancer, linked to a gene that responds to its knockdown
 - **Question:** Yuyang: more examples like the chr19 super-enhancer plot, with one TF at an enhancer and the gene promoter it regulates.
 - **Screen:** all own-binding links, site over 5 kb from gene starts in a ChromHMM enhancer state, 10+ own reads and 2x the other TFs, |z| >= 2.5. 10,713 TF-gene pairs, 384 respond, 269 expected after exchanging knockdowns between TFs (p 0.08). Pairs with a module edge of the same TF: 7 of 66, 1.6 expected (p 0.004), but 3 of the 5 on a loop are exonic sites.
