@@ -1,5 +1,5 @@
-# m84 (SPEC.md, "Added: the same genes in control cells as the control box"), box plot of the 19 TFs: ChIP-seq (7 ENCODE sets re-called), ours q < 0.05, imputed unmasked q < 0.05, each next to its own linked genes in non-targeting control cells. usage: now | contact
-import sys; SG = sys.argv[1]; assert SG in ("now", "contact"); sys.argv = sys.argv[:1]
+# m84 (SPEC.md, "Added: the same genes in control cells as the control box"), box plot of the 19 TFs: ChIP-seq (7 ENCODE sets re-called), ours q < 0.05, imputed unmasked q < 0.05, each next to its own linked genes in non-targeting control cells. usage: now | contact, with "again" to draw the same figure anew
+import sys; SG = sys.argv[1]; BX_AGAIN = "again" in sys.argv; assert SG in ("now", "contact"); sys.argv = sys.argv[:1]
 import os; BIND = ME3 = True; HB = "/work/users/d/y/dyy12/XuLab/regulatome/m84_redo/out/binding_histone/{}_" + dict(now="best_gene_plus_half_as_strong", contact="contact_at_least_1.5_times_typical")[SG] + "_{}.{}"; HS = (("chip", "chip_recalled"), ("own", "raw_q0.05"), ("impq", "imputed_unmasked_q0.05"))
 src_q = open("/work/users/d/y/dyy12/XuLab/regulatome/m84_redo/m84_original_abc_p2_tf_panels.py").read(); exec(src_q[:src_q.index("SRCS = [(")]); from matplotlib import font_manager; import glob; [font_manager.fontManager.addfont(x) for x in glob.glob("/work/users/d/y/dyy12/fonts/arial/*.ttf")]; plt.rcParams["font.family"] = "Arial"
 exec(next(l for l in s7_.split("\n") if l.startswith("RG = ")).split("; st = ")[0])
@@ -14,7 +14,7 @@ for n, s, _, _ in S:
     for t in OD:
         g = np.flatnonzero(L[tl.index(t)]); B[n, t] = F[tl.index(t), g]; C20[n, t] = [FK[d, tl.index(t), g] for d in range(20)]; assert np.isfinite(B[n, t]).all() and np.isfinite(C20[n, t]).all(), (n, t); z = None if ND_(n, t) else CNT.loc[(f"{s}P2", t)]; K[n, t], KL[n, t] = (None, None) if z is None else (int(z.peaks), int(z.peaks_with_a_link))
     B[n, ALL] = np.concatenate([B[n, t] for t in OD]); C20[n, ALL] = [np.concatenate([C20[n, t][d] for t in OD]) for d in range(20)]; K[n, ALL], KL[n, ALL] = (sum(q[n, t] or 0 for t in OD) for q in (K, KL))
-f, a = plt.subplots(figsize=(24, 11)); f.subplots_adjust(left=.108, right=.995, top=.62, bottom=.165); tr = a.get_xaxis_transform(); lo, hi = [], []
+f, a = plt.subplots(figsize=(24, 10)); f.subplots_adjust(left=.108, right=.995, top=.645, bottom=.18); tr = a.get_xaxis_transform(); lo, hi = [], []
 for j in range(6):
     n, _, c, d = S[j // 2]; o = j % 2
     for t, u in zip(T_, x):
@@ -25,10 +25,10 @@ a.axhline(1, color="#444444", lw=1, zorder=1); a.axvline(.65, color="#BBBBBB", l
 a.set_xlim(-.58, x[-1] + .58); a.set_xticks(x, [LBL[t] for t in T_], fontsize=16, rotation=45, ha="right", rotation_mode="anchor"); a.tick_params(axis="x", length=0); a.tick_params(axis="y", labelsize=15, width=1.2, length=6); a.set_ylabel("Fold change", fontsize=18); [a.spines[k].set_visible(False) for k in ("top", "right")]; [a.spines[k].set_linewidth(1.3) for k in ("left", "bottom")]
 y = 1.035; lc = lambda n: n if n == "ChIP-seq" else n[0].lower() + n[1:]
 for rows_ in ([(f"Genes, {lc(n)}", d, lambda t, n=n: num(None if K[n, t] is None else len(B[n, t]))) for n, _, _, d in S], [(f"Peaks used, {lc(n)}", d, lambda t, n=n: num(K[n, t])) for n, _, _, d in S], [(f"CV, {lc(n)}" + (", control" if o else ""), d, (lambda t, n=n: cvt(C20[n, t][0])) if o else (lambda t, n=n: cvt(B[n, t]))) for n, _, _, d in S for o in (0, 1)]):
-    for h, d, g in rows_[::-1]: a.text(-.66, y, h, transform=tr, ha="right", va="center", fontsize=13.5, color=d); [a.text(u, y, g(t), transform=tr, ha="center", va="center", fontsize=13.5, color=d, fontweight="bold" if t == ALL else "normal") for t, u in zip(T_, x)]; y += .041
+    for h, d, g in rows_[::-1]: a.text(-.66, y, h, transform=tr, ha="right", va="center", fontsize=13.5, color=d); [a.text(u, y, g(t), transform=tr, ha="center", va="center", fontsize=13.5, color=d, fontweight="bold" if t == ALL else "normal") for t, u in zip(T_, x)]; y += .046
     y += .016
 f.legend([plt.Rectangle((0, 0), 1, 1, facecolor="white" if o else c, edgecolor=c, lw=1.7) for _, _, c, _ in S for o in (0, 1)], [f"{n}, same genes in control cells" if o else n for n, _, _, _ in S for o in (0, 1)], frameon=False, ncol=6, loc="lower center", fontsize=15, bbox_to_anchor=(.55, .004), columnspacing=2, handlelength=1.8)
-BASE = "fold_change_boxes_same_genes_in_control_cells_" + dict(now="all_links", contact="contact_at_least_1.5_times_typical")[SG] + "_binding_times_H3K27ac_or_H3K27me3_100kb_chip_recalled_raw_and_imputed_unmasked_q0.05"; assert not os.path.exists(f"{OB}/{BASE}.xlsx") and not os.path.exists(f"{PI}/{BASE}.png"); f.savefig(f"{PI}/{BASE}.png", dpi=200); plt.close(f)
+BASE = "fold_change_boxes_same_genes_in_control_cells_" + dict(now="all_links", contact="contact_at_least_1.5_times_typical")[SG] + "_binding_times_H3K27ac_or_H3K27me3_100kb_chip_recalled_raw_and_imputed_unmasked_q0.05"; assert BX_AGAIN or not os.path.exists(f"{OB}/{BASE}.xlsx") and not os.path.exists(f"{PI}/{BASE}.png"); f.savefig(f"{PI}/{BASE}.png", dpi=200); plt.close(f)
 SN_ = {"ChIP-seq": "ChIP-seq", "Our data": "Raw q 0.05", "Imputed": "Imputed q 0.05"}; fm = lambda v: f"{v:.3f}"; CT20 = []
 for n, _, _, _ in S:
     for o in (0, 1):
