@@ -590,3 +590,9 @@ The user, 2026-12-20 01:19Z: few distal links on a loop means something is wrong
 
 ### Added: genes per linking peak for the contact rows (m84_contact_sweep_genes_per_peak.py, 2026-12-20, written before its numbers)
 Share of linking peaks that link 2 or more (3 or more) tested genes, for each row of the contact test, ChIP-seq (19) and ours q < 0.05 (19, 77). Same links as the test; nothing is written.
+
+### Added: contact at least 1.5 times typical, and loops as the only contact (2026-12-20, written before any number of it)
+The user, 2026-12-20 01:29Z: "try the 1.5 times Hi-C first, and also please see if we only use the Hi-C loops as the contact, and check the recall and precision".
+- Contact lists (m84_contact_rules.py, new files contact_at_least_1.5_times_typical): the rule of row ">= 1.5 x" of the contact test, for ChIP-seq (19, re-called), ours raw q < 0.05 (77) and imputed unmasked q < 0.05 (76). Checks: the present rule gives the saved lists; ChIP-seq and ours equal the lists of the contact test. Box plot in the usual form (m84_contact_rules_boxes.py).
+- Loops as contact, ChIP-seq and ours: contact 1 if the peak touches one anchor and the gene start lies in the other anchor of the same loop (Peakachu 0.7, anchors + 5 kb each side), else 0; strength sqrt(peak strength x mark) x contact; share 0.02 among the peaks of the TF with contact 1. (a) loops only, peak within 100 kb of the gene start; (b) as a, and peaks in the same or neighbouring 5 kb bin as the gene start get contact 1 too; (c) as b with loops up to 2 Mb. The number of near links of the contact rule that b and c keep is reported.
+- Scores as before: |z| >= 2.5, 1,000 random sets of the same expression, own over swapped knockdowns.
