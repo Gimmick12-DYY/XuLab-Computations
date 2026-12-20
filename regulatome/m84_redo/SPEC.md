@@ -587,3 +587,6 @@ The user, 2026-12-20 01:19Z: few distal links on a loop means something is wrong
 ### Amended: a Hi-C contact requirement (2026-12-20, before any number of it)
 - The published code v1.1.2 adds to every contact the power law at the pair's own distance (pseudocount distance 5 kb). The original paper (Fulco et al. 2019, doi 10.1038/s41588-019-0538-0, Methods) adds only the contact expected at 1 Mb for pairs within 1 Mb. New row 2: our build with that original term. The Hi-C only and observed over expected rows follow as planned.
 - The first jobs stopped on a syntax error of the script (starred index) before any number.
+
+### Added: genes per linking peak for the contact rows (m84_contact_sweep_genes_per_peak.py, 2026-12-20, written before its numbers)
+Share of linking peaks that link 2 or more (3 or more) tested genes, for each row of the contact test, ChIP-seq (19) and ours q < 0.05 (19, 77). Same links as the test; nothing is written.
