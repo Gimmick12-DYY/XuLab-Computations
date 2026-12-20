@@ -572,3 +572,9 @@ The user, 21:03Z: only super-enhancer peaks with several genes "look weird", too
 A peak links to its strongest gene and to every other passing gene with at least half of that strength; everything else as now (binding x H3K27ac, H3K27me3 for the 7 repressors, x contact, 100 kb, share 0.02, all peaks). The user agreed to this rule as a test (2026-12-18 21:05Z); every-gene lists and figures stay.
 - ChIP-seq 19 TFs with the 7 ENCODE sets re-called, our raw q < 0.05 peaks (77 TFs), imputed unmasked q < 0.05 (76 TFs). The every-gene lists must equal the saved ones, ours the earlier relative 0.5 lists.
 - Rows as before, every gene next to the new rule, |z| >= 2.5; per TF for the 19. Box plot and workbook as new files.
+
+### Added: overlap of the links with the Hi-C loops (m84_loop_overlap.py, 2026-12-20, written before any number of it)
+The user, 2026-12-20 00:58Z: what is the overlap of the ABC links with the Hi-C loops, and how is Hi-C used as contact? Loops: Peakachu, score 0.7 or more, WT HEK293T, 5 kb and 10 kb calls together.
+- A link is on a loop when the peak overlaps one anchor and the gene start lies in the other anchor of the same loop; anchors widened by 5 kb (main) or 30 kb (as in Figure 3). All links, and distal ones (over 20 kb).
+- Compared with: the same genes with a position at the distance of another link of that TF, random side (1,000 draws); and the TF's own peaks within 100 kb of a tested gene that are not linked, same distances. Hi-C contact is part of the score, so some excess is expected by construction.
+- ChIP-seq (re-called, 19), ours q < 0.05 (19 and 77); every gene, and best gene plus half as strong. Loops of up to 100 kb that carry a link. Pairs linked only over 20 kb, with and without a link on a loop: knockdown genes against random ones.
