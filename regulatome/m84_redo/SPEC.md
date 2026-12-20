@@ -629,3 +629,8 @@ The user, 2026-12-20 05:41Z: try everything on the linking problem, see which se
 
 ### Added: is a ratio above 1 in the sweep tied to the right TF (m84_parameter_sweep_swapped.py, 2026-12-20, after the W2 rows 0 to 5, before any number of this check)
 Imputed rows 1 and 2 came out at 1.03 to 1.06 times random with the range just above 1. Check for every row of W2 and of the sweep: the same lists against the knockdowns of other TFs (own over swapped with its p, as in the earlier tables). If the swapped knockdowns give the same ratio, the gain comes from genes that respond to many knockdowns, not from the links of the TF. A check of the score only; links are never chosen by it.
+
+### Added: the one combination, and ChIP-seq agreement of the imputed peaks called over ATAC (m84_imputed_combination.py, 2026-12-20, after the sweep, before its own numbers)
+- Condition of the sweep: only the imputed data meet it (range above 1.00: no own-promoter links; only links beyond the neighbouring bin; for 76 TFs also the peaks called over ATAC, 6a and 6b). ChIP-seq does not (highest lower end 1.107 for peaks on a mark peak, below 1.11) and ours does not (q < 0.01: 0.998). The two promoter rows are nested, so together they are the second one. Combination run: 6a with only links beyond the neighbouring bin. Scored against random genes and against the knockdowns of other TFs.
+- The sites of 6a and 6b against ChIP-seq as in W1: share of the sites of TF t inside its ChIP-seq peaks over the mean share of the other TFs.
+- Workbook of the sweep: three sheets added (right or wrong TF for every row, W2 and combination rows, peaks and genes per TF of rows 6a, 6b and the combination).
