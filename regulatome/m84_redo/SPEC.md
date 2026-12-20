@@ -601,3 +601,6 @@ The user, 2026-12-20 01:29Z: "try the 1.5 times Hi-C first, and also please see 
 The user, 2026-12-20 01:34Z (asked by the PI): the negative control must be the exact gene list of the model, measured in control cells, one control box beside each of ChIP-seq, raw and imputed.
 - Control box = the linked genes of that list and TF, fold change in as many non-targeting control cells as the knockdown has, same lanes, against the remaining control cells; draw 1 of 20 in the plot, CV of all 20 draws in the table. The box of random genes is left out. Sets: the present lists (every gene per peak) and the lists with contact at least 1.5 times typical. The script replaces the plot of the old design planned above, which was never run. New files; earlier plots stay.
 - Reading aid (m84_control_cv_linked_and_not.py now | contact, written before its numbers): the same knockdown CV over control CV for the tested genes that the list does not link. If it is as high, the wider knockdown boxes are no sign of the links.
+
+### Added: one plot per TF (m84_contact_rules_one_plot_per_tf.py now | contact, 2026-12-20)
+The user, 2026-12-20 01:49Z: "let each TF be one individual plot". The same boxes and numbers as the two figures with the same genes in control cells, one PNG per TF and one for all 19, each with its own y axis range. No new numbers.
