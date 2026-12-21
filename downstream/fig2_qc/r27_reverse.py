@@ -14,19 +14,19 @@ from r14_variants import FL, INP, TFS
 ARM, LV = sys.argv[1], sys.argv[2]; assert ARM in ("raw", "imputed") and LV in ("L1", "L2", "L3")
 NAME = f"reverse_{ARM}_{LV}"; CUT = {"L1": np.log2(1.5), "L2": np.log2(1.2), "L3": -np.inf}[LV]
 E.PREFIX = "fig2_tornado_r27_"; E.O24 = E.O24.parent / "r27"; E.O24.mkdir(exist_ok=True); O = E.O24; rg = np.random.default_rng(2727)
-E.sh = lambda cmd, _s=E.sh: _s("set -o pipefail; " + cmd)   # a missing tool must fail, not return nothing
+SH = lambda cmd: E.sh("set -o pipefail; " + cmd)   # own bedtools calls: a missing tool must fail, not return nothing
 CH = [f"chr{i}" for i in range(1, 23)] + ["chrX"]
 
 
 def black(c, a, b):
     f = E.bed(pd.DataFrame({0: c, 1: a, 2: b, 3: np.arange(len(c))}), f"r27_bl_{NAME}.bed")
-    x = E.sh(f"bedtools intersect -u -a {f} -b {BLACKLIST} | cut -f4").split(); m = np.ones(len(c), bool); m[np.array(x, int)] = False; return m
+    x = SH(f"bedtools intersect -u -a {f} -b {BLACKLIST} | cut -f4").split(); m = np.ones(len(c), bool); m[np.array(x, int)] = False; return m
 
 
 def peak_hit(c, a, b):
     f = E.bed(pd.DataFrame({0: c, 1: a, 2: b, 3: np.arange(len(c))}), f"r27_pk_{NAME}.bed"); H = np.zeros((6, len(c)), bool)
     for i, t in enumerate(TFS):
-        x = E.sh(f"bedtools intersect -u -a {f} -b {PEAKS[t]} | cut -f4").split(); H[i, np.array(x, int)] = True
+        x = SH(f"bedtools intersect -u -a {f} -b {PEAKS[t]} | cut -f4").split(); H[i, np.array(x, int)] = True
     return H
 
 
