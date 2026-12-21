@@ -1,0 +1,4 @@
+# Ablation arms manifest (B0)
+manifest_ablation.sha256 lists every file under arms/: promoter_only, imputed_residual and blend, top 1,000 genes for each of the 79 TFs, plus arms_summary.tsv.
+Build script: regulatome/r2_targets/b0_arms.py, run 2026-11-02 11:17 local time. Inputs: panel counts and element covariates as in r2_scores.py, regulatome/m2_abc/results/Predictions_powerlaw/EnhancerPredictionsFull_thr0.02.tsv, regulatome/gate1/cellmats/*.imp.npz, regulatome/r2_targets/per_tf/. The arms were hashed as built, not rebuilt.
+Knockdown data read before this freeze: the only knockdown information read was the on-target knockdown of the 81 panel genes (Phase 1, 2026-10-25, to decide which TFs are testable). No transcriptome-wide response was computed or read before the manifests were written.

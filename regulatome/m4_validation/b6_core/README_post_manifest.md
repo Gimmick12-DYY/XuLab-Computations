@@ -1,0 +1,3 @@
+# Additions after manifest_b6 (manifest unchanged)
+- SPEC_addendum2.md (2026-11-09): Addendum 2 text; SPEC.md holds the spec and Addendum 1 only.
+- diagonal_arm1_matrix.tsv, diagonal_arm2_matrix.tsv (2026-11-09): plain-text dumps of diagonal_arm{1,2}.npz (M, tfs), no recomputation and no knockdown read. Row i = core list (a) of KD TF i (panel TF via the CBX/ZUP1 alias), column j = knockdown of KD TF j; value = mean |R_j| over the list genes minus the mean of the same over 1,000 expression-matched random sets (raw difference, not divided by SD, no row/column centring; R is the double-centred response).
