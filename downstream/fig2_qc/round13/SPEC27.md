@@ -14,3 +14,5 @@ Tornado (r24e run(); +ATAC control block): bulk ChIP/input x6, our raw x6 (TF / 
   whole 1 kb bin for imputed bins; flank 1-2 kb. Readouts on bulk ChIP: own-first (1,000 site bootstraps), diagonal permutation p with and
   without CTCF; per TF own block minus mean of the other 5 blocks, p = 1,000 shuffles of row labels. Main = L2; L1 and L3 supplementary.
 Outputs: paper_figures/fig2/output/fig2_tornado_r27_reverse_{raw,imputed}_{L1,L2,L3}(_agg), round13/r27/r27_summary_*.tsv.
+Amendment (before any ChIP number; first submission failed: module not loaded in jobs, bedtools missing -> blacklist and peak overlap silently empty):
+shell calls now use pipefail; jobs source the module system. Added: % of ALL passing candidates (before the 2,000 cap) shared with another TF's candidates.

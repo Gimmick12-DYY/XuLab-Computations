@@ -14,6 +14,7 @@ from r14_variants import FL, INP, TFS
 ARM, LV = sys.argv[1], sys.argv[2]; assert ARM in ("raw", "imputed") and LV in ("L1", "L2", "L3")
 NAME = f"reverse_{ARM}_{LV}"; CUT = {"L1": np.log2(1.5), "L2": np.log2(1.2), "L3": -np.inf}[LV]
 E.PREFIX = "fig2_tornado_r27_"; E.O24 = E.O24.parent / "r27"; E.O24.mkdir(exist_ok=True); O = E.O24; rg = np.random.default_rng(2727)
+E.sh = lambda cmd, _s=E.sh: _s("set -o pipefail; " + cmd)   # a missing tool must fail, not return nothing
 CH = [f"chr{i}" for i in range(1, 23)] + ["chrX"]
 
 
@@ -29,7 +30,7 @@ def peak_hit(c, a, b):
     return H
 
 
-blocks = []
+blocks, CAND = [], []
 if ARM == "raw":
     TT = sum(E.TOT.values())
     def cpm_window(c, s, W=250):
@@ -44,6 +45,7 @@ if ARM == "raw":
         c, s = P[0].values, (P[1] + P[9]).values.astype(np.int64); ok = black(c, s - 250, s + 250); c, s = c[ok], s[ok]
         C = cpm_window(c, s); own = C[t] * 1e6 / E.TOT[t]; pool = (sum(C.values()) - C[t]) * 1e6 / (TT - E.TOT[t]); sc = np.log2((own + 1) / (pool + 1))
         key = own if LV == "L3" else sc; k = np.flatnonzero(sc >= CUT); k = k[np.lexsort((rg.random(len(k)), -key[k]))][:2000]
+        kk = np.flatnonzero(sc >= CUT); CAND.append(pd.DataFrame({"block": b, "chrom": c[kk], "summit": s[kk]}))
         blocks.append(pd.DataFrame({"block": b, "chrom": c[k], "summit": s[k], "region": "raw", "padj": np.nan, "lfc": sc[k], "cand": len(c), "pass": int((sc >= CUT).sum())}))
     E.CTR_R = E.CTR
 else:
@@ -56,25 +58,34 @@ else:
     for b, t in enumerate(TFS):
         k0 = I["tf79"].index(t); v = A[k0]; sc = np.log2((v + .05) / ((tot - v) / (len(A) - 1) + .05)); top = v >= np.quantile(v, .95)
         key = v if LV == "L3" else sc; k = np.flatnonzero(top & (sc >= CUT)); k = k[np.lexsort((rg.random(len(k)), -key[k]))][:2000]
+        kk = np.flatnonzero(top & (sc >= CUT)); CAND.append(pd.DataFrame({"block": b, "chrom": chrom[bins[kk]], "summit": pos[bins[kk]] + 500}))
         blocks.append(pd.DataFrame({"block": b, "chrom": chrom[bins[k]], "summit": pos[bins[k]] + 500, "region": bins[k], "padj": np.nan, "lfc": sc[k], "cand": int(top.sum()), "pass": int((top & (sc >= CUT)).sum())}))
     E.CTR = slice(30, 50)
+
+
+def shared(R6, W):
+    blk = R6.block.values; hit = np.zeros((6, len(R6)), bool)
+    for j in range(6):
+        o = R6[blk == j]
+        for ch, g in R6.groupby("chrom"):
+            q = np.sort(o.summit[o.chrom == ch].values)
+            if len(q):
+                i = np.searchsorted(q, g.summit.values); d = np.minimum(np.abs(g.summit.values - q[np.clip(i, 0, len(q) - 1)]), np.abs(g.summit.values - q[np.clip(i - 1, 0, len(q) - 1)]))
+                hit[j, g.index.values] = d <= W
+    return hit
+
+
 R6 = pd.concat(blocks, ignore_index=True); blk = R6.block.values; c, s = R6.chrom.values, R6.summit.values.astype(np.int64)
-# overlap between blocks
-W = 250 if ARM == "raw" else 0; hit = np.zeros((6, len(R6)), bool)
-for j in range(6):
-    o = R6[blk == j]
-    for ch, g in R6.groupby("chrom"):
-        q = np.sort(o.summit[o.chrom == ch].values)
-        if len(q):
-            i = np.searchsorted(q, g.summit.values); d = np.minimum(np.abs(g.summit.values - q[np.clip(i, 0, len(q) - 1)]), np.abs(g.summit.values - q[np.clip(i - 1, 0, len(q) - 1)]))
-            hit[j, g.index] = d <= W
+W = 250 if ARM == "raw" else 0; hit = shared(R6, W)
+CA = pd.concat(CAND, ignore_index=True); hc = shared(CA, W); cb = CA.block.values
+E.say("ALL passing candidates before the 2,000 cap: n and % shared with >= 1 other TF's candidates\n" + ", ".join(f"{t} {int((cb == b).sum())} ({100 * np.delete(hc[:, cb == b], b, 0).any(0).mean():.1f}%)" for b, t in enumerate(TFS)))
 n = np.bincount(blk, minlength=6); J = np.full((6, 6), np.nan)
 for a in range(6):
     for b in range(6):
         if n[a] and n[b]:
             sh = (hit[b, blk == a].sum() + hit[a, blk == b].sum()) / 2; J[a, b] = sh / (n[a] + n[b] - sh)
 H = peak_hit(c, s - (250 if ARM == "raw" else 500), s + (250 if ARM == "raw" else 500))
-ov = pd.DataFrame([dict(TF=t, candidates=int(R6.cand[blk == b].iloc[0]) if n[b] else 0, passing=int(R6["pass"][blk == b].iloc[0]) if n[b] else 0, n=int(n[b]),
+ov = pd.DataFrame([dict(TF=t, pct_shared_all_candidates=100 * np.delete(hc[:, cb == b], b, 0).any(0).mean() if (cb == b).any() else np.nan, candidates=int(R6.cand[blk == b].iloc[0]) if n[b] else 0, passing=int(R6["pass"][blk == b].iloc[0]) if n[b] else 0, n=int(n[b]),
                         pct_shared=100 * np.delete(hit[:, blk == b], b, 0).any(0).mean() if n[b] else np.nan, pct_own_chip=100 * H[b, blk == b].mean() if n[b] else np.nan,
                         pct_any_chip=100 * H[:, blk == b].any(0).mean() if n[b] else np.nan, median_score=np.median(R6.lfc[blk == b]) if n[b] else np.nan) for b, t in enumerate(TFS)])
 E.say(f"== {NAME}\n" + ov.round(2).to_string(index=False) + "\nJaccard between blocks\n" + pd.DataFrame(J, TFS, TFS).round(3).to_string()
