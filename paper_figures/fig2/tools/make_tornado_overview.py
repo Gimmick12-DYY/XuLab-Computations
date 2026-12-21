@@ -43,6 +43,14 @@ P = [
   "Own-first: CTCF 99%, ZNF777 69%, ZNF282 61%, ZIC2 58%, ZBTB7A 32%, MAZ 0%. Diagonal p 0.003; without CTCF 0.017, but 0.092 after removing read-heavy and bursty cells. Held-out sites: p 0.21 without CTCF."),
  ("fig2_r26B_slope_6x6", "20. Round 26B: does our raw signal rise with bulk ChIP fold change at the matching TF?",
   "Only CTCF rises (+0.07 log2 per fold-change group). Diagonal p 0.46; without CTCF 0.86."),
+ ("fig2_tornado_r27_reverse_raw_L2", "21. Round 27 reverse, raw (main level): up to 2,000 of each TF's own lab peaks with our TF at least 1.2x over the 78-TF pool; sites not exclusive",
+  "Bulk ChIP fit: only CTCF (own-first 1.00); diagonal p 0.12, without CTCF 0.52. Sites shared between TFs: 0.05-0.3%; all lab peaks before ranking: 3-18%. Level 1.5x gives the same sites."),
+ ("fig2_tornado_r27_reverse_raw_L3", "22. Round 27 reverse, raw, no fold filter: top 2,000 lab peaks per TF by own signal; sites not exclusive",
+  "Sites shared between TFs: 8-18%. Bulk ChIP fit: only CTCF; diagonal p 0.21, without CTCF 0.28. MAZ ChIP is highest at CTCF sites (54.6% carry a MAZ peak)."),
+ ("fig2_tornado_r27_reverse_imputed_L2", "23. Round 27 reverse, imputed (main level): up to 2,000 1 kb bins per TF (top 5% own signal, at least 1.2x over the other 78); not exclusive",
+  "Bulk ChIP fit: own-first CTCF 0, MAZ 0, ZBTB7A 0, ZIC2 0.34, ZNF282 0, ZNF777 0.23; diagonal p 0.65, without CTCF 0.61. ZBTB7A/ZIC2/ZNF777 ChIP are high in all three of those blocks alike. Level 1.5x gives the same sites."),
+ ("fig2_tornado_r27_reverse_imputed_L3", "24. Round 27 reverse, imputed, no fold filter: top 2,000 bins per TF by own imputed signal",
+  "About 90% of bins shared between TFs (Jaccard 0.48-0.68); 87% carry a MAZ ChIP peak. Every ChIP is the same in every block: diagonal p 0.63, without CTCF 0.54."),
 ]
 try:
     F1 = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial Bold.ttf", 34); F2 = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial.ttf", 28)
