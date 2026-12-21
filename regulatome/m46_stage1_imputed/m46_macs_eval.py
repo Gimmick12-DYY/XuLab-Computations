@@ -7,7 +7,7 @@ O = f"{M}/out"; PK = f"{M}/peaks"
 def read(t, k):
     f = f"{PK}/{t}/{k}.narrowPeak" if k in ("P1", "P2") else f"{PK}/{t}/{k}_peaks.narrowPeak"
     if not os.path.exists(f) or os.path.getsize(f) == 0: return None
-    P = pd.read_csv(f, sep="\t", header=None, usecols=[0, 1, 4, 6, 8, 9], names=["c", "s", "score", "sig", "q", "off"]); P["sm"] = P.s + P.off
+    P = pd.read_csv(f, sep="\t", header=None, usecols=[0, 1, 4, 6, 8, 9], names=["c", "s", "score", "sig", "q", "off"], skiprows=1 if open(f).readline().startswith("track") else 0); P["sm"] = P.s + P.off  # skiprows: bdgpeakcall writes a track line
     P = P.sort_values(["q", "sig"] if k.startswith("P3") else ["score", "sig"], ascending=False).reset_index(drop=True); return P
 def link(P, n, w): x = P.iloc[:n]; c, p = x.c.values.astype(str), x.sm.values; A, _ = rule_abc(c, p); return A | window(c, p, w) if w else A
 INFO = pd.DataFrame([json.load(open(f"{PK}/{t}/info.json")) for t in TFS if os.path.exists(f"{PK}/{t}/info.json")]); INFO.to_csv(f"{O}/6_macs_on_imputed_info.tsv", sep="\t", index=False, float_format="%.4g")

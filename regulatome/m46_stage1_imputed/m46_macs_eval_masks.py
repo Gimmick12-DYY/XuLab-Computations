@@ -5,15 +5,18 @@ import numpy as np, pandas as pd
 R = "/work/users/d/y/dyy12/XuLab/regulatome"; M45 = f"{R}/m45_stage1_summary"; M = f"{R}/m46_stage1_imputed"
 s = open(f"{M45}/m45_tables.py").read(); exec(s[:s.index("VERS = {")])  # LISTS (lab), PADS, TFS, OK, AZ, STRAT, BROAD, rule_abc, window
 O = f"{M}/out"; PK = f"{M}/peaks"
-MASKS = {"M0": f"{M}/peaks", "Mzero": f"{M}/peaks_Mzero", "M5": f"{M}/peaks_M5", "M50": f"{M}/peaks_M50", "Mpeak": f"{M}/peaks_Mpeak"}
+import sys
+ALLM = {"M0": f"{M}/peaks", "Mzero": f"{M}/peaks_Mzero", "M5": f"{M}/peaks_M5", "M50": f"{M}/peaks_M50", "Mpeak": f"{M}/peaks_Mpeak", "Mdrop5": f"{M}/peaks_Mdrop5", "MdropTF": f"{M}/peaks_MdropTF"}
+SEL = sys.argv[1].split(",") if len(sys.argv) > 1 else ["M0", "Mzero", "M5", "M50", "Mpeak"]; SFX = sys.argv[2] if len(sys.argv) > 2 else ""
+MASKS = {k: ALLM[k] for k in SEL}
 def read(t, k, pk):
     f = f"{pk}/{t}/{k}.narrowPeak" if k in ("P1", "P2") else f"{pk}/{t}/{k}_peaks.narrowPeak"
     if not os.path.exists(f) or os.path.getsize(f) == 0: return None
-    P = pd.read_csv(f, sep="\t", header=None, usecols=[0, 1, 4, 6, 8, 9], names=["c", "s", "score", "sig", "q", "off"]); P["sm"] = P.s + P.off
+    P = pd.read_csv(f, sep="\t", header=None, usecols=[0, 1, 4, 6, 8, 9], names=["c", "s", "score", "sig", "q", "off"], skiprows=1 if open(f).readline().startswith("track") else 0); P["sm"] = P.s + P.off  # skiprows: bdgpeakcall writes a track line
     P = P.sort_values(["q", "sig"] if k.startswith("P3") else ["score", "sig"], ascending=False).reset_index(drop=True); return P
 def link(P, n, w): x = P.iloc[:n]; c, p = x.c.values.astype(str), x.sm.values; A, _ = rule_abc(c, p); return A | window(c, p, w) if w else A
 OKT = [l.strip() for l in open(f"{M}/work/tfs_mask_ok.txt") if l.strip()]
-INFO = pd.DataFrame([json.load(open(f"{pk}/{t}/info.json")) | {"mask": mk} for mk, pk in MASKS.items() for t in OKT if os.path.exists(f"{pk}/{t}/info.json")]); INFO.to_csv(f"{O}/13_masks_macs_info.tsv", sep="\t", index=False, float_format="%.4g")
+INFO = pd.DataFrame([json.load(open(f"{pk}/{t}/info.json")) | {"mask": mk} for mk, pk in MASKS.items() for t in OKT if os.path.exists(f"{pk}/{t}/info.json")]); INFO.to_csv(f"{O}/13_masks_macs_info{SFX}.tsv", sep="\t", index=False, float_format="%.4g")
 TFI = [t for t in OKT if all(os.path.exists(f"{pk}/{t}/info.json") for pk in MASKS.values())]; print("TFs with peaks under every mask:", len(TFI), flush=True)
 L = {}
 for mk, pk in MASKS.items():
@@ -56,9 +59,9 @@ for (k, ver, p), LL in L.items():
         for t in TFI: a_, b_ = LL[t], LISTS[p][t]; JA.append({"list": k, "version": ver, "padding": p, "TF": t, "imputed-peak genes": int(a_.sum()), "lab genes": int(b_.sum()), "Jaccard": (a_ & b_).sum() / max((a_ | b_).sum(), 1)})
     print("eval", k, ver, p, flush=True)
 T1 = pd.DataFrame(P1)
-TT = {"14_masks_macs_pooled": T1, "15_masks_macs_per_tf": pd.DataFrame(PT), "16_masks_macs_jaccard_vs_lab": pd.DataFrame(JA), "13_masks_macs_info": INFO}
+TT = {"14_masks_macs_pooled" + SFX: T1, "15_masks_macs_per_tf" + SFX: pd.DataFrame(PT), "16_masks_macs_jaccard_vs_lab" + SFX: pd.DataFrame(JA), "13_masks_macs_info" + SFX: INFO}
 for n, d in TT.items(): d.to_csv(f"{O}/{n}.tsv", sep="\t", index=False, float_format="%.4g")
-with pd.ExcelWriter(f"{O}/stage1_imputed_masks.xlsx") as w:
+with pd.ExcelWriter(f"{O}/stage1_imputed_masks{SFX}.xlsx") as w:
     for n, d in TT.items(): d.to_excel(w, sheet_name=n[:31], index=False)
 pd.set_option("display.width", 400); pd.set_option("display.max_columns", 30); pd.set_option("display.max_rows", 1000)
 cols = ["list", "version", "padding", "cutoff", "median genes per TF", "recall (%)", "observed minus shuffle mean (points)", "p (one-sided)", "TFs above shuffle (p < 0.05, >= 10 genes)"]

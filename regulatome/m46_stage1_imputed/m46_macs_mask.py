@@ -17,7 +17,7 @@ def bidx(c, pos):  # region index of genomic positions (vectorised; -1 if outsid
     return out
 own = [l.strip() for l in open(f"{U}/{tl}/impute/regions.tsv")]; assert own == reg, "region order differs"
 import scipy.io as sio
-mask = np.load(f"{W}/masks.npz")[MK]
+mask = np.load(f"{W}/masks_tf.npz")[t] if MK == "MdropTF" else (np.load(f"{W}/masks.npz")[MK] if MK in np.load(f"{W}/masks.npz").files else np.load(f"{W}/masks_extra.npz")[MK])
 raw = sio.mmread(f"{U}/{tl}/mm/matrix.mtx.gz").tocsr(); raw.data[:] = 1; pre = sp.load_npz(f"{U}/{tl}/impute/matrix_csr.npz.pre_openmask").tocsr(); pre.data[:] = 1
 only = (pre - pre.multiply(raw)).tocsr(); only.eliminate_zeros(); m = (only.multiply(mask[:, None]) + raw).tocsr(); m.data[:] = 1; del raw, pre, only
 src = f"pre_openmask, mask {MK}"
