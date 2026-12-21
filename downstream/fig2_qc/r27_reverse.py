@@ -12,8 +12,9 @@ from r13_common import LAB, PEAKS, imp_setup
 from r14_variants import FL, INP, TFS
 
 ARM, LV = sys.argv[1], sys.argv[2]; assert ARM in ("raw", "imputed") and LV in ("L1", "L2", "L3")
-NAME = f"reverse_{ARM}_{LV}"; CUT = {"L1": np.log2(1.5), "L2": np.log2(1.2), "L3": -np.inf}[LV]
-E.PREFIX = "fig2_tornado_r27_"; E.O24 = E.O24.parent / "r27"; E.O24.mkdir(exist_ok=True); O = E.O24; rg = np.random.default_rng(2727)
+SHARED = "shared" in sys.argv[3:]   # user 2026-12-21: every region must be a site of >= 2 of the 6 TFs
+NAME = (f"shared_{ARM}" + {"L3": "", "L2": "_fc12", "L1": "_fc15"}[LV]) if SHARED else f"reverse_{ARM}_{LV}"; CUT = {"L1": np.log2(1.5), "L2": np.log2(1.2), "L3": -np.inf}[LV]
+E.PREFIX = "fig2_tornado_r28_" if SHARED else "fig2_tornado_r27_"; E.O24 = E.O24.parent / "r27"; E.O24.mkdir(exist_ok=True); O = E.O24; rg = np.random.default_rng(2727)
 SH = lambda cmd: E.sh("set -o pipefail; " + cmd)   # own bedtools calls: a missing tool must fail, not return nothing
 CH = [f"chr{i}" for i in range(1, 23)] + ["chrX"]
 
@@ -30,9 +31,21 @@ def peak_hit(c, a, b):
     return H
 
 
+def shared(R6, W):
+    blk = R6.block.values; hit = np.zeros((6, len(R6)), bool)
+    for j in range(6):
+        o = R6[blk == j]
+        for ch, g in R6.groupby("chrom"):
+            q = np.sort(o.summit[o.chrom == ch].values)
+            if len(q):
+                i = np.searchsorted(q, g.summit.values); d = np.minimum(np.abs(g.summit.values - q[np.clip(i, 0, len(q) - 1)]), np.abs(g.summit.values - q[np.clip(i - 1, 0, len(q) - 1)]))
+                hit[j, g.index.values] = d <= W
+    return hit
+
+
 blocks, CAND = [], []
 if ARM == "raw":
-    TT = sum(E.TOT.values())
+    TT = sum(E.TOT.values()); RAWC = []
     def cpm_window(c, s, W=250):
         C = {t: np.zeros(len(s)) for t in E.TF79}
         for t in E.TF79:
@@ -44,6 +57,13 @@ if ARM == "raw":
         P = pd.read_csv(LAB.format(t=t), sep="\t", header=None); P = P[(P[8] >= 1.30103) & P[0].isin(CH)]
         c, s = P[0].values, (P[1] + P[9]).values.astype(np.int64); ok = black(c, s - 250, s + 250); c, s = c[ok], s[ok]
         C = cpm_window(c, s); own = C[t] * 1e6 / E.TOT[t]; pool = (sum(C.values()) - C[t]) * 1e6 / (TT - E.TOT[t]); sc = np.log2((own + 1) / (pool + 1))
+        RAWC.append((b, t, c, s, sc, own))
+    if SHARED:
+        AL = pd.concat([pd.DataFrame({"block": b, "chrom": c, "summit": s}) for b, t, c, s, sc, own in RAWC], ignore_index=True); h2 = shared(AL, 250)
+        ok2 = np.array([np.delete(h2[:, i], AL.block.values[i]).any() for i in range(len(AL))]); nt = 1 + np.array([np.delete(h2[:, i], AL.block.values[i]).sum() for i in range(len(AL))]); E.say(f"candidate sites of >= 2 of the 6 TFs: {dict(zip(TFS, np.bincount(AL.block.values[ok2], minlength=6)))}; number of TFs sharing a site (per TF site, 1-6): {np.bincount(nt, minlength=7)[1:].tolist()}")
+    for b, t, c, s, sc, own in RAWC:
+        if SHARED:
+            m = ok2[(AL.block.values == b)]; c, s, sc, own = c[m], s[m], sc[m], own[m]
         key = own if LV == "L3" else sc; k = np.flatnonzero(sc >= CUT); k = k[np.lexsort((rg.random(len(k)), -key[k]))][:2000]
         kk = np.flatnonzero(sc >= CUT); CAND.append(pd.DataFrame({"block": b, "chrom": c[kk], "summit": s[kk]}))
         blocks.append(pd.DataFrame({"block": b, "chrom": c[k], "summit": s[k], "region": "raw", "padj": np.nan, "lfc": sc[k], "cand": len(c), "pass": int((sc >= CUT).sum())}))
@@ -57,22 +77,13 @@ else:
     A = np.stack([M[k].toarray().ravel()[bins] / I["ncell"][k] for k in range(len(I["tf79"]))]); A /= A.mean(1, keepdims=True); tot = A.sum(0)
     for b, t in enumerate(TFS):
         k0 = I["tf79"].index(t); v = A[k0]; sc = np.log2((v + .05) / ((tot - v) / (len(A) - 1) + .05)); top = v >= np.quantile(v, .95)
+        if SHARED:
+            ntf = np.stack([A[I["tf79"].index(u)] >= np.quantile(A[I["tf79"].index(u)], .95) for u in TFS]).sum(0); top = top & (ntf >= 2)
+            if b == 0: E.say(f"bins in the top 5% of >= 2 of the 6 TFs: {int((ntf >= 2).sum())}; bins by number of TFs (1-6): {np.bincount(ntf, minlength=7)[1:].tolist()}")
         key = v if LV == "L3" else sc; k = np.flatnonzero(top & (sc >= CUT)); k = k[np.lexsort((rg.random(len(k)), -key[k]))][:2000]
         kk = np.flatnonzero(top & (sc >= CUT)); CAND.append(pd.DataFrame({"block": b, "chrom": chrom[bins[kk]], "summit": pos[bins[kk]] + 500}))
         blocks.append(pd.DataFrame({"block": b, "chrom": chrom[bins[k]], "summit": pos[bins[k]] + 500, "region": bins[k], "padj": np.nan, "lfc": sc[k], "cand": int(top.sum()), "pass": int((top & (sc >= CUT)).sum())}))
     E.CTR = slice(30, 50)
-
-
-def shared(R6, W):
-    blk = R6.block.values; hit = np.zeros((6, len(R6)), bool)
-    for j in range(6):
-        o = R6[blk == j]
-        for ch, g in R6.groupby("chrom"):
-            q = np.sort(o.summit[o.chrom == ch].values)
-            if len(q):
-                i = np.searchsorted(q, g.summit.values); d = np.minimum(np.abs(g.summit.values - q[np.clip(i, 0, len(q) - 1)]), np.abs(g.summit.values - q[np.clip(i - 1, 0, len(q) - 1)]))
-                hit[j, g.index.values] = d <= W
-    return hit
 
 
 R6 = pd.concat(blocks, ignore_index=True); blk = R6.block.values; c, s = R6.chrom.values, R6.summit.values.astype(np.int64)
@@ -111,7 +122,7 @@ def fit(CI, blk_):
 
 summ = []; Rw = pd.concat([R6.drop(columns=["cand", "pass"]), E.CTRL], ignore_index=True)
 lv = {"L1": "fold >= 1.5", "L2": "fold >= 1.2 (main)", "L3": "no fold filter"}[LV]; src = "lab MACS2 peaks, our raw TF vs 78-TF pool" if ARM == "raw" else "1 kb imputed bins (top 5% own), TF vs other 78"
-E.run(NAME, Rw, f"Round 27 reverse, {ARM}: up to 2,000 sites per TF from {src}, {lv}, sites NOT exclusive", True, summ, fit)
+E.run(NAME, Rw, f"Round 27 reverse, {ARM}: up to 2,000 sites per TF from {src}, {lv}, sites NOT exclusive" + (", every site is a site of >= 2 of the 6 TFs" if SHARED else ""), True, summ, fit)
 ov["chip_own_first"] = ov.TF.map(CHIPRES["first"]); ov["chip_own_minus_other"] = ov.TF.map(lambda t: CHIPRES["enr"].get(t, (np.nan, np.nan))[0]); ov["chip_perm_p"] = ov.TF.map(lambda t: CHIPRES["enr"].get(t, (np.nan, np.nan))[1])
 ov["chip_diag_p"], ov["chip_diag_p_noCTCF"], ov["arm"], ov["level"] = CHIPRES["p"], CHIPRES["pn"], ARM, LV
 S = pd.DataFrame(summ); ov = ov.merge(S[S.tracks == "raw"][["TF", "own_first", "p", "p_noCTCF"]].rename(columns={"own_first": "ours_raw_own_first", "p": "ours_raw_p", "p_noCTCF": "ours_raw_p_noCTCF"}), on="TF", how="left")
