@@ -51,7 +51,7 @@ P = [
   "Bulk ChIP fit: own-first CTCF 0, MAZ 0, ZBTB7A 0, ZIC2 0.34, ZNF282 0, ZNF777 0.23; diagonal p 0.65, without CTCF 0.61. ZBTB7A/ZIC2/ZNF777 ChIP are high in all three of those blocks alike. Level 1.5x gives the same sites."),
  ("fig2_tornado_r27_reverse_imputed_L3", "24. Round 27 reverse, imputed, no fold filter: top 2,000 bins per TF by own imputed signal",
   "About 90% of bins shared between TFs (Jaccard 0.48-0.68); 87% carry a MAZ ChIP peak. Every ChIP is the same in every block: diagonal p 0.63, without CTCF 0.54."),
- ("fig2_tornado_r28_shared_raw", "25. Round 28, raw, every site shared by >= 2 of the 6 TFs (another TF's lab peak within 250 bp); no fold filter, cap 2,000 (plot title still says Round 27)",
+ ("fig2_tornado_r28_shared_raw", "25. Round 28, raw, every site shared by >= 2 of the 6 TFs (another TF's lab peak within 250 bp); no fold filter, cap 2,000",
   "Blocks CTCF 621, MAZ 1,018, ZBTB7A 1,372, ZIC2 981, ZNF282 2,000, ZNF777 1,721; Jaccard 0.07-0.30. Bulk ChIP: only CTCF own-first (1.00); diagonal p 0.23, without CTCF 0.14. MAZ, ZIC2 and ZBTB7A ChIP are all highest at the CTCF sites."),
  ("fig2_tornado_r28_shared_raw_fc12", "26. Round 28, raw, shared by >= 2 TFs, our TF at least 1.2x over the 78-TF pool",
   "Bulk ChIP: only CTCF; diagonal p 0.25, without CTCF 0.19."),
