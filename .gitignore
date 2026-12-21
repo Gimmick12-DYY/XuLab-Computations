@@ -32,6 +32,7 @@ tf_complex/ref/
 cobinding/work/
 cobinding/results/
 chip_gse103651/
+hic/work*
 
 # Outbound share packs (copies/symlinks of data/)
 share/
@@ -86,9 +87,67 @@ sc_TF_share/
 *.png
 *.bw
 
-# Result tables: keep TSV outputs out of git. Files already tracked stay tracked
+# Complex Screen AF3 Runs
+complex_screen/
+
+# Figures
+figures/
+
+# Result tables: keep outputs out of git. Files already tracked stay tracked
 # until removed with `git rm --cached`. Small input metadata / manifests are allowed.
 *.tsv
 *.tsv.gz
+*.log
+*.npy
+*.npz
+*.json
+*.fastq*
+*.bam
+*.bed
+*.motif
+*.motifs*
+*.svg
+*.html
+*.gz
+*.fa
+*.xml
+*.txt
+*.meme
+*.bedpe
+*.narrowPeak
+*.xls
+*.xlsx
+
 !**/metadata/*.tsv
 !*_manifest.tsv
+
+# Raw data, tracks, indexes and other large outputs
+*.sra
+*.completed
+*.bdg
+*.bg
+*.bedgraph
+*.bai
+*.tbi
+*.flagstat
+*.mtx
+*.pptx
+*.pse
+*.pdb
+*.tmp
+*.md5
+hic/data_wt293t/
+downstream/logs/
+**/deck_work/
+motif_analysis/denovo_macs2/out*/
+regulatome/m2_abc/results/
+regulatome/m2b_abc_k27ac/followups/
+regulatome/m46_stage1_imputed/work/
+regulatome/m81_tf_abc/out/
+regulatome/m84_redo/out/
+results_293T_analysis/fig2_qc/build_audit/
+sc_TF_share_symlink_manifest.tsv
+
+# Third-party code
+regulatome/m2_abc/abc_v1.1.2/
+tools/PATTY/
