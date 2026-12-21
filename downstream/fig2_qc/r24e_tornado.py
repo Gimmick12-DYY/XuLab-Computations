@@ -202,6 +202,23 @@ def chip_p(CM, pres):
     o = stt(M); return float(np.mean([stt(M[:, list(q)]) >= o - 1e-12 for q in permutations(range(len(M)))]))
 
 
+def save_heat(name, title, ttl, blk, cols, order):
+    """Save everything heat()/agg() draw, so a figure can be relabelled without recomputing reads."""
+    meta = [(c[0], c[2], float(c[3][0]), float(c[3][1]), c[4], int(c[5])) for c in cols]
+    np.savez_compressed(O24 / f"heat_{name}.npz", title=title, ttl=ttl, blk=blk, order=order, meta=np.array(meta, dtype=object),
+                        **{f"m{i}": np.asarray(c[1], dtype=np.float32) for i, c in enumerate(cols)})
+
+
+def replot(name, title=None, ttl=None, prefix=None):
+    """Redraw a saved tornado (heat + agg) from heat_{name}.npz; optionally replace the title (first line) and/or prefix."""
+    global PREFIX
+    z = np.load(O24 / f"heat_{name}.npz", allow_pickle=True); old_t, old_ttl = str(z["title"]), str(z["ttl"])
+    ttl = ttl or old_ttl; title = title or (ttl + old_t[len(old_ttl):])
+    cols = [(m[0], z[f"m{i}"], m[1], (m[2], m[3]), m[4], int(m[5])) for i, m in enumerate(z["meta"])]
+    if prefix:
+        PREFIX = prefix
+    heat(name, title, z["blk"], cols, z["order"]); agg(name, ttl, z["blk"], cols)
+
 def run(name, Rw, ttl, with_imp, summ, sub=None):
     Rw.to_csv(O24 / f"r24_rows_{name}.tsv", sep="\t", index=False)
     c, s, blk = Rw.chrom.values, Rw.summit.values.astype(np.int64), Rw.block.values.astype(int)
@@ -241,6 +258,7 @@ def run(name, Rw, ttl, with_imp, summ, sub=None):
                              p=stt_["p"], p_noCTCF=stt_["p_noCTCF"], chip_diag_p=cp, chip_diag_p_noCTCF=cpn))
     fr = st_raw["first"]; cap = ", ".join(f"{t} {fr[t]:.2f}" for t in fr) if fr else "n/a"
     line2 = sub(CI, blk) if sub else (f"bulk ChIP/input (left), our TF / 78-TF pool{', our imputed Mdrop5' if with_imp else ''}; own-first {cap}; p {st_raw['p']:.3f}, no CTCF {st_raw['p_noCTCF']:.3f}")
+    save_heat(name, f"{ttl}\n{line2}", ttl, blk, cols, order)
     heat(name, f"{ttl}\n{line2}", blk, cols, order)
     agg(name, ttl, blk, cols)
     ret = dict(CI=CI, blk=blk, raw=(Num[:, :, CTR].sum(2), Num[:, :, FL].sum(2), Pool[:, :, CTR].sum(2), Pool[:, :, FL].sum(2), .5))

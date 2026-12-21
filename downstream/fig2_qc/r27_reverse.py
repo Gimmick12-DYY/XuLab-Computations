@@ -122,7 +122,7 @@ def fit(CI, blk_):
 
 summ = []; Rw = pd.concat([R6.drop(columns=["cand", "pass"]), E.CTRL], ignore_index=True)
 lv = {"L1": "fold >= 1.5", "L2": "fold >= 1.2 (main)", "L3": "no fold filter"}[LV]; src = "lab MACS2 peaks, our raw TF vs 78-TF pool" if ARM == "raw" else "1 kb imputed bins (top 5% own), TF vs other 78"
-E.run(NAME, Rw, f"Round 27 reverse, {ARM}: up to 2,000 sites per TF from {src}, {lv}, sites NOT exclusive" + (", every site is a site of >= 2 of the 6 TFs" if SHARED else ""), True, summ, fit)
+E.run(NAME, Rw, ("Round 28 shared" if SHARED else "Round 27 reverse") + f", {ARM}: up to 2,000 sites per TF from {src}, {lv}, sites NOT exclusive" + (", every site is a site of >= 2 of the 6 TFs" if SHARED else ""), True, summ, fit)
 ov["chip_own_first"] = ov.TF.map(CHIPRES["first"]); ov["chip_own_minus_other"] = ov.TF.map(lambda t: CHIPRES["enr"].get(t, (np.nan, np.nan))[0]); ov["chip_perm_p"] = ov.TF.map(lambda t: CHIPRES["enr"].get(t, (np.nan, np.nan))[1])
 ov["chip_diag_p"], ov["chip_diag_p_noCTCF"], ov["arm"], ov["level"] = CHIPRES["p"], CHIPRES["pn"], ARM, LV
 S = pd.DataFrame(summ); ov = ov.merge(S[S.tracks == "raw"][["TF", "own_first", "p", "p_noCTCF"]].rename(columns={"own_first": "ours_raw_own_first", "p": "ours_raw_p", "p_noCTCF": "ours_raw_p_noCTCF"}), on="TF", how="left")
