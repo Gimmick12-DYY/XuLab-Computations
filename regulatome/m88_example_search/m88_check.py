@@ -3,7 +3,7 @@ import sys, re, subprocess, tempfile; sys.path.insert(0, "/work/users/d/y/dyy12/
 from m80_common import *
 from multiprocessing import Pool
 O = f"{R}/m88_example_search/out"; FR = "/vast/som/xujie_lab/TAGATG-293T/bigwig/fragment"; FA = f"{X}/downstream/cache/hg38.fa"; FIMO = "/nas/longleaf/rhel9/apps/meme/5.5.7/bin/fimo"; s_ = open(f"{R}/m86_own_motif/m86_motif.py").read(); exec("import os\n" + s_[s_.index("from scipy.stats"):s_.index("def blk(")])
-O = f"{R}/m88_example_search/out"; C = pd.read_csv(f"{O}/examples_all.tsv", sep="\t"); A = pd.read_csv(f"{O}/annotated_links.tsv.gz", sep="\t"); M = np.load(f"{R}/m84_redo/out/guide_pooling/benchmark_all_cells_guides_pooled.npz", allow_pickle=True); Z, OK, T, G = np.nan_to_num(M["Z"]), M["OK"], list(M["tfs"].astype(str)), M["genes"].astype(str); LFC = np.load(f"{R}/m84_redo/out/guide_pooling/pooled_fold_changes.npz", allow_pickle=True)["lfc"]
+O = f"{R}/m88_example_search/out" + (f"/{sys.argv[1]}" if len(sys.argv) > 1 else ""); C = pd.read_csv(f"{O}/examples_all.tsv", sep="\t"); A = pd.read_csv(f"{O}/annotated_links.tsv.gz", sep="\t"); M = np.load(f"{R}/m84_redo/out/guide_pooling/benchmark_all_cells_guides_pooled.npz", allow_pickle=True); Z, OK, T, G = np.nan_to_num(M["Z"]), M["OK"], list(M["tfs"].astype(str)), M["genes"].astype(str); LFC = np.load(f"{R}/m84_redo/out/guide_pooling/pooled_fold_changes.npz", allow_pickle=True)["lfc"]
 RS = pd.read_csv(f"{X}/paper_figures/figure3/source_data/refseq_select_tss.tsv.gz", sep="\t").drop_duplicates("gene"); RS["g"] = RS.gene.map({g: k for k, g in enumerate(G)}); MR, MB, HD = motifs(); idx = {l.split("\t")[0]: [int(x) for x in l.split("\t")[1:5]] for l in open(FA + ".fai")}
 def seq(c, s, e):
     n, o, w, b = idx[c]

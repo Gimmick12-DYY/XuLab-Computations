@@ -15,3 +15,6 @@ Order: points, then |z|. A super-enhancer (SEdb) is shown, no point.
 Same count after exchanging the knockdown rows between TFs, 1,000 times: all needed filters, and with ChIP-seq, with a loop, with an edge.
 ## Second list
 Enhancer and gene pairs where two or more TFs pass, with the direction of each.
+
+## Rerun on the main link rule of 2026-12-20 (written before any number)
+Yuyang, 2026-12-22: "try again on my linking". Links now: own peaks (ChIP-seq re-called p < 1e-5 and q < 1e-2 for 19 TFs, ours q < 0.05 for 77, imputed unmasked q < 0.05 for 76), sqrt(peak strength x H3K27ac; H3K27me3 for the 7 repressors) x Hi-C value, 100 kb, share 0.02, Hi-C value at least 1.5 times typical beyond the neighbouring 5 kb bin (m84_contact_rules.py). Link table rebuilt per peak and gene (m88_links_c15.py), checked against the saved TF-gene lists. No long-link set. Same filters, points, chance test and checks as before; output in out/c15.
